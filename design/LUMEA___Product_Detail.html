@@ -1,0 +1,838 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMEA — Product Detail</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="480df122b8572f8c===../../design-systems/lumea-social-shop/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'lime-accent': '#9ED368',
+        'on-lime-accent': '#16260A',
+        'trending-bg': '#F3F5FB',
+        'trending-title': '#4B63A6',
+        'verified-blue': '#3B82F6',
+        'light-primary': '#1A1A1E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2E2E34',
+        'light-on-primary-container': '#F4F4F6',
+        'light-secondary': '#4B63A6',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F3F5FB',
+        'light-on-secondary-container': '#243463',
+        'light-tertiary': '#2E5A1C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EBF6DF',
+        'light-on-tertiary-container': '#16260A',
+        'light-error': '#C62828',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDECEC',
+        'light-on-error-container': '#690005',
+        'light-background': '#F4F4F6',
+        'light-on-background': '#1A1A1E',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E5E5EA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F6',
+        'light-surface-container': '#EBEBF0',
+        'light-surface-container-high': '#E2E2E7',
+        'light-surface-container-highest': '#D8D8DF',
+        'light-on-surface': '#1A1A1E',
+        'light-surface-variant': '#E5E5EA',
+        'light-on-surface-variant': '#66666E',
+        'light-outline': '#8E8E93',
+        'light-outline-variant': '#E2E2E7',
+        'light-inverse-surface': '#1A1A1E',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#9ED368',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#9ED368',
+        'dark-on-primary': '#16260A',
+        'dark-primary-container': '#2E5A1C',
+        'dark-on-primary-container': '#EBF6DF',
+        'dark-secondary': '#9DB2F0',
+        'dark-on-secondary': '#17254F',
+        'dark-secondary-container': '#2E3F73',
+        'dark-on-secondary-container': '#F3F5FB',
+        'dark-tertiary': '#9ED368',
+        'dark-on-tertiary': '#16260A',
+        'dark-tertiary-container': '#2E5A1C',
+        'dark-on-tertiary-container': '#EBF6DF',
+        'dark-error': '#FF6B6B',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FDECEC',
+        'dark-background': '#111114',
+        'dark-on-background': '#F4F4F6',
+        'dark-surface': '#18181C',
+        'dark-surface-dim': '#111114',
+        'dark-surface-bright': '#2C2C32',
+        'dark-surface-container-lowest': '#111114',
+        'dark-surface-container-low': '#1E1E24',
+        'dark-surface-container': '#25252C',
+        'dark-surface-container-high': '#2E2E36',
+        'dark-surface-container-highest': '#383842',
+        'dark-on-surface': '#F4F4F6',
+        'dark-surface-variant': '#2C2C34',
+        'dark-on-surface-variant': '#A8A8B2',
+        'dark-outline': '#8E8E98',
+        'dark-outline-variant': '#2E2E36',
+        'dark-inverse-surface': '#F4F4F6',
+        'dark-inverse-on-surface': '#1A1A1E',
+        'dark-inverse-primary': '#1A1A1E',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section-sm': '24px',
+        'section-lg': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-background flex flex-col pb-24">
+
+    <!-- Offer Announcement Strip -->
+    <div class="w-full bg-light-primary text-light-on-primary px-4 py-1.5 text-center">
+      <p data-design-text-token="label-sm" class="font-label text-label-sm">
+        Free India Shipping · Up to 25% Off Skincare · Code: GLOW20
+      </p>
+    </div>
+
+    <!-- Contextual Detail Header -->
+    <header class="sticky top-0 z-30 bg-light-background px-4 pt-3 pb-2 flex items-center justify-between gap-3">
+      <a href="../lumea-shop-mobile/LumeaShopMobile.html" aria-label="Back to Shop" class="w-9 h-9 rounded-full bg-light-surface text-light-on-surface flex items-center justify-center shadow-sm">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Niacinamide Glow Serum</span>
+      <button type="button" id="open-bag-btn" aria-label="Shopping Bag" class="relative w-9 h-9 rounded-full bg-light-surface text-light-on-surface flex items-center justify-center shadow-sm">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+        <span id="bag-badge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-lime-accent text-on-lime-accent font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+      </button>
+    </header>
+
+    <!-- Main White Rounded Sheet -->
+    <main class="flex-1 rounded-t-xl bg-light-surface px-4 pt-4 pb-6 flex flex-col gap-6">
+
+      <!-- Product Gallery -->
+      <section aria-label="Product photos" class="flex flex-col gap-2.5">
+        <div class="relative rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+          <img id="main-product-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAoTUA9qq199ygqOfTRrfqpocNxP2BiDy03uiSnTuKeljSmC4uk8y7U8Z9oFgW0uasvNxbCN5qCBsJnQLevhDUxoUd4kmUPE-qncWtt_WikH_f9C4Xe4-hDMSqS3Mv5wPTGdi7Jnom-a__2wyCadNu4soWLSxrsBLGBpkaPtsjyrDLz-5MpVAnU5jw3qZfWkJW6_6biZi8rHHcIk-jXn7EzulY8hAqqiiNoIgqFUd0TvgZ1gYTdXJRHouPAyHJ95B4" alt="Niacinamide Glow Serum bottle" class="w-full h-72 object-cover" data-stitch-original-src="1d7fd6f979b08def===../../images/prod_niacinamide_serum.jpg">
+          <span data-design-text-token="label-sm" class="absolute top-3 left-3 rounded-full bg-light-primary text-light-on-primary px-2.5 py-1 font-label text-label-sm">20% OFF</span>
+          <span data-design-text-token="label-sm" class="absolute top-3 right-3 rounded-full bg-lime-accent text-on-lime-accent px-2.5 py-1 font-label text-label-sm">Trending</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-img="../../images/prod_niacinamide_serum.jpg" class="thumb-btn rounded-md overflow-hidden border-2 border-light-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAoTUA9qq199ygqOfTRrfqpocNxP2BiDy03uiSnTuKeljSmC4uk8y7U8Z9oFgW0uasvNxbCN5qCBsJnQLevhDUxoUd4kmUPE-qncWtt_WikH_f9C4Xe4-hDMSqS3Mv5wPTGdi7Jnom-a__2wyCadNu4soWLSxrsBLGBpkaPtsjyrDLz-5MpVAnU5jw3qZfWkJW6_6biZi8rHHcIk-jXn7EzulY8hAqqiiNoIgqFUd0TvgZ1gYTdXJRHouPAyHJ95B4" alt="Bottle view" class="w-full h-16 object-cover" data-stitch-original-src="1d7fd6f979b08def===../../images/prod_niacinamide_serum.jpg">
+          </button>
+          <button type="button" data-img="../../images/cat_face_serums.jpg" class="thumb-btn rounded-md overflow-hidden border border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYmMglEU7LxhFVSQwmrcXTgP_ayedmiOFaKh2n5TSgijtnI3DeKYuZdAlneahHLgKdorgfa1hp3msUIhz7esN3G7qyuWwyvjY9fezT2T0B2Z0CqejFf9U8yQgex5JBGkMdJqX-Jpfq_ximyvZ2068Jtx8dVjRV_IRb6esJ45i9eXX9UeBL02U5HqLyKq42f5thLSugA_EbgZ8g3c1Y2pnWEkCNqyCpd3zXJKV19-OGzijhIq9n4BI6vQ" alt="Serum texture" class="w-full h-16 object-cover" data-stitch-original-src="7986a4e195edf816===../../images/cat_face_serums.jpg">
+          </button>
+          <button type="button" data-img="../../images/journal_routine.jpg" class="thumb-btn rounded-md overflow-hidden border border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8yI89hIqIGX9020yJ-Looiv2uepPdVUzP5n9qnDrTtcgc3FVw1_nKcjxrpGEauW59y4wbqZvJiOUUN2mGBkZMf1BWysAtZ4aM1LqSFkqVYjKeGCFsejJlLi3Sq_h0i9T0fml1L22Y78bMIi_-RgwXqzGYrhJg7-Ey9B8JpfeOzzHkntGZixuMPhFJTCVPK3VubwcsOlRUN1vfm90EtfJwYFibaLdlIP5ABDKjugD6CbPMrL6aYP80" alt="Morning routine" class="w-full h-16 object-cover" data-stitch-original-src="9f089303b810e641===../../images/journal_routine.jpg">
+          </button>
+        </div>
+      </section>
+
+      <!-- Title, Rating, Price & Size -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-tertiary">LUMEA · BARRIER &amp; GLOW</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">★ 4.9 · 1,240 reviews</span>
+        </div>
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface text-balance">
+          Niacinamide Glow Serum
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          10% Niacinamide + 1% Zinc PCA lightweight daily serum formulated for humid Indian weather to visibly brighten dark spots and calm pores.
+        </p>
+
+        <div class="flex items-baseline gap-2.5 tabular-nums pt-1">
+          <span id="product-price" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">₹599</span>
+          <span id="product-mrp" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant line-through">₹749</span>
+          <span data-design-text-token="label-sm" class="rounded-full bg-light-tertiary-container text-light-on-tertiary-container px-2.5 py-0.5 font-label text-label-sm">Inclusive of all taxes</span>
+        </div>
+
+        <!-- Size Selector -->
+        <div class="flex flex-col gap-1.5 pt-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Select Size</span>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-size="30 ml" data-price="599" data-mrp="749" class="size-btn rounded-lg border-2 border-light-primary bg-light-surface-container-low py-2.5 px-3 flex items-center justify-between font-label text-label-md text-light-on-surface tabular-nums">
+              <span>30 ml</span>
+              <span>₹599</span>
+            </button>
+            <button type="button" data-size="50 ml" data-price="899" data-mrp="1149" class="size-btn rounded-lg border border-light-outline-variant bg-light-surface py-2.5 px-3 flex items-center justify-between font-label text-label-md text-light-on-surface-variant tabular-nums">
+              <span>50 ml</span>
+              <span>₹899</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary Actions -->
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" id="add-main-btn" class="rounded-full bg-lime-accent text-on-lime-accent py-3 px-4 font-label text-label-lg flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+            <span>Add to Bag</span>
+          </button>
+          <button type="button" id="buy-now-btn" class="rounded-full bg-light-primary text-light-on-primary py-3 px-4 font-label text-label-lg">
+            Buy Now
+          </button>
+        </div>
+
+        <!-- Pincode Delivery & COD Checker -->
+        <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3 flex flex-col gap-2">
+          <form id="pincode-form" class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-title-md text-light-tertiary" aria-hidden="true">local_shipping</span>
+            <input id="pincode-input" type="text" maxlength="6" pattern="[0-9]{6}" placeholder="Enter 6-digit pincode (e.g. 400001)" class="flex-1 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-sm tabular-nums">
+            <button type="submit" class="rounded-full bg-light-primary text-light-on-primary px-3.5 py-1.5 font-label text-label-sm">Check</button>
+          </form>
+          <p id="pincode-result" class="font-body text-body-sm text-light-tertiary">
+            Free delivery by Thursday · Cash on Delivery available
+          </p>
+        </div>
+      </section>
+
+      <!-- Helps With (Product Benefits) -->
+      <section id="helps-with" class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Helps With</h2>
+          <span class="font-label text-label-sm text-light-tertiary">All Skin Types</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="rounded-lg bg-light-tertiary-container border border-light-outline-variant p-3 flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-title-lg text-light-tertiary" aria-hidden="true">wb_sunny</span>
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-light-on-surface">Brightening</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Even, radiant tone</span>
+            </div>
+          </div>
+          <div class="rounded-lg bg-trending-bg border border-light-outline-variant p-3 flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-title-lg text-trending-title" aria-hidden="true">blur_on</span>
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-light-on-surface">Pigmentation</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Fades dark spots</span>
+            </div>
+          </div>
+          <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3 flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface" aria-hidden="true">water_drop</span>
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-light-on-surface">Hydration</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Plump, dewy feel</span>
+            </div>
+          </div>
+          <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3 flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface" aria-hidden="true">flare</span>
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-light-on-surface">Oil &amp; Pores</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Balances T-zone</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Your Skin Loves This -->
+      <section id="why-skin-loves" class="rounded-lg bg-light-surface border border-light-outline-variant p-4 flex flex-col gap-2.5">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Why Your Skin Loves This</h2>
+        <div class="grid grid-cols-2 gap-2 font-body text-body-sm text-light-on-surface">
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-body-md text-light-tertiary" aria-hidden="true">check_circle</span>
+            <span>Absorbs in 15 sec</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-body-md text-light-tertiary" aria-hidden="true">check_circle</span>
+            <span>Zero SPF pilling</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-body-md text-light-tertiary" aria-hidden="true">check_circle</span>
+            <span>Humidity-tested</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-body-md text-light-tertiary" aria-hidden="true">check_circle</span>
+            <span>Fragrance-free</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Key Ingredients & What They Do -->
+      <section id="ingredients-guide" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Ingredients &amp; What They Do</h2>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Fragrance-Free</span>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <div class="rounded-md bg-light-surface p-3 border border-light-outline-variant flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-title text-title-md text-light-on-surface">10% Niacinamide (Vitamin B3)</span>
+              <span class="rounded-full bg-light-tertiary-container text-light-on-tertiary-container px-2 py-0.5 font-label text-label-sm">Brightens</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Reduces stubborn pigmentation, fades post-acne marks, and strengthens your skin barrier.
+            </p>
+          </div>
+          <div class="rounded-md bg-light-surface p-3 border border-light-outline-variant flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-title text-title-md text-light-on-surface">1% Zinc PCA</span>
+              <span class="rounded-full bg-trending-bg text-trending-title px-2 py-0.5 font-label text-label-sm">Oil Control</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Regulates excess sebum in humid weather and keeps pores looking refined without drying skin.
+            </p>
+          </div>
+          <div class="rounded-md bg-light-surface p-3 border border-light-outline-variant flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-title text-title-md text-light-on-surface">Multi-Molecular Hyaluronic Acid</span>
+              <span class="rounded-full bg-light-surface-container-low text-light-on-surface px-2 py-0.5 font-label text-label-sm">Hydrates</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Draws moisture deep into the skin for bounce and zero-sticky, weightless hydration.
+            </p>
+          </div>
+          <div class="rounded-md bg-light-surface p-3 border border-light-outline-variant flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-title text-title-md text-light-on-surface">Panthenol (Pro-Vitamin B5)</span>
+              <span class="rounded-full bg-light-surface-container-low text-light-on-surface px-2 py-0.5 font-label text-label-sm">Soothes</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Calms redness and sensitivity so active niacinamide feels gentle even on reactive skin.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- How to Use -->
+      <section class="flex flex-col gap-2.5">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">How to Use (AM &amp; PM)</h2>
+        <div class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface-variant">
+          <p><span class="font-title text-light-on-surface">Step 1:</span> Apply 2–3 drops on damp, cleansed skin.</p>
+          <p><span class="font-title text-light-on-surface">Step 2:</span> Gently press into cheeks, forehead, and neck.</p>
+          <p><span class="font-title text-light-on-surface">Step 3:</span> Seal with Saffron &amp; Niacinamide Cream + SPF in AM.</p>
+        </div>
+      </section>
+
+      <!-- Week-by-Week Cosmetic Results Timeline -->
+      <section class="rounded-lg bg-light-surface border border-light-outline-variant p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">What to Expect</h2>
+          <span class="font-label text-label-sm text-light-tertiary">Cosmetic Guide</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="rounded-md bg-light-surface-container-low p-2.5 flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-light-tertiary">WEEK 1</span>
+            <p class="font-body text-body-sm text-light-on-surface">Calmer T-zone &amp; hydration</p>
+          </div>
+          <div class="rounded-md bg-light-surface-container-low p-2.5 flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-light-tertiary">WEEK 2</span>
+            <p class="font-body text-body-sm text-light-on-surface">Smoother pore texture</p>
+          </div>
+          <div class="rounded-md bg-light-tertiary-container p-2.5 flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-light-tertiary">WEEK 4</span>
+            <p class="font-body text-body-sm text-light-on-tertiary-container">Visibly brighter spots</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pair With Routine Cross-Sell -->
+      <section class="rounded-lg bg-trending-bg p-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCYW9C6gISLkc_8BnSpknQ3vyJmHu1G-ie8JUrSUDsGETv5iFhlcKGBxkyGYQ9zFhtxMIPt7652GB0wPxf9E5Mg-6DXJszBC_QB1usTDOkcKQIVHF-rFTDgiMNiBsqrLOQYvPZ3ubbPBfBrndrikNUf6UtlDY16hgKZ_Sgm0Lk4P0lSwPkb2vBRpQdlzklW79mGPmnR8IL3f4aPz1SdVUpK86OMf_0Ic_H6YWil3wZW20a1yfVxjVujxjOa" alt="Saffron &amp; Niacinamide Cream" class="w-14 h-14 rounded-md object-cover" data-stitch-original-src="1b40cddb54d8eec6===../../images/prod_saffron_cream.jpg">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-trending-title">COMPLETE THE DUO</span>
+            <p class="font-title text-title-md text-light-on-surface">Saffron &amp; Niacinamide Cream</p>
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">₹699 · Save ₹150 as combo</span>
+          </div>
+        </div>
+        <button type="button" data-add-product="Saffron &amp; Niacinamide Cream" data-price="699" class="add-to-bag-btn shrink-0 rounded-full bg-light-primary text-light-on-primary px-3.5 py-2 font-label text-label-sm">Add</button>
+      </section>
+
+      <!-- Verified Reviews & Q&A -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Reviews &amp; Q&amp;A</h2>
+          <span class="font-label text-label-sm text-light-tertiary tabular-nums">96% Recommend</span>
+        </div>
+
+        <div id="reviews-list" class="flex flex-col gap-2.5">
+          <article class="rounded-lg bg-light-surface border border-light-outline-variant p-3.5 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="font-title text-title-md text-light-on-surface">Ananya Sharma</span>
+                <span class="material-symbols-outlined text-body-md text-verified-blue" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+              </div>
+              <span class="font-label text-label-sm text-light-tertiary tabular-nums">★★★★★</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant">
+              Absorbs in seconds even in Mumbai humidity. My cheek spots faded noticeably in 3 weeks without any pilling under SPF.
+            </p>
+          </article>
+
+          <article class="rounded-lg bg-light-surface border border-light-outline-variant p-3.5 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-md text-light-on-surface">Riya Malhotra · Delhi</span>
+              <span class="font-label text-label-sm text-light-tertiary tabular-nums">★★★★★</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant">
+              Zero stickiness and calms T-zone shine by afternoon. Already on my second bottle.
+            </p>
+          </article>
+        </div>
+
+        <form id="review-form" class="flex items-center gap-2 pt-1">
+          <input id="review-input" type="text" required placeholder="Ask a question or write a review..." class="flex-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-2 font-body text-body-sm">
+          <button type="submit" class="rounded-full bg-lime-accent text-on-lime-accent px-4 py-2 font-label text-label-sm">Post</button>
+        </form>
+      </section>
+
+      <!-- Product-Related Reels -->
+      <section id="product-reels" class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Reels Featuring This Serum</h2>
+          <a href="../lumea-community-mobile/LumeaCommunityMobile.html" class="font-label text-label-md text-light-on-surface-variant">All Reels</a>
+        </div>
+        <div class="flex gap-3 overflow-x-auto no-scrollbar pb-1">
+          <article class="shrink-0 w-40 rounded-lg bg-light-surface border border-light-outline-variant overflow-hidden">
+            <div class="relative h-48">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgF8_QR90XOJyw5uIz4GbRN3SW6jF4znahKiE9uwLDybjJcrSf7OdcKy8U9L-gOJG2RTXEXybqOrLqURDGx1nBO_yIJfd1OGvJAlqAyslaDAxW10AXDehqxNPlSiWmxiAQB_HOM8_vHTonQsGAYsTrE6E9B5JzcqqDduT7mssXTJKVDsQ4OYATOcZ9TYHGoy88Z7ZON5GQ5wW3L3k7SyZ7XELfdsQOgUcwIJNhDNXJ4zdU6mtWegd9RQ" alt="3-Step Glass Skin Reel" class="w-full h-full object-cover" data-stitch-original-src="babe553f99e20f75===../../images/hero_lumea_glow.jpg">
+              <span class="absolute top-2.5 left-2.5 rounded-full bg-light-primary/80 text-light-on-primary px-2 py-0.5 font-label text-label-sm tabular-nums">0:28</span>
+              <span class="absolute inset-0 flex items-center justify-center">
+                <span class="w-9 h-9 rounded-full bg-light-surface text-light-on-surface flex items-center justify-center shadow-md">
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                </span>
+              </span>
+            </div>
+            <div class="p-2.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant">@ananya.glow</span>
+              <p class="font-title text-title-md text-light-on-surface">AM Layering</p>
+            </div>
+          </article>
+          <article class="shrink-0 w-40 rounded-lg bg-light-surface border border-light-outline-variant overflow-hidden">
+            <div class="relative h-48">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYmMglEU7LxhFVSQwmrcXTgP_ayedmiOFaKh2n5TSgijtnI3DeKYuZdAlneahHLgKdorgfa1hp3msUIhz7esN3G7qyuWwyvjY9fezT2T0B2Z0CqejFf9U8yQgex5JBGkMdJqX-Jpfq_ximyvZ2068Jtx8dVjRV_IRb6esJ45i9eXX9UeBL02U5HqLyKq42f5thLSugA_EbgZ8g3c1Y2pnWEkCNqyCpd3zXJKV19-OGzijhIq9n4BI6vQ" alt="Texture &amp; SPF Test Reel" class="w-full h-full object-cover" data-stitch-original-src="7986a4e195edf816===../../images/cat_face_serums.jpg">
+              <span class="absolute top-2.5 left-2.5 rounded-full bg-light-primary/80 text-light-on-primary px-2 py-0.5 font-label text-label-sm tabular-nums">0:19</span>
+              <span class="absolute inset-0 flex items-center justify-center">
+                <span class="w-9 h-9 rounded-full bg-light-surface text-light-on-surface flex items-center justify-center shadow-md">
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                </span>
+              </span>
+            </div>
+            <div class="p-2.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant">@kavya.skin</span>
+              <p class="font-title text-title-md text-light-on-surface">SPF Pilling Test</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Product-Related Community Posts -->
+      <section id="product-community-posts" class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Community Posts</h2>
+          <a href="../lumea-community-mobile/LumeaCommunityMobile.html" class="font-label text-label-md text-light-on-surface-variant">See Feed</a>
+        </div>
+
+        <article class="rounded-lg bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col">
+          <header class="p-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgF8_QR90XOJyw5uIz4GbRN3SW6jF4znahKiE9uwLDybjJcrSf7OdcKy8U9L-gOJG2RTXEXybqOrLqURDGx1nBO_yIJfd1OGvJAlqAyslaDAxW10AXDehqxNPlSiWmxiAQB_HOM8_vHTonQsGAYsTrE6E9B5JzcqqDduT7mssXTJKVDsQ4OYATOcZ9TYHGoy88Z7ZON5GQ5wW3L3k7SyZ7XELfdsQOgUcwIJNhDNXJ4zdU6mtWegd9RQ" alt="Ananya Sharma" class="w-9 h-9 rounded-full object-cover border border-lime-accent" data-stitch-original-src="babe553f99e20f75===../../images/hero_lumea_glow.jpg">
+              <div>
+                <div class="flex items-center gap-1">
+                  <span class="font-title text-title-md text-light-on-surface">Ananya Sharma</span>
+                  <span class="material-symbols-outlined text-body-md text-verified-blue" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                </div>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Mumbai · Used for 3 weeks</span>
+              </div>
+            </div>
+            <button type="button" class="follow-btn rounded-full bg-light-surface-container-low px-3 py-1 font-label text-label-sm text-light-on-surface">Follow</button>
+          </header>
+
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8yI89hIqIGX9020yJ-Looiv2uepPdVUzP5n9qnDrTtcgc3FVw1_nKcjxrpGEauW59y4wbqZvJiOUUN2mGBkZMf1BWysAtZ4aM1LqSFkqVYjKeGCFsejJlLi3Sq_h0i9T0fml1L22Y78bMIi_-RgwXqzGYrhJg7-Ey9B8JpfeOzzHkntGZixuMPhFJTCVPK3VubwcsOlRUN1vfm90EtfJwYFibaLdlIP5ABDKjugD6CbPMrL6aYP80" alt="Niacinamide Glow Serum morning routine" class="w-full h-52 object-cover" data-stitch-original-src="9f089303b810e641===../../images/journal_routine.jpg">
+
+          <div class="p-3.5 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-4">
+                <button type="button" class="social-like-btn inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface tabular-nums">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+                  <span>345</span>
+                </button>
+                <button type="button" class="focus-comment-btn inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant tabular-nums">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat_bubble_outline</span>
+                  <span>24</span>
+                </button>
+                <button type="button" aria-label="Share post" class="inline-flex items-center text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">share</span>
+                </button>
+              </div>
+              <button type="button" aria-label="Save post" class="bookmark-btn text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmark_border</span>
+              </button>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface">
+              <span class="font-title">ananya.glow</span> 2 drops of Niacinamide Glow Serum every morning cleared my cheek spots without feeling sticky. <span class="text-light-secondary">#niacinamide</span>
+            </p>
+            <div class="comment-list flex flex-col gap-1 pt-2 border-t border-light-outline-variant font-body text-body-sm">
+              <p><span class="font-title text-light-on-surface">riya.m</span> Did you pair it with Saffron Cream?</p>
+            </div>
+            <form class="comment-form flex items-center gap-2 pt-1">
+              <input type="text" required placeholder="Add a comment..." class="flex-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-1.5 font-body text-body-sm">
+              <button type="submit" class="rounded-full bg-lime-accent text-on-lime-accent px-3 py-1.5 font-label text-label-sm">Post</button>
+            </form>
+          </div>
+        </article>
+      </section>
+
+      <!-- Product FAQs -->
+      <section id="product-faqs" class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">FAQs</h2>
+          <span class="font-label text-label-sm text-light-on-surface-variant">4 Questions</span>
+        </div>
+        <div class="flex flex-col gap-2">
+          <details open class="group rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3.5">
+            <summary class="flex items-center justify-between gap-2 cursor-pointer list-none font-title text-title-md text-light-on-surface">
+              <span>Is 10% Niacinamide safe for sensitive or acne-prone skin?</span>
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="pt-2 font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Yes. It is fragrance-free and paired with 1% Zinc PCA and Hyaluronic Acid to calm redness and balance oil without stinging.
+            </p>
+          </details>
+
+          <details class="group rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3.5">
+            <summary class="flex items-center justify-between gap-2 cursor-pointer list-none font-title text-title-md text-light-on-surface">
+              <span>Can I layer it with Vitamin C or Sunscreen?</span>
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="pt-2 font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Yes. Apply 2–3 drops on damp skin, wait 30 seconds for absorption, and follow with your moisturizer and SPF 50 without any pilling.
+            </p>
+          </details>
+
+          <details class="group rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3.5">
+            <summary class="flex items-center justify-between gap-2 cursor-pointer list-none font-title text-title-md text-light-on-surface">
+              <span>How long does it take to see visible results?</span>
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="pt-2 font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Oil balance and hydration improve within 7 days, while post-acne marks and uneven tone visibly brighten in 3–4 weeks of daily AM/PM use.
+            </p>
+          </details>
+
+          <details class="group rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3.5">
+            <summary class="flex items-center justify-between gap-2 cursor-pointer list-none font-title text-title-md text-light-on-surface">
+              <span>What is the delivery time and return policy in India?</span>
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="pt-2 font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Free shipping across India with 2–4 day delivery. Unopened products are eligible for a 7-day easy return or exchange.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Sticky Add-to-Bag Bar -->
+      <div class="sticky bottom-16 z-30 -mx-4 px-4 py-2.5 bg-light-surface border-t border-light-outline-variant flex items-center justify-between gap-3">
+        <div class="flex flex-col">
+          <span class="font-body text-body-sm text-light-on-surface-variant">Niacinamide Glow Serum</span>
+          <span id="sticky-price" class="font-title text-title-lg text-light-on-surface tabular-nums">₹599</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="sticky-add-btn" class="rounded-full bg-lime-accent text-on-lime-accent px-4 py-2.5 font-label text-label-md">Add to Bag</button>
+          <a href="../lumea-checkout-mobile/LumeaCheckoutMobile.html" class="rounded-full bg-light-primary text-light-on-primary px-4 py-2.5 font-label text-label-md">Checkout</a>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Primary mobile navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-light-surface border-t border-light-outline-variant px-3 py-2 flex items-center justify-around">
+      <a href="../lumea-social-shop/LumeaSocialShop.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../lumea-discover-mobile/LumeaDiscoverMobile.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">explore</span>
+        <span class="font-label text-label-sm">Discover</span>
+      </a>
+      <a href="../lumea-community-mobile/LumeaCommunityMobile.html" aria-label="Community" class="w-11 h-11 rounded-full bg-lime-accent text-on-lime-accent flex items-center justify-center shadow-md hover:opacity-90">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+      </a>
+      <a href="../lumea-shop-mobile/LumeaShopMobile.html" class="flex flex-col items-center gap-0.5 text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shopping_bag</span>
+        <span class="font-label text-label-sm">Shop</span>
+      </a>
+      <a href="../lumea-community-mobile/LumeaCommunityMobile.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+        <span class="font-label text-label-sm">Community</span>
+      </a>
+    </nav>
+
+    <!-- Shopping Bag Modal -->
+    <dialog id="bag-modal" class="w-full max-w-sm rounded-xl bg-light-surface text-light-on-surface p-5 shadow-xl backdrop:bg-light-scrim/40">
+      <header class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h2 class="font-title text-title-lg">Your LUMEA Bag</h2>
+        <button type="button" data-close-dialog="bag-modal" aria-label="Close" class="w-8 h-8 rounded-full bg-light-surface-container-low flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div id="bag-items" class="py-4 flex flex-col gap-2 font-body text-body-sm">
+        <div class="flex items-center justify-between"><span>Saffron &amp; Niacinamide Cream</span><span class="tabular-nums font-title">₹699</span></div>
+        <div class="flex items-center justify-between"><span>Niacinamide Glow Serum (30 ml)</span><span class="tabular-nums font-title">₹599</span></div>
+      </div>
+      <footer class="pt-3 border-t border-light-outline-variant flex flex-col gap-2">
+        <div class="flex items-center justify-between font-title text-title-md tabular-nums"><span>Total</span><span id="bag-total">₹1,298</span></div>
+        <button type="button" data-close-dialog="bag-modal" class="w-full rounded-full bg-light-primary text-light-on-primary py-2.5 font-label text-label-md">Checkout</button>
+      </footer>
+    </dialog>
+
+  </div>
+
+  <script>
+    (function () {
+      let bagCount = 2;
+      let bagTotal = 1298;
+      let selectedSize = '30 ml';
+      let selectedPrice = 599;
+
+      const bagBadge = document.getElementById('bag-badge');
+      const bagTotalEl = document.getElementById('bag-total');
+      const bagItemsEl = document.getElementById('bag-items');
+      const mainImg = document.getElementById('main-product-img');
+
+      document.querySelectorAll('.thumb-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          mainImg.src = btn.getAttribute('data-img');
+          document.querySelectorAll('.thumb-btn').forEach(function (b) {
+            b.classList.remove('border-2', 'border-light-primary');
+            b.classList.add('border', 'border-light-outline-variant');
+          });
+          btn.classList.remove('border', 'border-light-outline-variant');
+          btn.classList.add('border-2', 'border-light-primary');
+        });
+      });
+
+      document.querySelectorAll('.size-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedSize = btn.getAttribute('data-size');
+          selectedPrice = Number(btn.getAttribute('data-price'));
+          const mrp = btn.getAttribute('data-mrp');
+          document.getElementById('product-price').textContent = '₹' + selectedPrice;
+          document.getElementById('sticky-price').textContent = '₹' + selectedPrice;
+          document.getElementById('product-mrp').textContent = '₹' + mrp;
+          document.querySelectorAll('.size-btn').forEach(function (b) {
+            b.classList.remove('border-2', 'border-light-primary', 'bg-light-surface-container-low', 'text-light-on-surface');
+            b.classList.add('border', 'border-light-outline-variant', 'bg-light-surface', 'text-light-on-surface-variant');
+          });
+          btn.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface', 'text-light-on-surface-variant');
+          btn.classList.add('border-2', 'border-light-primary', 'bg-light-surface-container-low', 'text-light-on-surface');
+        });
+      });
+
+      function addToBag(name, price) {
+        bagCount += 1;
+        bagTotal += price;
+        bagBadge.textContent = String(bagCount);
+        bagTotalEl.textContent = '₹' + bagTotal.toLocaleString('en-IN');
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between';
+        row.innerHTML = '<span>' + name + '</span><span class="tabular-nums font-title">₹' + price + '</span>';
+        bagItemsEl.appendChild(row);
+      }
+
+      document.getElementById('add-main-btn').addEventListener('click', function () {
+        addToBag('Niacinamide Glow Serum (' + selectedSize + ')', selectedPrice);
+        const btn = this;
+        const orig = btn.innerHTML;
+        btn.textContent = 'Added to Bag ✓';
+        setTimeout(function () { btn.innerHTML = orig; }, 900);
+      });
+
+      document.getElementById('sticky-add-btn').addEventListener('click', function () {
+        addToBag('Niacinamide Glow Serum (' + selectedSize + ')', selectedPrice);
+        const btn = this;
+        btn.textContent = 'Added ✓';
+        setTimeout(function () { btn.textContent = 'Add to Bag'; }, 900);
+      });
+
+      document.getElementById('pincode-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const pin = document.getElementById('pincode-input').value.trim() || '400001';
+        document.getElementById('pincode-result').textContent = 'Deliverable to ' + pin + ' by Thursday · Free shipping & COD available';
+      });
+
+      document.getElementById('buy-now-btn').addEventListener('click', function () {
+        addToBag('Niacinamide Glow Serum (' + selectedSize + ')', selectedPrice);
+        document.getElementById('bag-modal').showModal();
+      });
+
+      document.querySelectorAll('.add-to-bag-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          addToBag(btn.getAttribute('data-add-product'), Number(btn.getAttribute('data-price')));
+          btn.textContent = 'Added ✓';
+          setTimeout(function () { btn.textContent = 'Add'; }, 900);
+        });
+      });
+
+      document.getElementById('open-bag-btn').addEventListener('click', function () {
+        document.getElementById('bag-modal').showModal();
+      });
+
+      document.querySelectorAll('[data-close-dialog]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const dlg = document.getElementById(btn.getAttribute('data-close-dialog'));
+          if (dlg && dlg.open) dlg.close();
+        });
+      });
+
+      document.getElementById('review-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const input = document.getElementById('review-input');
+        const text = input.value.trim();
+        if (!text) return;
+        const card = document.createElement('article');
+        card.className = 'rounded-lg bg-light-surface border border-light-outline-variant p-3.5 flex flex-col gap-1.5';
+        card.innerHTML =
+          '<div class="flex items-center justify-between">' +
+            '<span class="font-title text-title-md text-light-on-surface">You · Just now</span>' +
+            '<span class="font-label text-label-sm text-light-tertiary tabular-nums">★★★★★</span>' +
+          '</div>' +
+          '<p class="font-body text-body-sm text-light-on-surface-variant">' + text.replace(/</g, '&lt;') + '</p>';
+        document.getElementById('reviews-list').prepend(card);
+        input.value = '';
+      });
+
+      document.addEventListener('click', function (e) {
+        const likeBtn = e.target.closest('.social-like-btn');
+        if (likeBtn) {
+          const liked = likeBtn.getAttribute('data-liked') === 'true';
+          const countEl = likeBtn.querySelector('span:last-child');
+          const iconEl = likeBtn.querySelector('.material-symbols-outlined');
+          const current = Number(countEl.textContent || 0);
+          likeBtn.setAttribute('data-liked', liked ? 'false' : 'true');
+          countEl.textContent = String(liked ? current - 1 : current + 1);
+          iconEl.style.fontVariationSettings = liked ? "'FILL' 0" : "'FILL' 1";
+          likeBtn.classList.toggle('text-light-tertiary', !liked);
+          return;
+        }
+
+        const followBtn = e.target.closest('.follow-btn');
+        if (followBtn) {
+          const following = followBtn.getAttribute('data-following') === 'true';
+          followBtn.setAttribute('data-following', following ? 'false' : 'true');
+          followBtn.textContent = following ? 'Follow' : 'Following';
+          followBtn.classList.toggle('bg-light-surface-container-low', following);
+          followBtn.classList.toggle('text-light-on-surface', following);
+          followBtn.classList.toggle('bg-light-primary', !following);
+          followBtn.classList.toggle('text-light-on-primary', !following);
+          return;
+        }
+
+        const bookmarkBtn = e.target.closest('.bookmark-btn');
+        if (bookmarkBtn) {
+          const saved = bookmarkBtn.getAttribute('data-saved') === 'true';
+          const iconEl = bookmarkBtn.querySelector('.material-symbols-outlined');
+          bookmarkBtn.setAttribute('data-saved', saved ? 'false' : 'true');
+          iconEl.textContent = saved ? 'bookmark_border' : 'bookmark';
+          iconEl.style.fontVariationSettings = saved ? "'FILL' 0" : "'FILL' 1";
+          bookmarkBtn.classList.toggle('text-light-on-surface', !saved);
+          return;
+        }
+
+        const focusCommentBtn = e.target.closest('.focus-comment-btn');
+        if (focusCommentBtn) {
+          const article = focusCommentBtn.closest('article');
+          const input = article && article.querySelector('.comment-form input');
+          if (input) input.focus();
+        }
+      });
+
+      document.addEventListener('submit', function (e) {
+        const form = e.target.closest('.comment-form');
+        if (!form) return;
+        e.preventDefault();
+        const input = form.querySelector('input');
+        const text = input.value.trim();
+        if (!text) return;
+        const article = form.closest('article');
+        const list = article.querySelector('.comment-list');
+        const p = document.createElement('p');
+        p.innerHTML = '<span class="font-title text-light-on-surface">you</span> ' + text.replace(/</g, '&lt;');
+        list.appendChild(p);
+        input.value = '';
+        const countEl = article.querySelector('.focus-comment-btn span:last-child');
+        if (countEl) countEl.textContent = String(Number(countEl.textContent || 0) + 1);
+      });
+    })();
+  </script>
+
+
+</body></html>

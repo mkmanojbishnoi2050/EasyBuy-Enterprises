@@ -1,0 +1,6 @@
+{
+  "name": "LUMEA",
+  "description": "Social skincare discovery, AI cosmetic skin guidance, shoppable creator reels, and curated routines for Indian weather.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

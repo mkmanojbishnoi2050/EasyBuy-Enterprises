@@ -1,0 +1,469 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMEA — Discover</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="480df122b8572f8c===../../design-systems/lumea-social-shop/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'lime-accent': '#9ED368',
+        'on-lime-accent': '#16260A',
+        'trending-bg': '#F3F5FB',
+        'trending-title': '#4B63A6',
+        'verified-blue': '#3B82F6',
+        'light-primary': '#1A1A1E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2E2E34',
+        'light-on-primary-container': '#F4F4F6',
+        'light-secondary': '#4B63A6',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F3F5FB',
+        'light-on-secondary-container': '#243463',
+        'light-tertiary': '#2E5A1C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EBF6DF',
+        'light-on-tertiary-container': '#16260A',
+        'light-error': '#C62828',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDECEC',
+        'light-on-error-container': '#690005',
+        'light-background': '#F4F4F6',
+        'light-on-background': '#1A1A1E',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E5E5EA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F6',
+        'light-surface-container': '#EBEBF0',
+        'light-surface-container-high': '#E2E2E7',
+        'light-surface-container-highest': '#D8D8DF',
+        'light-on-surface': '#1A1A1E',
+        'light-surface-variant': '#E5E5EA',
+        'light-on-surface-variant': '#66666E',
+        'light-outline': '#8E8E93',
+        'light-outline-variant': '#E2E2E7',
+        'light-inverse-surface': '#1A1A1E',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#9ED368',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#9ED368',
+        'dark-on-primary': '#16260A',
+        'dark-primary-container': '#2E5A1C',
+        'dark-on-primary-container': '#EBF6DF',
+        'dark-secondary': '#9DB2F0',
+        'dark-on-secondary': '#17254F',
+        'dark-secondary-container': '#2E3F73',
+        'dark-on-secondary-container': '#F3F5FB',
+        'dark-tertiary': '#9ED368',
+        'dark-on-tertiary': '#16260A',
+        'dark-tertiary-container': '#2E5A1C',
+        'dark-on-tertiary-container': '#EBF6DF',
+        'dark-error': '#FF6B6B',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FDECEC',
+        'dark-background': '#111114',
+        'dark-on-background': '#F4F4F6',
+        'dark-surface': '#18181C',
+        'dark-surface-dim': '#111114',
+        'dark-surface-bright': '#2C2C32',
+        'dark-surface-container-lowest': '#111114',
+        'dark-surface-container-low': '#1E1E24',
+        'dark-surface-container': '#25252C',
+        'dark-surface-container-high': '#2E2E36',
+        'dark-surface-container-highest': '#383842',
+        'dark-on-surface': '#F4F4F6',
+        'dark-surface-variant': '#2C2C34',
+        'dark-on-surface-variant': '#A8A8B2',
+        'dark-outline': '#8E8E98',
+        'dark-outline-variant': '#2E2E36',
+        'dark-inverse-surface': '#F4F4F6',
+        'dark-inverse-on-surface': '#1A1A1E',
+        'dark-inverse-primary': '#1A1A1E',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section-sm': '24px',
+        'section-lg': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-background flex flex-col pb-24">
+
+    <!-- Offer Announcement Strip -->
+    <div class="w-full bg-light-primary text-light-on-primary px-4 py-1.5 text-center">
+      <p data-design-text-token="label-sm" class="font-label text-label-sm">
+        Free India Shipping · Up to 25% Off Skincare · Code: GLOW20
+      </p>
+    </div>
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-light-background px-4 pt-3 pb-2 flex items-center justify-between gap-3">
+      <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Discover</h1>
+      <div class="flex items-center gap-2">
+        <button type="button" id="open-scan-top-btn" class="rounded-full bg-lime-accent text-on-lime-accent px-3 py-1.5 font-label text-label-sm inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">face_retouching_natural</span>
+          <span>AI Scan</span>
+        </button>
+        <button type="button" id="open-bag-btn" aria-label="Shopping Bag" class="relative w-9 h-9 rounded-full bg-light-surface text-light-on-surface flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+          <span id="bag-badge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-lime-accent text-on-lime-accent font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main White Rounded Sheet -->
+    <main class="flex-1 rounded-t-xl bg-light-surface px-4 pt-4 pb-6 flex flex-col gap-6">
+
+      <!-- Search Bar -->
+      <div class="relative">
+        <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+        <input id="discover-search" type="search" placeholder="Search concerns, ingredients, reels..." class="w-full rounded-full border border-light-outline-variant bg-light-surface-container-low pl-10 pr-4 py-2.5 font-body text-body-sm text-light-on-surface">
+      </div>
+
+      <!-- AI Skin Analysis Hero Card -->
+      <section class="rounded-lg bg-light-surface-container-low border border-light-outline-variant overflow-hidden flex items-center gap-3 p-3.5">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrC-HqEumJlwVfX8gHrze6oI16GUSf7OzqllAyyoEVDHf5OYD1jDkYlEf4i5f2SNs8CVUFY5l8ZfZJG7AL6dN36PWWJ1AxgEoVTqsvM0hBnk4MLW0FULZs3mPt4YtknF1zpxNtABAEompFCRQ0YdPzJu81-SnEEsm9WGU9AcyOgB8-tdky72gnoecevmE-y6vCmhsYtm-rVwmkOPdwh3EnNQIskd52jJJpj12SD1i5q9kWsHwwdzU6oTyhuTOgDP" alt="AI Skin Analysis preview" class="w-20 h-20 rounded-md object-cover shrink-0" data-stitch-original-src="01a052944a056859===../../images/ai_skin_scan_preview.jpg">
+        <div class="flex-1 flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-tertiary">AI SKIN CONSULTANT</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Find Your Exact Routine</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Cosmetic selfie guidance with explicit consent.</p>
+          <button type="button" id="open-scan-btn" class="self-start mt-0.5 rounded-full bg-light-primary text-light-on-primary px-3.5 py-1.5 font-label text-label-sm">Start Skin Scan</button>
+        </div>
+      </section>
+
+      <!-- Shop by Skin Concern -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Shop by Concern</h2>
+          <span id="concern-active-label" class="font-label text-label-sm text-light-tertiary">Dark Spots</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-concern="Dark Spots" data-rec="Saffron &amp; Niacinamide Cream" data-price="699" class="concern-pill rounded-full bg-lime-accent text-on-lime-accent px-3 py-1.5 font-label text-label-sm">Dark Spots</button>
+          <button type="button" data-concern="Acne &amp; Oil" data-rec="Niacinamide Glow Serum" data-price="599" class="concern-pill rounded-full bg-light-surface-container-low px-3 py-1.5 font-label text-label-sm text-light-on-surface">Acne &amp; Oil</button>
+          <button type="button" data-concern="Tanning" data-rec="Botanical De-Tan Pack" data-price="499" class="concern-pill rounded-full bg-light-surface-container-low px-3 py-1.5 font-label text-label-sm text-light-on-surface">Tanning</button>
+          <button type="button" data-concern="Hair Fall" data-rec="Rosemary Hair Density Serum" data-price="749" class="concern-pill rounded-full bg-light-surface-container-low px-3 py-1.5 font-label text-label-sm text-light-on-surface">Hair Fall</button>
+          <button type="button" data-concern="Dry Skin" data-rec="Saffron &amp; Niacinamide Cream" data-price="699" class="concern-pill rounded-full bg-light-surface-container-low px-3 py-1.5 font-label text-label-sm text-light-on-surface">Dry Skin</button>
+          <button type="button" data-concern="Dullness" data-rec="Niacinamide Glow Serum" data-price="599" class="concern-pill rounded-full bg-light-surface-container-low px-3 py-1.5 font-label text-label-sm text-light-on-surface">Dullness</button>
+        </div>
+
+        <div class="rounded-lg bg-light-surface border border-light-outline-variant p-3.5 flex items-center justify-between gap-3">
+          <div class="flex flex-col gap-0.5">
+            <span id="concern-match-title" class="font-title text-title-md text-light-on-surface">Saffron &amp; Niacinamide Cream</span>
+            <span id="concern-match-price" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Best match for Dark Spots · ₹699</span>
+          </div>
+          <a href="../lumea-product-mobile/LumeaProductMobile.html" class="shrink-0 rounded-full bg-light-primary text-light-on-primary px-3.5 py-2 font-label text-label-sm">View</a>
+        </div>
+      </section>
+
+      <!-- Trending Ingredients -->
+      <section class="flex flex-col gap-3">
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Trending Ingredients</h2>
+        <div class="grid grid-cols-2 gap-3">
+          <a href="../lumea-product-mobile/LumeaProductMobile.html" class="discover-card rounded-lg bg-trending-bg p-3.5 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-trending-title">BRIGHTENING</span>
+            <h3 class="font-title text-title-md text-light-on-surface">10% Niacinamide</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Pore &amp; spot care</p>
+          </a>
+          <a href="../lumea-product-mobile/LumeaProductMobile.html" class="discover-card rounded-lg bg-light-tertiary-container p-3.5 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-tertiary">AYURVEDIC GLOW</span>
+            <h3 class="font-title text-title-md text-light-on-surface">Kashmiri Saffron</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Radiance &amp; tone</p>
+          </a>
+          <a href="../lumea-product-mobile/LumeaProductMobile.html" class="discover-card rounded-lg bg-light-surface-container-low p-3.5 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant">SCALP DENSITY</span>
+            <h3 class="font-title text-title-md text-light-on-surface">Rosemary Oil</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Root nourishment</p>
+          </a>
+          <a href="../lumea-product-mobile/LumeaProductMobile.html" class="discover-card rounded-lg bg-light-surface-container-low p-3.5 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant">GENTLE DE-TAN</span>
+            <h3 class="font-title text-title-md text-light-on-surface">Licorice &amp; Oats</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Sun-tan recovery</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- Curated Beauty Reels -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Curated Reels</h2>
+          <a href="../lumea-community-mobile/LumeaCommunityMobile.html" class="font-label text-label-md text-light-on-surface-variant">See Community</a>
+        </div>
+        <div class="flex gap-3 overflow-x-auto no-scrollbar pb-1">
+          <article class="shrink-0 w-40 rounded-lg bg-light-surface border border-light-outline-variant overflow-hidden">
+            <div class="relative h-48">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgF8_QR90XOJyw5uIz4GbRN3SW6jF4znahKiE9uwLDybjJcrSf7OdcKy8U9L-gOJG2RTXEXybqOrLqURDGx1nBO_yIJfd1OGvJAlqAyslaDAxW10AXDehqxNPlSiWmxiAQB_HOM8_vHTonQsGAYsTrE6E9B5JzcqqDduT7mssXTJKVDsQ4OYATOcZ9TYHGoy88Z7ZON5GQ5wW3L3k7SyZ7XELfdsQOgUcwIJNhDNXJ4zdU6mtWegd9RQ" alt="Morning glow reel" class="w-full h-full object-cover" data-stitch-original-src="babe553f99e20f75===../../images/hero_lumea_glow.jpg">
+              <span class="absolute inset-0 flex items-center justify-center">
+                <span class="w-9 h-9 rounded-full bg-light-surface text-light-on-surface flex items-center justify-center shadow-md">
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                </span>
+              </span>
+            </div>
+            <div class="p-2.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant">@ananya.glow</span>
+              <p class="font-title text-title-md text-light-on-surface">3-Step Glow</p>
+            </div>
+          </article>
+          <article class="shrink-0 w-40 rounded-lg bg-light-surface border border-light-outline-variant overflow-hidden">
+            <div class="relative h-48">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDHRpATRHnPXgq9VwL1MFyUko1AX_V6yPmIT3uMDEXP01szdzV1lgb0cPoK8GLe2I8VrxvRx6hud--4e92fp5tbz7HIQWEtDJrIS8wPCOQgGNcq9Abspd1pDViAeFTqGLMbVj3oGfbh6zOD4oFXgnwwCs4xoOTR27TXueb0YQzCB5g8Y66Ef0ZhKq-GLIlmyrpIr6o418u3cdEhf4j52uPP2mWUvyxOxI7NIYoWRU6JhBOv3rbPPzq0oLU" alt="Rosemary scalp ritual" class="w-full h-full object-cover" data-stitch-original-src="56b8e62854bfcc1e===../../images/prod_hair_elixir.jpg">
+              <span class="absolute inset-0 flex items-center justify-center">
+                <span class="w-9 h-9 rounded-full bg-light-surface text-light-on-surface flex items-center justify-center shadow-md">
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                </span>
+              </span>
+            </div>
+            <div class="p-2.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant">@meera.care</span>
+              <p class="font-title text-title-md text-light-on-surface">Scalp Massage</p>
+            </div>
+          </article>
+          <article class="shrink-0 w-40 rounded-lg bg-light-surface border border-light-outline-variant overflow-hidden">
+            <div class="relative h-48">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBI2Nsd2oknwYYpUTO3soy0681i_jBAy4z30TRgDTyhgZasgtjhyZIbQ9NRHNAuA2BT1tl6ED9lRESjpPyjFe3wjsPfNs2Oqq-_Znp6PoiQDcmg_XS3QNzxr49WzYcjw2vINz7ZnjKwzXcn-sSwnzpvdH4LAIros75sTD63iCMjGXH05nHMHIYM_CvsO8Y3vhWO9FnTj6rMlFoO8FbojXHgJ88uh6ob8HXZoTdCM91xqyWIkh67yGeGDw" alt="De-Tan Sunday" class="w-full h-full object-cover" data-stitch-original-src="d728977d5c8ac6e6===../../images/prod_detan_pack.jpg">
+              <span class="absolute inset-0 flex items-center justify-center">
+                <span class="w-9 h-9 rounded-full bg-light-surface text-light-on-surface flex items-center justify-center shadow-md">
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                </span>
+              </span>
+            </div>
+            <div class="p-2.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant">@kavya.skin</span>
+              <p class="font-title text-title-md text-light-on-surface">De-Tan Sunday</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Curated Routines -->
+      <section class="flex flex-col gap-3">
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Recommended Routines</h2>
+        <div class="rounded-lg bg-light-surface border border-light-outline-variant p-4 flex items-center justify-between gap-3">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-light-tertiary">AM · 4 STEPS</span>
+            <h3 class="font-title text-title-md text-light-on-surface">Morning Glass-Skin Routine</h3>
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">₹2,246 · Cleanser + Serum + Cream + SPF</span>
+          </div>
+          <button type="button" data-add-product="Morning Glass-Skin Routine" data-price="2246" class="add-to-bag-btn shrink-0 rounded-full bg-lime-accent text-on-lime-accent px-3.5 py-2 font-label text-label-sm">Add</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Primary mobile navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-light-surface border-t border-light-outline-variant px-3 py-2 flex items-center justify-around">
+      <a href="../lumea-social-shop/LumeaSocialShop.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="#top" class="flex flex-col items-center gap-0.5 text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+        <span class="font-label text-label-sm">Discover</span>
+      </a>
+      <a href="../lumea-community-mobile/LumeaCommunityMobile.html" aria-label="Community" class="w-11 h-11 rounded-full bg-lime-accent text-on-lime-accent flex items-center justify-center shadow-md hover:opacity-90">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+      </a>
+      <a href="../lumea-shop-mobile/LumeaShopMobile.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+        <span class="font-label text-label-sm">Shop</span>
+      </a>
+      <a href="../lumea-community-mobile/LumeaCommunityMobile.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+        <span class="font-label text-label-sm">Community</span>
+      </a>
+    </nav>
+
+    <!-- AI Face Scan Modal -->
+    <dialog id="scan-modal" class="w-full max-w-sm rounded-xl bg-light-surface text-light-on-surface p-5 shadow-xl backdrop:bg-light-scrim/40">
+      <header class="flex items-start justify-between pb-3 border-b border-light-outline-variant">
+        <div>
+          <h2 class="font-title text-title-lg">AI Skin Analysis Consent</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Cosmetic guidance only — not medical diagnosis.</p>
+        </div>
+        <button type="button" data-close-dialog="scan-modal" aria-label="Close" class="w-8 h-8 rounded-full bg-light-surface-container-low flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="py-4 flex flex-col gap-3">
+        <label class="flex items-start gap-2 font-body text-body-sm">
+          <input id="scan-consent" type="checkbox" checked class="mt-0.5 rounded border-light-outline text-light-tertiary">
+          <span>I consent to cosmetic selfie analysis.</span>
+        </label>
+        <div id="scan-result" class="hidden rounded-lg bg-light-tertiary-container text-light-on-tertiary-container p-3 font-body text-body-sm">
+          Matched: Niacinamide Glow Serum + Saffron Cream.
+        </div>
+      </div>
+      <footer class="flex justify-end gap-2">
+        <button type="button" data-close-dialog="scan-modal" class="rounded-full bg-light-surface-container-low px-4 py-2 font-label text-label-sm">Close</button>
+        <button type="button" id="run-scan-btn" class="rounded-full bg-lime-accent text-on-lime-accent px-4 py-2 font-label text-label-sm">Run Scan</button>
+      </footer>
+    </dialog>
+
+    <!-- Shopping Bag Modal -->
+    <dialog id="bag-modal" class="w-full max-w-sm rounded-xl bg-light-surface text-light-on-surface p-5 shadow-xl backdrop:bg-light-scrim/40">
+      <header class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h2 class="font-title text-title-lg">Your LUMEA Bag</h2>
+        <button type="button" data-close-dialog="bag-modal" aria-label="Close" class="w-8 h-8 rounded-full bg-light-surface-container-low flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div id="bag-items" class="py-4 flex flex-col gap-2 font-body text-body-sm">
+        <div class="flex items-center justify-between"><span>Saffron &amp; Niacinamide Cream</span><span class="tabular-nums font-title">₹699</span></div>
+        <div class="flex items-center justify-between"><span>Niacinamide Glow Serum</span><span class="tabular-nums font-title">₹599</span></div>
+      </div>
+      <footer class="pt-3 border-t border-light-outline-variant flex flex-col gap-2">
+        <div class="flex items-center justify-between font-title text-title-md tabular-nums"><span>Total</span><span id="bag-total">₹1,298</span></div>
+        <button type="button" data-close-dialog="bag-modal" class="w-full rounded-full bg-light-primary text-light-on-primary py-2.5 font-label text-label-md">Checkout</button>
+      </footer>
+    </dialog>
+
+  </div>
+
+  <script>
+    (function () {
+      let bagCount = 2;
+      let bagTotal = 1298;
+      const bagBadge = document.getElementById('bag-badge');
+      const bagTotalEl = document.getElementById('bag-total');
+      const bagItemsEl = document.getElementById('bag-items');
+
+      document.querySelectorAll('.concern-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          document.querySelectorAll('.concern-pill').forEach(function (p) {
+            p.classList.remove('bg-lime-accent', 'text-on-lime-accent');
+            p.classList.add('bg-light-surface-container-low', 'text-light-on-surface');
+          });
+          pill.classList.remove('bg-light-surface-container-low', 'text-light-on-surface');
+          pill.classList.add('bg-lime-accent', 'text-on-lime-accent');
+          const concern = pill.getAttribute('data-concern');
+          document.getElementById('concern-active-label').textContent = concern;
+          document.getElementById('concern-match-title').textContent = pill.getAttribute('data-rec');
+          document.getElementById('concern-match-price').textContent = 'Best match for ' + concern + ' · ₹' + pill.getAttribute('data-price');
+        });
+      });
+
+      document.getElementById('discover-search').addEventListener('input', function () {
+        const q = this.value.trim().toLowerCase();
+        document.querySelectorAll('.discover-card').forEach(function (card) {
+          const match = !q || card.textContent.toLowerCase().includes(q);
+          card.classList.toggle('hidden', !match);
+        });
+      });
+
+      ['open-scan-btn', 'open-scan-top-btn'].forEach(function (id) {
+        document.getElementById(id).addEventListener('click', function () {
+          document.getElementById('scan-modal').showModal();
+        });
+      });
+
+      document.getElementById('run-scan-btn').addEventListener('click', function () {
+        if (document.getElementById('scan-consent').checked) {
+          document.getElementById('scan-result').classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('open-bag-btn').addEventListener('click', function () {
+        document.getElementById('bag-modal').showModal();
+      });
+
+      document.querySelectorAll('[data-close-dialog]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const dlg = document.getElementById(btn.getAttribute('data-close-dialog'));
+          if (dlg && dlg.open) dlg.close();
+        });
+      });
+
+      document.querySelectorAll('.add-to-bag-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const name = btn.getAttribute('data-add-product');
+          const price = Number(btn.getAttribute('data-price') || 599);
+          bagCount += 1;
+          bagTotal += price;
+          bagBadge.textContent = String(bagCount);
+          bagTotalEl.textContent = '₹' + bagTotal.toLocaleString('en-IN');
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between';
+          row.innerHTML = '<span>' + name + '</span><span class="tabular-nums font-title">₹' + price + '</span>';
+          bagItemsEl.appendChild(row);
+          btn.textContent = 'Added ✓';
+          setTimeout(function () { btn.textContent = 'Add'; }, 900);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMEA — Profile &amp; Orders</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="480df122b8572f8c===../../design-systems/lumea-social-shop/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'lime-accent': '#9ED368',
+        'on-lime-accent': '#16260A',
+        'trending-bg': '#F3F5FB',
+        'trending-title': '#4B63A6',
+        'verified-blue': '#3B82F6',
+        'light-primary': '#1A1A1E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2E2E34',
+        'light-on-primary-container': '#F4F4F6',
+        'light-secondary': '#4B63A6',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F3F5FB',
+        'light-on-secondary-container': '#243463',
+        'light-tertiary': '#2E5A1C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EBF6DF',
+        'light-on-tertiary-container': '#16260A',
+        'light-error': '#C62828',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDECEC',
+        'light-on-error-container': '#690005',
+        'light-background': '#F4F4F6',
+        'light-on-background': '#1A1A1E',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E5E5EA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F6',
+        'light-surface-container': '#EBEBF0',
+        'light-surface-container-high': '#E2E2E7',
+        'light-surface-container-highest': '#D8D8DF',
+        'light-on-surface': '#1A1A1E',
+        'light-surface-variant': '#E5E5EA',
+        'light-on-surface-variant': '#66666E',
+        'light-outline': '#8E8E93',
+        'light-outline-variant': '#E2E2E7',
+        'light-inverse-surface': '#1A1A1E',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#9ED368',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#9ED368',
+        'dark-on-primary': '#16260A',
+        'dark-primary-container': '#2E5A1C',
+        'dark-on-primary-container': '#EBF6DF',
+        'dark-secondary': '#9DB2F0',
+        'dark-on-secondary': '#17254F',
+        'dark-secondary-container': '#2E3F73',
+        'dark-on-secondary-container': '#F3F5FB',
+        'dark-tertiary': '#9ED368',
+        'dark-on-tertiary': '#16260A',
+        'dark-tertiary-container': '#2E5A1C',
+        'dark-on-tertiary-container': '#EBF6DF',
+        'dark-error': '#FF6B6B',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FDECEC',
+        'dark-background': '#111114',
+        'dark-on-background': '#F4F4F6',
+        'dark-surface': '#18181C',
+        'dark-surface-dim': '#111114',
+        'dark-surface-bright': '#2C2C32',
+        'dark-surface-container-lowest': '#111114',
+        'dark-surface-container-low': '#1E1E24',
+        'dark-surface-container': '#25252C',
+        'dark-surface-container-high': '#2E2E36',
+        'dark-surface-container-highest': '#383842',
+        'dark-on-surface': '#F4F4F6',
+        'dark-surface-variant': '#2C2C34',
+        'dark-on-surface-variant': '#A8A8B2',
+        'dark-outline': '#8E8E98',
+        'dark-outline-variant': '#2E2E36',
+        'dark-inverse-surface': '#F4F4F6',
+        'dark-inverse-on-surface': '#1A1A1E',
+        'dark-inverse-primary': '#1A1A1E',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section-sm': '24px',
+        'section-lg': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-background flex flex-col pb-24">
+
+    <!-- Offer Announcement Strip -->
+    <div class="w-full bg-light-primary text-light-on-primary px-4 py-1.5 text-center">
+      <p data-design-text-token="label-sm" class="font-label text-label-sm">
+        420 Glow Coins Available · Redeem ₹100 Off Next Order
+      </p>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-light-background px-4 pt-3 pb-2 flex items-center justify-between gap-3">
+      <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Profile</h1>
+      <a href="../lumea-skin-passport-mobile/LumeaSkinPassportMobile.html" class="rounded-full bg-lime-accent text-on-lime-accent px-3 py-1.5 font-label text-label-sm inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">face_retouching_natural</span>
+        <span>Skin Score · 84</span>
+      </a>
+    </header>
+
+    <!-- Main White Rounded Sheet -->
+    <main class="flex-1 rounded-t-xl bg-light-surface px-4 pt-4 pb-6 flex flex-col gap-6">
+
+      <!-- User Identity & Glow Coins -->
+      <section class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgF8_QR90XOJyw5uIz4GbRN3SW6jF4znahKiE9uwLDybjJcrSf7OdcKy8U9L-gOJG2RTXEXybqOrLqURDGx1nBO_yIJfd1OGvJAlqAyslaDAxW10AXDehqxNPlSiWmxiAQB_HOM8_vHTonQsGAYsTrE6E9B5JzcqqDduT7mssXTJKVDsQ4OYATOcZ9TYHGoy88Z7ZON5GQ5wW3L3k7SyZ7XELfdsQOgUcwIJNhDNXJ4zdU6mtWegd9RQ" alt="Ananya Sharma" class="w-14 h-14 rounded-full object-cover border-2 border-lime-accent shrink-0" data-stitch-original-src="babe553f99e20f75===../../images/hero_lumea_glow.jpg">
+          <div class="flex flex-col">
+            <div class="flex items-center gap-1">
+              <span class="font-title text-title-lg text-light-on-surface">Ananya Sharma</span>
+              <span class="material-symbols-outlined text-body-md text-verified-blue shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            </div>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Mumbai · Combination · Privé</span>
+          </div>
+        </div>
+        <div class="rounded-lg bg-light-tertiary-container px-3 py-2 text-center shrink-0">
+          <span class="font-title text-title-md text-light-on-tertiary-container tabular-nums">420</span>
+          <p class="font-label text-label-sm text-light-tertiary">Coins</p>
+        </div>
+      </section>
+
+      <!-- Creator Earnings & Bio-Link Storefront Card -->
+      <section aria-label="Creator earnings and bio link" class="rounded-xl bg-light-primary text-light-on-primary p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="font-label text-label-sm text-lime-accent">AFFILIATE CREATOR · 15% COMMISSION</span>
+            <h2 class="font-headline text-headline-lg-mobile text-light-on-primary tabular-nums">₹4,850 Earned</h2>
+          </div>
+          <span class="rounded-full bg-lime-accent text-on-lime-accent px-2.5 py-1 font-label text-label-sm tabular-nums shrink-0">₹1,240 Ready</span>
+        </div>
+        <p class="font-body text-body-sm text-light-on-primary/90 truncate">Bio Link: med.barg.in/@ananya.glow</p>
+        <div class="grid grid-cols-2 gap-2">
+          <a href="../lumea-creator-earn-mobile/LumeaCreatorEarnMobile.html" class="rounded-full bg-lime-accent text-on-lime-accent py-2 px-3 font-label text-label-sm text-center">Earn &amp; Withdraw</a>
+          <a href="../lumea-bio-storefront-mobile/LumeaBioStorefrontMobile.html" class="rounded-full bg-light-primary-container text-light-on-primary py-2 px-3 font-label text-label-sm text-center">My Bio Storefront</a>
+        </div>
+      </section>
+
+      <!-- LUMEA Account Shortcuts -->
+      <section aria-label="LUMEA tools and shortcuts" class="grid grid-cols-2 gap-2.5">
+        <a href="../lumea-progress-weather-mobile/LumeaProgressWeatherMobile.html" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3 flex items-center gap-2">
+          <span class="material-symbols-outlined text-title-md text-light-tertiary shrink-0" aria-hidden="true">wb_sunny</span>
+          <span class="font-label text-label-sm text-light-on-surface truncate">Skin Diary &amp; UV</span>
+        </a>
+        <a href="../lumea-prive-promise-mobile/LumeaPrivePromiseMobile.html" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3 flex items-center gap-2">
+          <span class="material-symbols-outlined text-title-md text-light-secondary shrink-0" aria-hidden="true">workspace_premium</span>
+          <span class="font-label text-label-sm text-light-on-surface truncate">Privé &amp; Promise</span>
+        </a>
+        <a href="../lumea-derm-planner-mobile/LumeaDermPlannerMobile.html" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3 flex items-center gap-2">
+          <span class="material-symbols-outlined text-title-md text-light-tertiary shrink-0" aria-hidden="true">medical_services</span>
+          <span class="font-label text-label-sm text-light-on-surface truncate">Derm Consult</span>
+        </a>
+        <a href="../lumea-lab-safety-mobile/LumeaLabSafetyMobile.html" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3 flex items-center gap-2">
+          <span class="material-symbols-outlined text-title-md text-light-secondary shrink-0" aria-hidden="true">biotech</span>
+          <span class="font-label text-label-sm text-light-on-surface truncate">Lab COA &amp; Safety</span>
+        </a>
+      </section>
+
+      <!-- Live Order Tracking -->
+      <section class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="font-label text-label-sm text-light-tertiary">ACTIVE ORDER · #LUM-8492</span>
+            <h2 class="font-title text-title-md text-light-on-surface">Arriving Thursday by 7 PM</h2>
+          </div>
+          <span class="font-title text-title-md text-light-on-surface tabular-nums">₹1,038</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-1.5 text-center font-label text-label-sm">
+          <div class="flex flex-col items-center gap-1">
+            <span class="w-6 h-6 rounded-full bg-lime-accent text-on-lime-accent flex items-center justify-center"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span></span>
+            <span>Confirmed</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <span class="w-6 h-6 rounded-full bg-lime-accent text-on-lime-accent flex items-center justify-center"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span></span>
+            <span>Packed</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <span class="w-6 h-6 rounded-full bg-lime-accent text-on-lime-accent flex items-center justify-center"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">local_shipping</span></span>
+            <span>Shipped</span>
+          </div>
+          <div class="flex flex-col items-center gap-1 text-light-on-surface-variant">
+            <span class="w-6 h-6 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">home</span></span>
+            <span>Delivered</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+          <span class="font-body text-body-sm text-light-on-surface-variant">Need help with your routine or order?</span>
+          <a href="../lumea-community-mobile/LumeaCommunityMobile.html" class="rounded-full bg-light-primary text-light-on-primary px-3 py-1.5 font-label text-label-sm">WhatsApp Help</a>
+        </div>
+      </section>
+
+      <!-- Auto-Replenish Subscription Card -->
+      <section class="rounded-lg bg-trending-bg p-4 flex items-center justify-between gap-3">
+        <div class="flex flex-col gap-0.5">
+          <span class="font-label text-label-sm text-trending-title">AUTO-REPLENISH · SAVE 10%</span>
+          <p class="font-title text-title-md text-light-on-surface">30-Day Serum Refill</p>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Pause or skip anytime with 1 tap</span>
+        </div>
+        <button type="button" id="replenish-btn" class="shrink-0 rounded-full bg-light-primary text-light-on-primary px-3.5 py-2 font-label text-label-sm">Active ✓</button>
+      </section>
+
+      <!-- Saved Tabs: Products / Reels / Past Orders -->
+      <section class="flex flex-col gap-3">
+        <div class="flex gap-2">
+          <button type="button" data-tab="saved-products" class="profile-tab rounded-full bg-light-primary text-light-on-primary px-3.5 py-1.5 font-label text-label-sm">Saved (2)</button>
+          <button type="button" data-tab="saved-reels" class="profile-tab rounded-full bg-light-surface-container-low text-light-on-surface px-3.5 py-1.5 font-label text-label-sm">Reels (2)</button>
+          <button type="button" data-tab="past-orders" class="profile-tab rounded-full bg-light-surface-container-low text-light-on-surface px-3.5 py-1.5 font-label text-label-sm">Past Orders</button>
+        </div>
+
+        <div id="saved-products" class="tab-panel grid grid-cols-2 gap-3">
+          <a href="../lumea-product-mobile/LumeaProductMobile.html" class="rounded-lg bg-light-surface border border-light-outline-variant p-2.5 flex flex-col gap-1.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAoTUA9qq199ygqOfTRrfqpocNxP2BiDy03uiSnTuKeljSmC4uk8y7U8Z9oFgW0uasvNxbCN5qCBsJnQLevhDUxoUd4kmUPE-qncWtt_WikH_f9C4Xe4-hDMSqS3Mv5wPTGdi7Jnom-a__2wyCadNu4soWLSxrsBLGBpkaPtsjyrDLz-5MpVAnU5jw3qZfWkJW6_6biZi8rHHcIk-jXn7EzulY8hAqqiiNoIgqFUd0TvgZ1gYTdXJRHouPAyHJ95B4" alt="Niacinamide Glow Serum" class="w-full h-28 rounded-md object-cover" data-stitch-original-src="1d7fd6f979b08def===../../images/prod_niacinamide_serum.jpg">
+            <span class="font-title text-title-md text-light-on-surface">Niacinamide Serum</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">₹599 · 30 ml</span>
+          </a>
+          <a href="../lumea-product-mobile/LumeaProductMobile.html" class="rounded-lg bg-light-surface border border-light-outline-variant p-2.5 flex flex-col gap-1.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCYW9C6gISLkc_8BnSpknQ3vyJmHu1G-ie8JUrSUDsGETv5iFhlcKGBxkyGYQ9zFhtxMIPt7652GB0wPxf9E5Mg-6DXJszBC_QB1usTDOkcKQIVHF-rFTDgiMNiBsqrLOQYvPZ3ubbPBfBrndrikNUf6UtlDY16hgKZ_Sgm0Lk4P0lSwPkb2vBRpQdlzklW79mGPmnR8IL3f4aPz1SdVUpK86OMf_0Ic_H6YWil3wZW20a1yfVxjVujxjOa" alt="Saffron &amp; Niacinamide Cream" class="w-full h-28 rounded-md object-cover" data-stitch-original-src="1b40cddb54d8eec6===../../images/prod_saffron_cream.jpg">
+            <span class="font-title text-title-md text-light-on-surface">Saffron Cream</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">₹699 · 50 g</span>
+          </a>
+        </div>
+
+        <div id="saved-reels" class="tab-panel hidden grid grid-cols-2 gap-3">
+          <div class="rounded-lg bg-light-surface border border-light-outline-variant overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgF8_QR90XOJyw5uIz4GbRN3SW6jF4znahKiE9uwLDybjJcrSf7OdcKy8U9L-gOJG2RTXEXybqOrLqURDGx1nBO_yIJfd1OGvJAlqAyslaDAxW10AXDehqxNPlSiWmxiAQB_HOM8_vHTonQsGAYsTrE6E9B5JzcqqDduT7mssXTJKVDsQ4OYATOcZ9TYHGoy88Z7ZON5GQ5wW3L3k7SyZ7XELfdsQOgUcwIJNhDNXJ4zdU6mtWegd9RQ" alt="3-Step Glow" class="w-full h-32 object-cover" data-stitch-original-src="babe553f99e20f75===../../images/hero_lumea_glow.jpg">
+            <div class="p-2.5"><span class="font-title text-title-md text-light-on-surface">3-Step Glow</span></div>
+          </div>
+          <div class="rounded-lg bg-light-surface border border-light-outline-variant overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDHRpATRHnPXgq9VwL1MFyUko1AX_V6yPmIT3uMDEXP01szdzV1lgb0cPoK8GLe2I8VrxvRx6hud--4e92fp5tbz7HIQWEtDJrIS8wPCOQgGNcq9Abspd1pDViAeFTqGLMbVj3oGfbh6zOD4oFXgnwwCs4xoOTR27TXueb0YQzCB5g8Y66Ef0ZhKq-GLIlmyrpIr6o418u3cdEhf4j52uPP2mWUvyxOxI7NIYoWRU6JhBOv3rbPPzq0oLU" alt="Scalp Massage" class="w-full h-32 object-cover" data-stitch-original-src="56b8e62854bfcc1e===../../images/prod_hair_elixir.jpg">
+            <div class="p-2.5"><span class="font-title text-title-md text-light-on-surface">Scalp Massage</span></div>
+          </div>
+        </div>
+
+        <div id="past-orders" class="tab-panel hidden flex flex-col gap-2">
+          <div class="rounded-lg bg-light-surface border border-light-outline-variant p-3 flex items-center justify-between">
+            <div>
+              <span class="font-title text-title-md text-light-on-surface">Order #LUM-7910</span>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Delivered Nov 18 · UPI</p>
+            </div>
+            <span class="font-title text-title-md tabular-nums">₹1,298</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Primary mobile navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-light-surface border-t border-light-outline-variant px-3 py-2 flex items-center justify-around">
+      <a href="../lumea-social-shop/LumeaSocialShop.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../lumea-discover-mobile/LumeaDiscoverMobile.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">explore</span>
+        <span class="font-label text-label-sm">Discover</span>
+      </a>
+      <a href="../lumea-community-mobile/LumeaCommunityMobile.html" aria-label="Community" class="w-11 h-11 rounded-full bg-lime-accent text-on-lime-accent flex items-center justify-center shadow-md hover:opacity-90">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+      </a>
+      <a href="../lumea-shop-mobile/LumeaShopMobile.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+        <span class="font-label text-label-sm">Shop</span>
+      </a>
+      <a href="#top" class="flex flex-col items-center gap-0.5 text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.profile-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const target = tab.getAttribute('data-tab');
+          document.querySelectorAll('.profile-tab').forEach(function (t) {
+            t.classList.remove('bg-light-primary', 'text-light-on-primary');
+            t.classList.add('bg-light-surface-container-low', 'text-light-on-surface');
+          });
+          tab.classList.remove('bg-light-surface-container-low', 'text-light-on-surface');
+          tab.classList.add('bg-light-primary', 'text-light-on-primary');
+          document.querySelectorAll('.tab-panel').forEach(function (panel) {
+            panel.classList.toggle('hidden', panel.id !== target);
+          });
+        });
+      });
+
+      document.getElementById('replenish-btn').addEventListener('click', function () {
+        const active = this.textContent.includes('Active');
+        this.textContent = active ? 'Paused' : 'Active ✓';
+        this.classList.toggle('bg-light-primary', !active);
+        this.classList.toggle('text-light-on-primary', !active);
+        this.classList.toggle('bg-light-surface', active);
+        this.classList.toggle('text-light-on-surface', active);
+      });
+    })();
+  </script>
+
+
+</body></html>

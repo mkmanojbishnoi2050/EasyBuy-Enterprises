@@ -1,0 +1,735 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMEA — Community</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="480df122b8572f8c===../../design-systems/lumea-social-shop/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'lime-accent': '#9ED368',
+        'on-lime-accent': '#16260A',
+        'trending-bg': '#F3F5FB',
+        'trending-title': '#4B63A6',
+        'verified-blue': '#3B82F6',
+        'light-primary': '#1A1A1E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2E2E34',
+        'light-on-primary-container': '#F4F4F6',
+        'light-secondary': '#4B63A6',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F3F5FB',
+        'light-on-secondary-container': '#243463',
+        'light-tertiary': '#2E5A1C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EBF6DF',
+        'light-on-tertiary-container': '#16260A',
+        'light-error': '#C62828',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDECEC',
+        'light-on-error-container': '#690005',
+        'light-background': '#F4F4F6',
+        'light-on-background': '#1A1A1E',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E5E5EA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F6',
+        'light-surface-container': '#EBEBF0',
+        'light-surface-container-high': '#E2E2E7',
+        'light-surface-container-highest': '#D8D8DF',
+        'light-on-surface': '#1A1A1E',
+        'light-surface-variant': '#E5E5EA',
+        'light-on-surface-variant': '#66666E',
+        'light-outline': '#8E8E93',
+        'light-outline-variant': '#E2E2E7',
+        'light-inverse-surface': '#1A1A1E',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#9ED368',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#9ED368',
+        'dark-on-primary': '#16260A',
+        'dark-primary-container': '#2E5A1C',
+        'dark-on-primary-container': '#EBF6DF',
+        'dark-secondary': '#9DB2F0',
+        'dark-on-secondary': '#17254F',
+        'dark-secondary-container': '#2E3F73',
+        'dark-on-secondary-container': '#F3F5FB',
+        'dark-tertiary': '#9ED368',
+        'dark-on-tertiary': '#16260A',
+        'dark-tertiary-container': '#2E5A1C',
+        'dark-on-tertiary-container': '#EBF6DF',
+        'dark-error': '#FF6B6B',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FDECEC',
+        'dark-background': '#111114',
+        'dark-on-background': '#F4F4F6',
+        'dark-surface': '#18181C',
+        'dark-surface-dim': '#111114',
+        'dark-surface-bright': '#2C2C32',
+        'dark-surface-container-lowest': '#111114',
+        'dark-surface-container-low': '#1E1E24',
+        'dark-surface-container': '#25252C',
+        'dark-surface-container-high': '#2E2E36',
+        'dark-surface-container-highest': '#383842',
+        'dark-on-surface': '#F4F4F6',
+        'dark-surface-variant': '#2C2C34',
+        'dark-on-surface-variant': '#A8A8B2',
+        'dark-outline': '#8E8E98',
+        'dark-outline-variant': '#2E2E36',
+        'dark-inverse-surface': '#F4F4F6',
+        'dark-inverse-on-surface': '#1A1A1E',
+        'dark-inverse-primary': '#1A1A1E',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section-sm': '24px',
+        'section-lg': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-background flex flex-col pb-24">
+
+    <!-- Offer Announcement Strip -->
+    <div class="w-full bg-light-primary text-light-on-primary px-4 py-1.5 text-center">
+      <p data-design-text-token="label-sm" class="font-label text-label-sm">
+        Free India Shipping · Up to 25% Off Skincare · Code: GLOW20
+      </p>
+    </div>
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-light-background px-4 pt-3 pb-2 flex items-center justify-between gap-3">
+      <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Community</h1>
+      <div class="flex items-center gap-2">
+        <button type="button" id="header-post-btn" class="rounded-full bg-lime-accent text-on-lime-accent px-3 py-1.5 font-label text-label-sm inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit_square</span>
+          <span>Post</span>
+        </button>
+        <button type="button" id="open-bag-btn" aria-label="Shopping Bag" class="relative w-9 h-9 rounded-full bg-light-surface text-light-on-surface flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+          <span id="bag-badge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-lime-accent text-on-lime-accent font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Stories Row -->
+    <section aria-label="Community Stories" class="px-4 py-3 flex items-center gap-3 overflow-x-auto no-scrollbar">
+      <button type="button" class="open-composer-trigger shrink-0 flex flex-col items-center gap-1.5">
+        <span class="w-16 h-16 rounded-full bg-light-surface flex items-center justify-center border border-light-outline-variant">
+          <span class="material-symbols-outlined text-headline-md text-light-on-surface" aria-hidden="true">add</span>
+        </span>
+        <span class="font-body text-body-sm text-light-on-surface">Add Story</span>
+      </button>
+      <button type="button" data-creator="Ananya Sharma" data-handle="@ananya.glow" data-media="../../images/journal_routine.jpg" data-product="Niacinamide Glow Serum" data-rating="4.9" data-reviews="1,240" data-price="599" data-thumb="../../images/prod_niacinamide_serum.jpg" class="story-trigger shrink-0 flex flex-col items-center gap-1.5">
+        <span class="relative w-16 h-16 rounded-full p-0.5 bg-lime-accent">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgF8_QR90XOJyw5uIz4GbRN3SW6jF4znahKiE9uwLDybjJcrSf7OdcKy8U9L-gOJG2RTXEXybqOrLqURDGx1nBO_yIJfd1OGvJAlqAyslaDAxW10AXDehqxNPlSiWmxiAQB_HOM8_vHTonQsGAYsTrE6E9B5JzcqqDduT7mssXTJKVDsQ4OYATOcZ9TYHGoy88Z7ZON5GQ5wW3L3k7SyZ7XELfdsQOgUcwIJNhDNXJ4zdU6mtWegd9RQ" alt="Ananya" class="w-full h-full rounded-full object-cover border-2 border-light-surface" data-stitch-original-src="babe553f99e20f75===../../images/hero_lumea_glow.jpg">
+          <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full bg-light-primary text-light-on-primary px-1.5 py-0.5 font-label text-label-sm tabular-nums whitespace-nowrap">★ 4.9</span>
+        </span>
+        <span class="font-body text-body-sm text-light-on-surface">Ananya</span>
+      </button>
+      <button type="button" data-creator="Meera Nair" data-handle="@meera.care" data-media="../../images/prod_hair_elixir.jpg" data-product="Rosemary Hair Density Serum" data-rating="4.8" data-reviews="860" data-price="749" data-thumb="../../images/prod_hair_elixir.jpg" class="story-trigger shrink-0 flex flex-col items-center gap-1.5">
+        <span class="relative w-16 h-16 rounded-full p-0.5 bg-lime-accent">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC-HqEumJlwVfX8gHrze6oI16GUSf7OzqllAyyoEVDHf5OYD1jDkYlEf4i5f2SNs8CVUFY5l8ZfZJG7AL6dN36PWWJ1AxgEoVTqsvM0hBnk4MLW0FULZs3mPt4YtknF1zpxNtABAEompFCRQ0YdPzJu81-SnEEsm9WGU9AcyOgB8-tdky72gnoecevmE-y6vCmhsYtm-rVwmkOPdwh3EnNQIskd52jJJpj12SD1i5q9kWsHwwdzU6oTyhuTOgDP" alt="Meera" class="w-full h-full rounded-full object-cover border-2 border-light-surface" data-stitch-original-src="01a052944a056859===../../images/ai_skin_scan_preview.jpg">
+          <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full bg-light-primary text-light-on-primary px-1.5 py-0.5 font-label text-label-sm tabular-nums whitespace-nowrap">★ 4.8</span>
+        </span>
+        <span class="font-body text-body-sm text-light-on-surface">Meera</span>
+      </button>
+      <button type="button" data-creator="Kavya Rao" data-handle="@kavya.skin" data-media="../../images/prod_detan_pack.jpg" data-product="Botanical De-Tan Pack" data-rating="4.7" data-reviews="640" data-price="499" data-thumb="../../images/prod_detan_pack.jpg" class="story-trigger shrink-0 flex flex-col items-center gap-1.5">
+        <span class="relative w-16 h-16 rounded-full p-0.5 bg-lime-accent">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAoTUA9qq199ygqOfTRrfqpocNxP2BiDy03uiSnTuKeljSmC4uk8y7U8Z9oFgW0uasvNxbCN5qCBsJnQLevhDUxoUd4kmUPE-qncWtt_WikH_f9C4Xe4-hDMSqS3Mv5wPTGdi7Jnom-a__2wyCadNu4soWLSxrsBLGBpkaPtsjyrDLz-5MpVAnU5jw3qZfWkJW6_6biZi8rHHcIk-jXn7EzulY8hAqqiiNoIgqFUd0TvgZ1gYTdXJRHouPAyHJ95B4" alt="Kavya" class="w-full h-full rounded-full object-cover border-2 border-light-surface" data-stitch-original-src="1d7fd6f979b08def===../../images/prod_niacinamide_serum.jpg">
+          <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full bg-light-primary text-light-on-primary px-1.5 py-0.5 font-label text-label-sm tabular-nums whitespace-nowrap">★ 4.7</span>
+        </span>
+        <span class="font-body text-body-sm text-light-on-surface">Kavya</span>
+      </button>
+      <button type="button" data-creator="Riya Malhotra" data-handle="@riya.m" data-media="../../images/prod_saffron_cream.jpg" data-product="Saffron &amp; Niacinamide Cream" data-rating="4.8" data-reviews="1,510" data-price="699" data-thumb="../../images/prod_saffron_cream.jpg" class="story-trigger shrink-0 flex flex-col items-center gap-1.5">
+        <span class="relative w-16 h-16 rounded-full p-0.5 bg-lime-accent">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCYW9C6gISLkc_8BnSpknQ3vyJmHu1G-ie8JUrSUDsGETv5iFhlcKGBxkyGYQ9zFhtxMIPt7652GB0wPxf9E5Mg-6DXJszBC_QB1usTDOkcKQIVHF-rFTDgiMNiBsqrLOQYvPZ3ubbPBfBrndrikNUf6UtlDY16hgKZ_Sgm0Lk4P0lSwPkb2vBRpQdlzklW79mGPmnR8IL3f4aPz1SdVUpK86OMf_0Ic_H6YWil3wZW20a1yfVxjVujxjOa" alt="Riya" class="w-full h-full rounded-full object-cover border-2 border-light-surface" data-stitch-original-src="1b40cddb54d8eec6===../../images/prod_saffron_cream.jpg">
+          <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full bg-light-primary text-light-on-primary px-1.5 py-0.5 font-label text-label-sm tabular-nums whitespace-nowrap">★ 4.8</span>
+        </span>
+        <span class="font-body text-body-sm text-light-on-surface">Riya</span>
+      </button>
+    </section>
+
+    <!-- Main White Rounded Sheet -->
+    <main class="flex-1 rounded-t-xl bg-light-surface px-4 pt-4 pb-6 flex flex-col gap-5">
+
+      <!-- Post Composer Bar -->
+      <section aria-label="Create post" class="rounded-lg bg-light-surface border border-light-outline-variant p-3.5 flex flex-col gap-2.5">
+        <div class="flex items-center gap-2.5">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgF8_QR90XOJyw5uIz4GbRN3SW6jF4znahKiE9uwLDybjJcrSf7OdcKy8U9L-gOJG2RTXEXybqOrLqURDGx1nBO_yIJfd1OGvJAlqAyslaDAxW10AXDehqxNPlSiWmxiAQB_HOM8_vHTonQsGAYsTrE6E9B5JzcqqDduT7mssXTJKVDsQ4OYATOcZ9TYHGoy88Z7ZON5GQ5wW3L3k7SyZ7XELfdsQOgUcwIJNhDNXJ4zdU6mtWegd9RQ" alt="Your profile" class="w-9 h-9 rounded-full object-cover" data-stitch-original-src="babe553f99e20f75===../../images/hero_lumea_glow.jpg">
+          <button type="button" id="open-composer-btn" class="flex-1 text-left rounded-full bg-light-surface-container-low px-4 py-2 font-body text-body-sm text-light-on-surface-variant">
+            Share your routine, review, or ask...
+          </button>
+        </div>
+        <div class="flex items-center justify-around pt-1 border-t border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">
+          <button type="button" class="open-composer-trigger inline-flex items-center gap-1.5 py-1 hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-body-md text-light-tertiary" aria-hidden="true">photo_camera</span>
+            <span>Photo</span>
+          </button>
+          <button type="button" class="open-composer-trigger inline-flex items-center gap-1.5 py-1 hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">videocam</span>
+            <span>Video Reel</span>
+          </button>
+          <button type="button" class="open-composer-trigger inline-flex items-center gap-1.5 py-1 hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-body-md text-light-on-surface" aria-hidden="true">sell</span>
+            <span>Tag Product</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Feed Filter Chips -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button type="button" data-filter="all" class="feed-filter-btn shrink-0 rounded-full bg-light-primary text-light-on-primary px-3.5 py-1.5 font-label text-label-sm">All Posts</button>
+        <button type="button" data-filter="video" class="feed-filter-btn shrink-0 rounded-full bg-light-surface-container-low text-light-on-surface px-3.5 py-1.5 font-label text-label-sm">Reels &amp; Video</button>
+        <button type="button" data-filter="photo" class="feed-filter-btn shrink-0 rounded-full bg-light-surface-container-low text-light-on-surface px-3.5 py-1.5 font-label text-label-sm">Routines</button>
+        <button type="button" data-filter="qa" class="feed-filter-btn shrink-0 rounded-full bg-light-surface-container-low text-light-on-surface px-3.5 py-1.5 font-label text-label-sm">Q&amp;A</button>
+      </div>
+
+      <!-- Community Feed -->
+      <section id="community-feed" class="flex flex-col gap-4">
+
+        <!-- Post 1: Photo Post -->
+        <article data-post-type="photo" class="feed-post rounded-lg bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col">
+          <header class="p-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgF8_QR90XOJyw5uIz4GbRN3SW6jF4znahKiE9uwLDybjJcrSf7OdcKy8U9L-gOJG2RTXEXybqOrLqURDGx1nBO_yIJfd1OGvJAlqAyslaDAxW10AXDehqxNPlSiWmxiAQB_HOM8_vHTonQsGAYsTrE6E9B5JzcqqDduT7mssXTJKVDsQ4OYATOcZ9TYHGoy88Z7ZON5GQ5wW3L3k7SyZ7XELfdsQOgUcwIJNhDNXJ4zdU6mtWegd9RQ" alt="Ananya Sharma" class="w-9 h-9 rounded-full object-cover border border-lime-accent" data-stitch-original-src="babe553f99e20f75===../../images/hero_lumea_glow.jpg">
+              <div>
+                <div class="flex items-center gap-1">
+                  <span class="font-title text-title-md text-light-on-surface">Ananya Sharma</span>
+                  <span class="material-symbols-outlined text-body-md text-verified-blue" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                </div>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Mumbai · 2h ago</span>
+              </div>
+            </div>
+            <button type="button" class="follow-btn rounded-full bg-light-surface-container-low px-3 py-1 font-label text-label-sm text-light-on-surface">Follow</button>
+          </header>
+
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8yI89hIqIGX9020yJ-Looiv2uepPdVUzP5n9qnDrTtcgc3FVw1_nKcjxrpGEauW59y4wbqZvJiOUUN2mGBkZMf1BWysAtZ4aM1LqSFkqVYjKeGCFsejJlLi3Sq_h0i9T0fml1L22Y78bMIi_-RgwXqzGYrhJg7-Ey9B8JpfeOzzHkntGZixuMPhFJTCVPK3VubwcsOlRUN1vfm90EtfJwYFibaLdlIP5ABDKjugD6CbPMrL6aYP80" alt="Morning glass-skin routine flat lay" class="w-full h-60 object-cover" data-stitch-original-src="9f089303b810e641===../../images/journal_routine.jpg">
+            <button type="button" data-add-product="Niacinamide Glow Serum" data-price="599" class="add-to-bag-btn absolute bottom-3 left-3 rounded-full bg-light-surface/95 px-3 py-1.5 flex items-center gap-1.5 shadow-md font-label text-label-sm text-light-on-surface">
+              <span class="material-symbols-outlined text-body-md text-light-tertiary" aria-hidden="true">shopping_bag</span>
+              <span>Niacinamide Serum · ₹599</span>
+            </button>
+          </div>
+
+          <div class="p-3.5 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-4">
+                <button type="button" class="social-like-btn inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface tabular-nums">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+                  <span>345</span>
+                </button>
+                <button type="button" class="focus-comment-btn inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant tabular-nums">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat_bubble_outline</span>
+                  <span>24</span>
+                </button>
+                <button type="button" aria-label="Share post" class="inline-flex items-center text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">share</span>
+                </button>
+              </div>
+              <button type="button" aria-label="Save post" class="bookmark-btn text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmark_border</span>
+              </button>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface">
+              <span class="font-title">ananya.glow</span> Layering Niacinamide Glow Serum under Saffron Cream kept my barrier calm all week in Mumbai humidity. <span class="text-light-secondary">#lumeaglow</span>
+            </p>
+            <div class="comment-list flex flex-col gap-1 pt-2 border-t border-light-outline-variant font-body text-body-sm">
+              <p><span class="font-title text-light-on-surface">kavya.skin</span> Does this pill under sunscreen?</p>
+              <p><span class="font-title text-light-on-surface">ananya.glow</span> Not at all! Wait 30s before SPF.</p>
+            </div>
+            <form class="comment-form flex items-center gap-2 pt-1">
+              <input type="text" required placeholder="Add a comment..." class="flex-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-1.5 font-body text-body-sm">
+              <button type="submit" class="rounded-full bg-lime-accent text-on-lime-accent px-3 py-1.5 font-label text-label-sm">Post</button>
+            </form>
+          </div>
+        </article>
+
+        <!-- Post 2: Video Reel Post -->
+        <article data-post-type="video" class="feed-post rounded-lg bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col">
+          <header class="p-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC-HqEumJlwVfX8gHrze6oI16GUSf7OzqllAyyoEVDHf5OYD1jDkYlEf4i5f2SNs8CVUFY5l8ZfZJG7AL6dN36PWWJ1AxgEoVTqsvM0hBnk4MLW0FULZs3mPt4YtknF1zpxNtABAEompFCRQ0YdPzJu81-SnEEsm9WGU9AcyOgB8-tdky72gnoecevmE-y6vCmhsYtm-rVwmkOPdwh3EnNQIskd52jJJpj12SD1i5q9kWsHwwdzU6oTyhuTOgDP" alt="Meera Nair" class="w-9 h-9 rounded-full object-cover border border-lime-accent" data-stitch-original-src="01a052944a056859===../../images/ai_skin_scan_preview.jpg">
+              <div>
+                <div class="flex items-center gap-1">
+                  <span class="font-title text-title-md text-light-on-surface">Meera Nair</span>
+                  <span class="material-symbols-outlined text-body-md text-verified-blue" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                </div>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Bengaluru · Video Reel · 0:34</span>
+              </div>
+            </div>
+            <button type="button" class="follow-btn rounded-full bg-light-surface-container-low px-3 py-1 font-label text-label-sm text-light-on-surface">Follow</button>
+          </header>
+
+          <div class="relative bg-light-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDHRpATRHnPXgq9VwL1MFyUko1AX_V6yPmIT3uMDEXP01szdzV1lgb0cPoK8GLe2I8VrxvRx6hud--4e92fp5tbz7HIQWEtDJrIS8wPCOQgGNcq9Abspd1pDViAeFTqGLMbVj3oGfbh6zOD4oFXgnwwCs4xoOTR27TXueb0YQzCB5g8Y66Ef0ZhKq-GLIlmyrpIr6o418u3cdEhf4j52uPP2mWUvyxOxI7NIYoWRU6JhBOv3rbPPzq0oLU" alt="Sunday Rosemary Hair Ritual Video" class="w-full h-64 object-cover" data-stitch-original-src="56b8e62854bfcc1e===../../images/prod_hair_elixir.jpg">
+            <span class="absolute top-3 left-3 rounded-full bg-light-primary/80 text-light-on-primary px-2.5 py-1 font-label text-label-sm tabular-nums">VIDEO · 0:34</span>
+            <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-light-primary/80 text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">volume_off</span>
+            </span>
+            <span class="absolute inset-0 flex items-center justify-center">
+              <span class="w-12 h-12 rounded-full bg-light-surface/95 text-light-on-surface flex items-center justify-center shadow-lg">
+                <span class="material-symbols-outlined text-headline-lg-mobile" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+              </span>
+            </span>
+            <button type="button" data-add-product="Rosemary Hair Density Serum" data-price="749" class="add-to-bag-btn absolute bottom-3 left-3 rounded-full bg-lime-accent text-on-lime-accent px-3 py-1.5 flex items-center gap-1.5 shadow-md font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">shopping_bag</span>
+              <span>Rosemary Serum · ₹749</span>
+            </button>
+          </div>
+
+          <div class="p-3.5 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-4">
+                <button type="button" class="social-like-btn inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface tabular-nums">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+                  <span>512</span>
+                </button>
+                <button type="button" class="focus-comment-btn inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant tabular-nums">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat_bubble_outline</span>
+                  <span>41</span>
+                </button>
+                <button type="button" aria-label="Share video" class="inline-flex items-center text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">share</span>
+                </button>
+              </div>
+              <button type="button" aria-label="Save video" class="bookmark-btn text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmark_border</span>
+              </button>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface">
+              <span class="font-title">meera.care</span> 3 drops on damp scalp twice a week—zero greasiness! <span class="text-light-secondary">#haircare #rosemaryserum</span>
+            </p>
+            <div class="comment-list flex flex-col gap-1 pt-2 border-t border-light-outline-variant font-body text-body-sm">
+              <p><span class="font-title text-light-on-surface">riya.m</span> Ordered mine after this video!</p>
+            </div>
+            <form class="comment-form flex items-center gap-2 pt-1">
+              <input type="text" required placeholder="Add a comment..." class="flex-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-1.5 font-body text-body-sm">
+              <button type="submit" class="rounded-full bg-lime-accent text-on-lime-accent px-3 py-1.5 font-label text-label-sm">Post</button>
+            </form>
+          </div>
+        </article>
+
+        <!-- Post 3: Q&A Discussion Post -->
+        <article data-post-type="qa" class="feed-post rounded-lg bg-light-surface border border-light-outline-variant p-3.5 flex flex-col gap-2.5">
+          <header class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBI2Nsd2oknwYYpUTO3soy0681i_jBAy4z30TRgDTyhgZasgtjhyZIbQ9NRHNAuA2BT1tl6ED9lRESjpPyjFe3wjsPfNs2Oqq-_Znp6PoiQDcmg_XS3QNzxr49WzYcjw2vINz7ZnjKwzXcn-sSwnzpvdH4LAIros75sTD63iCMjGXH05nHMHIYM_CvsO8Y3vhWO9FnTj6rMlFoO8FbojXHgJ88uh6ob8HXZoTdCM91xqyWIkh67yGeGDw" alt="Kavya Rao" class="w-9 h-9 rounded-full object-cover border border-lime-accent" data-stitch-original-src="d728977d5c8ac6e6===../../images/prod_detan_pack.jpg">
+              <div>
+                <span class="font-title text-title-md text-light-on-surface">Kavya Rao</span>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Pune · Skin Q&amp;A · 5h ago</p>
+              </div>
+            </div>
+            <span class="rounded-full bg-trending-bg text-trending-title px-2.5 py-1 font-label text-label-sm">Q&amp;A</span>
+          </header>
+          <p class="font-title text-title-md text-light-on-surface">
+            Can I use Botanical De-Tan Pack twice a week with Niacinamide Glow Serum?
+          </p>
+          <div class="comment-list flex flex-col gap-1 pt-2 border-t border-light-outline-variant font-body text-body-sm">
+            <p><span class="font-title text-light-on-surface">ananya.glow</span> Yes! Use the De-Tan pack in the evening, rinse, and follow with 2 drops of Niacinamide Serum.</p>
+          </div>
+          <form class="comment-form flex items-center gap-2 pt-1">
+            <input type="text" required placeholder="Reply to Kavya..." class="flex-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-1.5 font-body text-body-sm">
+            <button type="submit" class="rounded-full bg-lime-accent text-on-lime-accent px-3 py-1.5 font-label text-label-sm">Post</button>
+          </form>
+        </article>
+
+      </section>
+
+      <!-- Now Trending Hashtag Card -->
+      <section class="rounded-lg bg-trending-bg p-4 flex flex-col items-center gap-3">
+        <h2 class="font-title text-title-md text-trending-title">Now Trending</h2>
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <button type="button" class="rounded-full bg-light-surface px-3 py-1.5 font-body text-body-sm text-light-on-surface shadow-sm"># acnetips</button>
+          <button type="button" class="rounded-full bg-light-surface px-3 py-1.5 font-body text-body-sm text-light-on-surface shadow-sm"># niacinamide</button>
+          <button type="button" class="rounded-full bg-light-surface px-3 py-1.5 font-body text-body-sm text-light-on-surface shadow-sm"># detancare</button>
+          <button type="button" class="rounded-full bg-light-surface px-3 py-1.5 font-body text-body-sm text-light-on-surface shadow-sm"># hairserum</button>
+          <button type="button" class="rounded-full bg-light-surface px-3 py-1.5 font-body text-body-sm text-light-on-surface shadow-sm"># glowingskin</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Primary mobile navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-light-surface border-t border-light-outline-variant px-3 py-2 flex items-center justify-around">
+      <a href="../lumea-social-shop/LumeaSocialShop.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../lumea-discover-mobile/LumeaDiscoverMobile.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">explore</span>
+        <span class="font-label text-label-sm">Discover</span>
+      </a>
+      <button type="button" aria-label="Create post" class="open-composer-trigger w-11 h-11 rounded-full bg-lime-accent text-on-lime-accent flex items-center justify-center shadow-md hover:opacity-90">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+      </button>
+      <a href="../lumea-shop-mobile/LumeaShopMobile.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+        <span class="font-label text-label-sm">Shop</span>
+      </a>
+      <a href="#top" class="flex flex-col items-center gap-0.5 text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">group</span>
+        <span class="font-label text-label-sm">Community</span>
+      </a>
+    </nav>
+
+    <!-- Social Post Composer Modal -->
+    <dialog id="composer-modal" class="w-full max-w-sm rounded-xl bg-light-surface text-light-on-surface p-5 shadow-xl backdrop:bg-light-scrim/40">
+      <header class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h2 class="font-title text-title-lg">Create Community Post</h2>
+        <button type="button" data-close-dialog="composer-modal" aria-label="Close" class="w-8 h-8 rounded-full bg-light-surface-container-low flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <form id="composer-form" class="py-4 flex flex-col gap-3">
+        <div class="flex gap-2">
+          <label class="flex-1 flex items-center justify-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low py-1.5 font-label text-label-sm cursor-pointer">
+            <input type="radio" name="post-type" value="photo" checked class="accent-lime-accent">
+            <span>Photo Post</span>
+          </label>
+          <label class="flex-1 flex items-center justify-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low py-1.5 font-label text-label-sm cursor-pointer">
+            <input type="radio" name="post-type" value="video" class="accent-lime-accent">
+            <span>Video Reel</span>
+          </label>
+        </div>
+        <textarea id="composer-caption" required rows="3" placeholder="Share your routine, review, or ask the community..." class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low p-3 font-body text-body-sm"></textarea>
+        <label class="flex flex-col gap-1 font-label text-label-sm text-light-on-surface-variant">
+          <span>Tag a LUMEA Product</span>
+          <select id="composer-product" class="rounded-lg border border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-body text-body-sm text-light-on-surface">
+            <option value="Niacinamide Glow Serum|599">Niacinamide Glow Serum · ₹599</option>
+            <option value="Saffron &amp; Niacinamide Cream|699">Saffron &amp; Niacinamide Cream · ₹699</option>
+            <option value="Rosemary Hair Density Serum|749">Rosemary Hair Density Serum · ₹749</option>
+            <option value="Botanical De-Tan Pack|499">Botanical De-Tan Pack · ₹499</option>
+          </select>
+        </label>
+        <footer class="pt-2 flex justify-end gap-2">
+          <button type="button" data-close-dialog="composer-modal" class="rounded-full bg-light-surface-container-low px-4 py-2 font-label text-label-sm">Cancel</button>
+          <button type="submit" class="rounded-full bg-lime-accent text-on-lime-accent px-4 py-2 font-label text-label-sm">Publish Post</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <!-- Shopping Bag Modal -->
+    <dialog id="bag-modal" class="w-full max-w-sm rounded-xl bg-light-surface text-light-on-surface p-5 shadow-xl backdrop:bg-light-scrim/40">
+      <header class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h2 class="font-title text-title-lg">Your LUMEA Bag</h2>
+        <button type="button" data-close-dialog="bag-modal" aria-label="Close" class="w-8 h-8 rounded-full bg-light-surface-container-low flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div id="bag-items" class="py-4 flex flex-col gap-2 font-body text-body-sm">
+        <div class="flex items-center justify-between"><span>Saffron &amp; Niacinamide Cream</span><span class="tabular-nums font-title">₹699</span></div>
+        <div class="flex items-center justify-between"><span>Niacinamide Glow Serum</span><span class="tabular-nums font-title">₹599</span></div>
+      </div>
+      <footer class="pt-3 border-t border-light-outline-variant flex flex-col gap-2">
+        <div class="flex items-center justify-between font-title text-title-md tabular-nums"><span>Total</span><span id="bag-total">₹1,298</span></div>
+        <button type="button" data-close-dialog="bag-modal" class="w-full rounded-full bg-light-primary text-light-on-primary py-2.5 font-label text-label-md">Checkout</button>
+      </footer>
+    </dialog>
+
+    <!-- Story Viewer Modal with Product Rating Card -->
+    <dialog id="story-modal" class="w-full max-w-sm rounded-xl bg-light-surface text-light-on-surface p-0 overflow-hidden shadow-xl backdrop:bg-light-scrim/60">
+      <div class="relative">
+        <img id="story-modal-media" src="https://lh3.googleusercontent.com/aida/ALJJyrA8yI89hIqIGX9020yJ-Looiv2uepPdVUzP5n9qnDrTtcgc3FVw1_nKcjxrpGEauW59y4wbqZvJiOUUN2mGBkZMf1BWysAtZ4aM1LqSFkqVYjKeGCFsejJlLi3Sq_h0i9T0fml1L22Y78bMIi_-RgwXqzGYrhJg7-Ey9B8JpfeOzzHkntGZixuMPhFJTCVPK3VubwcsOlRUN1vfm90EtfJwYFibaLdlIP5ABDKjugD6CbPMrL6aYP80" alt="Story preview" class="w-full h-72 object-cover" data-stitch-original-src="9f089303b810e641===../../images/journal_routine.jpg">
+        <div class="absolute top-3 left-3 right-3 flex items-center justify-between">
+          <div class="rounded-full bg-light-primary/80 text-light-on-primary px-3 py-1 flex items-center gap-1.5">
+            <span id="story-modal-creator" class="font-label text-label-sm">Ananya Sharma</span>
+            <span class="material-symbols-outlined text-body-sm text-verified-blue" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+          </div>
+          <button type="button" data-close-dialog="story-modal" aria-label="Close story" class="w-8 h-8 rounded-full bg-light-primary/80 text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </div>
+      <div class="p-4 flex flex-col gap-3">
+        <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <img id="story-modal-thumb" src="https://lh3.googleusercontent.com/aida/ALJJyrAoTUA9qq199ygqOfTRrfqpocNxP2BiDy03uiSnTuKeljSmC4uk8y7U8Z9oFgW0uasvNxbCN5qCBsJnQLevhDUxoUd4kmUPE-qncWtt_WikH_f9C4Xe4-hDMSqS3Mv5wPTGdi7Jnom-a__2wyCadNu4soWLSxrsBLGBpkaPtsjyrDLz-5MpVAnU5jw3qZfWkJW6_6biZi8rHHcIk-jXn7EzulY8hAqqiiNoIgqFUd0TvgZ1gYTdXJRHouPAyHJ95B4" alt="Featured product" class="w-12 h-12 rounded-md object-cover shrink-0" data-stitch-original-src="1d7fd6f979b08def===../../images/prod_niacinamide_serum.jpg">
+            <div class="flex flex-col gap-0.5">
+              <span id="story-modal-product" class="font-title text-title-md text-light-on-surface">Niacinamide Glow Serum</span>
+              <span id="story-modal-rating" class="font-body text-body-sm text-light-tertiary tabular-nums">★ 4.9 · 1,240 reviews</span>
+              <span id="story-modal-price" class="font-title text-title-md text-light-on-surface tabular-nums">₹599</span>
+            </div>
+          </div>
+          <button type="button" id="story-modal-add" data-add-product="Niacinamide Glow Serum" data-price="599" class="add-to-bag-btn shrink-0 rounded-full bg-lime-accent text-on-lime-accent px-3.5 py-2 font-label text-label-sm">Add</button>
+        </div>
+        <a href="../lumea-product-mobile/LumeaProductMobile.html" class="w-full text-center rounded-full bg-light-primary text-light-on-primary py-2.5 font-label text-label-md">View Product Details</a>
+      </div>
+    </dialog>
+
+  </div>
+
+  <script data-stitch-original-script="1b40cddb54d8eec6===../../images/prod_saffron_cream.jpg|||babe553f99e20f75===../../images/hero_lumea_glow.jpg|||babe553f99e20f75===../../images/hero_lumea_glow.jpg">
+    (function () {
+      let bagCount = 2;
+      let bagTotal = 1298;
+      const bagBadge = document.getElementById('bag-badge');
+      const bagTotalEl = document.getElementById('bag-total');
+      const bagItemsEl = document.getElementById('bag-items');
+      const composerModal = document.getElementById('composer-modal');
+
+      document.getElementById('open-bag-btn').addEventListener('click', function () {
+        document.getElementById('bag-modal').showModal();
+      });
+
+      ['open-composer-btn', 'header-post-btn'].forEach(function (id) {
+        document.getElementById(id).addEventListener('click', function () {
+          composerModal.showModal();
+        });
+      });
+
+      document.querySelectorAll('.open-composer-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          composerModal.showModal();
+        });
+      });
+
+      document.querySelectorAll('[data-close-dialog]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const dlg = document.getElementById(btn.getAttribute('data-close-dialog'));
+          if (dlg && dlg.open) dlg.close();
+        });
+      });
+
+      document.querySelectorAll('.feed-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.feed-filter-btn').forEach(function (b) {
+            b.classList.remove('bg-light-primary', 'text-light-on-primary');
+            b.classList.add('bg-light-surface-container-low', 'text-light-on-surface');
+          });
+          btn.classList.remove('bg-light-surface-container-low', 'text-light-on-surface');
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+          document.querySelectorAll('.feed-post').forEach(function (post) {
+            const match = filter === 'all' || post.getAttribute('data-post-type') === filter;
+            post.classList.toggle('hidden', !match);
+          });
+        });
+      });
+
+      document.getElementById('composer-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const caption = document.getElementById('composer-caption').value.trim();
+        if (!caption) return;
+        const postType = document.querySelector('input[name="post-type"]:checked').value;
+        const prodParts = document.getElementById('composer-product').value.split('|');
+        const prodName = prodParts[0];
+        const prodPrice = prodParts[1];
+        const isVideo = postType === 'video';
+        const mediaImg = isVideo ? 'https://lh3.googleusercontent.com/aida/ALJJyrCYW9C6gISLkc_8BnSpknQ3vyJmHu1G-ie8JUrSUDsGETv5iFhlcKGBxkyGYQ9zFhtxMIPt7652GB0wPxf9E5Mg-6DXJszBC_QB1usTDOkcKQIVHF-rFTDgiMNiBsqrLOQYvPZ3ubbPBfBrndrikNUf6UtlDY16hgKZ_Sgm0Lk4P0lSwPkb2vBRpQdlzklW79mGPmnR8IL3f4aPz1SdVUpK86OMf_0Ic_H6YWil3wZW20a1yfVxjVujxjOa' : 'https://lh3.googleusercontent.com/aida/ALJJyrDgF8_QR90XOJyw5uIz4GbRN3SW6jF4znahKiE9uwLDybjJcrSf7OdcKy8U9L-gOJG2RTXEXybqOrLqURDGx1nBO_yIJfd1OGvJAlqAyslaDAxW10AXDehqxNPlSiWmxiAQB_HOM8_vHTonQsGAYsTrE6E9B5JzcqqDduT7mssXTJKVDsQ4OYATOcZ9TYHGoy88Z7ZON5GQ5wW3L3k7SyZ7XELfdsQOgUcwIJNhDNXJ4zdU6mtWegd9RQ';
+
+        const article = document.createElement('article');
+        article.setAttribute('data-post-type', isVideo ? 'video' : 'photo');
+        article.className = 'feed-post rounded-lg bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col';
+        article.innerHTML =
+          '<header class="p-3.5 flex items-center justify-between">' +
+            '<div class="flex items-center gap-2.5">' +
+              '<img src="https://lh3.googleusercontent.com/aida/ALJJyrDgF8_QR90XOJyw5uIz4GbRN3SW6jF4znahKiE9uwLDybjJcrSf7OdcKy8U9L-gOJG2RTXEXybqOrLqURDGx1nBO_yIJfd1OGvJAlqAyslaDAxW10AXDehqxNPlSiWmxiAQB_HOM8_vHTonQsGAYsTrE6E9B5JzcqqDduT7mssXTJKVDsQ4OYATOcZ9TYHGoy88Z7ZON5GQ5wW3L3k7SyZ7XELfdsQOgUcwIJNhDNXJ4zdU6mtWegd9RQ" alt="You" class="w-9 h-9 rounded-full object-cover border border-lime-accent">' +
+              '<div>' +
+                '<span class="font-title text-title-md text-light-on-surface">You</span>' +
+                '<p class="font-body text-body-sm text-light-on-surface-variant">' + (isVideo ? 'Just now · Video Reel · 0:22' : 'Just now · Photo Post') + '</p>' +
+              '</div>' +
+            '</div>' +
+          '</header>' +
+          '<div class="relative">' +
+            '<img src="' + mediaImg + '" alt="Community post" class="w-full h-60 object-cover">' +
+            (isVideo ? '<span class="absolute top-3 left-3 rounded-full bg-light-primary/80 text-light-on-primary px-2.5 py-1 font-label text-label-sm">VIDEO · 0:22</span><span class="absolute inset-0 flex items-center justify-center"><span class="w-12 h-12 rounded-full bg-light-surface/95 text-light-on-surface flex items-center justify-center shadow-lg"><span class="material-symbols-outlined text-headline-lg-mobile" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">play_arrow</span></span></span>' : '') +
+            '<button type="button" data-add-product="' + prodName + '" data-price="' + prodPrice + '" class="add-to-bag-btn absolute bottom-3 left-3 rounded-full bg-light-surface/95 px-3 py-1.5 flex items-center gap-1.5 shadow-md font-label text-label-sm text-light-on-surface">' +
+              '<span class="material-symbols-outlined text-body-md text-light-tertiary" aria-hidden="true">shopping_bag</span>' +
+              '<span>' + prodName + ' · ₹' + prodPrice + '</span>' +
+            '</button>' +
+          '</div>' +
+          '<div class="p-3.5 flex flex-col gap-2.5">' +
+            '<div class="flex items-center justify-between">' +
+              '<div class="flex items-center gap-4">' +
+                '<button type="button" class="social-like-btn inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface tabular-nums"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span><span>1</span></button>' +
+                '<button type="button" class="focus-comment-btn inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant tabular-nums"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat_bubble_outline</span><span>0</span></button>' +
+                '<button type="button" aria-label="Share post" class="inline-flex items-center text-light-on-surface-variant"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">share</span></button>' +
+              '</div>' +
+              '<button type="button" aria-label="Save post" class="bookmark-btn text-light-on-surface-variant"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmark_border</span></button>' +
+            '</div>' +
+            '<p class="font-body text-body-sm text-light-on-surface"><span class="font-title">you</span> ' + caption.replace(/</g, '&lt;') + '</p>' +
+            '<div class="comment-list flex flex-col gap-1 pt-2 border-t border-light-outline-variant font-body text-body-sm"></div>' +
+            '<form class="comment-form flex items-center gap-2 pt-1">' +
+              '<input type="text" required placeholder="Add a comment..." class="flex-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-1.5 font-body text-body-sm">' +
+              '<button type="submit" class="rounded-full bg-lime-accent text-on-lime-accent px-3 py-1.5 font-label text-label-sm">Post</button>' +
+            '</form>' +
+          '</div>';
+
+        document.getElementById('community-feed').prepend(article);
+        document.getElementById('composer-caption').value = '';
+        composerModal.close();
+      });
+
+      document.addEventListener('click', function (e) {
+        const addBtn = e.target.closest('.add-to-bag-btn');
+        if (addBtn) {
+          const name = addBtn.getAttribute('data-add-product');
+          const price = Number(addBtn.getAttribute('data-price') || 599);
+          bagCount += 1;
+          bagTotal += price;
+          bagBadge.textContent = String(bagCount);
+          bagTotalEl.textContent = '₹' + bagTotal.toLocaleString('en-IN');
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between';
+          row.innerHTML = '<span>' + name + '</span><span class="tabular-nums font-title">₹' + price + '</span>';
+          bagItemsEl.appendChild(row);
+          const orig = addBtn.innerHTML;
+          addBtn.textContent = 'Added ✓';
+          setTimeout(function () { addBtn.innerHTML = orig; }, 900);
+          return;
+        }
+
+        const likeBtn = e.target.closest('.social-like-btn');
+        if (likeBtn) {
+          const liked = likeBtn.getAttribute('data-liked') === 'true';
+          const countEl = likeBtn.querySelector('span:last-child');
+          const iconEl = likeBtn.querySelector('.material-symbols-outlined');
+          const current = Number(countEl.textContent || 0);
+          likeBtn.setAttribute('data-liked', liked ? 'false' : 'true');
+          countEl.textContent = String(liked ? current - 1 : current + 1);
+          iconEl.style.fontVariationSettings = liked ? "'FILL' 0" : "'FILL' 1";
+          likeBtn.classList.toggle('text-light-tertiary', !liked);
+          return;
+        }
+
+        const followBtn = e.target.closest('.follow-btn');
+        if (followBtn) {
+          const following = followBtn.getAttribute('data-following') === 'true';
+          followBtn.setAttribute('data-following', following ? 'false' : 'true');
+          followBtn.textContent = following ? 'Follow' : 'Following';
+          followBtn.classList.toggle('bg-light-surface-container-low', following);
+          followBtn.classList.toggle('text-light-on-surface', following);
+          followBtn.classList.toggle('bg-light-primary', !following);
+          followBtn.classList.toggle('text-light-on-primary', !following);
+          return;
+        }
+
+        const bookmarkBtn = e.target.closest('.bookmark-btn');
+        if (bookmarkBtn) {
+          const saved = bookmarkBtn.getAttribute('data-saved') === 'true';
+          const iconEl = bookmarkBtn.querySelector('.material-symbols-outlined');
+          bookmarkBtn.setAttribute('data-saved', saved ? 'false' : 'true');
+          iconEl.textContent = saved ? 'bookmark_border' : 'bookmark';
+          iconEl.style.fontVariationSettings = saved ? "'FILL' 0" : "'FILL' 1";
+          bookmarkBtn.classList.toggle('text-light-on-surface', !saved);
+          return;
+        }
+
+        const focusCommentBtn = e.target.closest('.focus-comment-btn');
+        if (focusCommentBtn) {
+          const article = focusCommentBtn.closest('article');
+          const input = article && article.querySelector('.comment-form input');
+          if (input) input.focus();
+          return;
+        }
+
+        const storyBtn = e.target.closest('.story-trigger');
+        if (storyBtn) {
+          document.getElementById('story-modal-media').src = storyBtn.getAttribute('data-media');
+          document.getElementById('story-modal-creator').textContent = storyBtn.getAttribute('data-creator');
+          document.getElementById('story-modal-thumb').src = storyBtn.getAttribute('data-thumb');
+          document.getElementById('story-modal-product').textContent = storyBtn.getAttribute('data-product');
+          document.getElementById('story-modal-rating').textContent = '★ ' + storyBtn.getAttribute('data-rating') + ' · ' + storyBtn.getAttribute('data-reviews') + ' reviews';
+          document.getElementById('story-modal-price').textContent = '₹' + storyBtn.getAttribute('data-price');
+          const addBtn = document.getElementById('story-modal-add');
+          addBtn.setAttribute('data-add-product', storyBtn.getAttribute('data-product'));
+          addBtn.setAttribute('data-price', storyBtn.getAttribute('data-price'));
+          document.getElementById('story-modal').showModal();
+        }
+      });
+
+      document.addEventListener('submit', function (e) {
+        const form = e.target.closest('.comment-form');
+        if (!form) return;
+        e.preventDefault();
+        const input = form.querySelector('input');
+        const text = input.value.trim();
+        if (!text) return;
+        const article = form.closest('article');
+        const list = article.querySelector('.comment-list');
+        const p = document.createElement('p');
+        p.innerHTML = '<span class="font-title text-light-on-surface">you</span> ' + text.replace(/</g, '&lt;');
+        list.appendChild(p);
+        input.value = '';
+        const countEl = article.querySelector('.focus-comment-btn span:last-child');
+        if (countEl) countEl.textContent = String(Number(countEl.textContent || 0) + 1);
+      });
+    })();
+  </script>
+
+
+</body></html>

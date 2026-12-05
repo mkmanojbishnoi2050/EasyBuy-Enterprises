@@ -1,0 +1,387 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMEA — AI Skin Score &amp; Layering</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="480df122b8572f8c===../../design-systems/lumea-social-shop/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'lime-accent': '#9ED368',
+        'on-lime-accent': '#16260A',
+        'trending-bg': '#F3F5FB',
+        'trending-title': '#4B63A6',
+        'verified-blue': '#3B82F6',
+        'light-primary': '#1A1A1E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2E2E34',
+        'light-on-primary-container': '#F4F4F6',
+        'light-secondary': '#4B63A6',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F3F5FB',
+        'light-on-secondary-container': '#243463',
+        'light-tertiary': '#2E5A1C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EBF6DF',
+        'light-on-tertiary-container': '#16260A',
+        'light-error': '#C62828',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDECEC',
+        'light-on-error-container': '#690005',
+        'light-background': '#F4F4F6',
+        'light-on-background': '#1A1A1E',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E5E5EA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F6',
+        'light-surface-container': '#EBEBF0',
+        'light-surface-container-high': '#E2E2E7',
+        'light-surface-container-highest': '#D8D8DF',
+        'light-on-surface': '#1A1A1E',
+        'light-surface-variant': '#E5E5EA',
+        'light-on-surface-variant': '#66666E',
+        'light-outline': '#8E8E93',
+        'light-outline-variant': '#E2E2E7',
+        'light-inverse-surface': '#1A1A1E',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#9ED368',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#9ED368',
+        'dark-on-primary': '#16260A',
+        'dark-primary-container': '#2E5A1C',
+        'dark-on-primary-container': '#EBF6DF',
+        'dark-secondary': '#9DB2F0',
+        'dark-on-secondary': '#17254F',
+        'dark-secondary-container': '#2E3F73',
+        'dark-on-secondary-container': '#F3F5FB',
+        'dark-tertiary': '#9ED368',
+        'dark-on-tertiary': '#16260A',
+        'dark-tertiary-container': '#2E5A1C',
+        'dark-on-tertiary-container': '#EBF6DF',
+        'dark-error': '#FF6B6B',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FDECEC',
+        'dark-background': '#111114',
+        'dark-on-background': '#F4F4F6',
+        'dark-surface': '#18181C',
+        'dark-surface-dim': '#111114',
+        'dark-surface-bright': '#2C2C32',
+        'dark-surface-container-lowest': '#111114',
+        'dark-surface-container-low': '#1E1E24',
+        'dark-surface-container': '#25252C',
+        'dark-surface-container-high': '#2E2E36',
+        'dark-surface-container-highest': '#383842',
+        'dark-on-surface': '#F4F4F6',
+        'dark-surface-variant': '#2C2C34',
+        'dark-on-surface-variant': '#A8A8B2',
+        'dark-outline': '#8E8E98',
+        'dark-outline-variant': '#2E2E36',
+        'dark-inverse-surface': '#F4F4F6',
+        'dark-inverse-on-surface': '#1A1A1E',
+        'dark-inverse-primary': '#1A1A1E',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section-sm': '24px',
+        'section-lg': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-background flex flex-col pb-24">
+
+    <!-- Offer Announcement Strip -->
+    <div class="w-full bg-light-primary text-light-on-primary px-4 py-1.5 text-center">
+      <p data-design-text-token="label-sm" class="font-label text-label-sm">
+        Cosmetic Skin Guidance · Lab-Tested Formulas · Code: GLOW20
+      </p>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-light-background px-4 pt-3 pb-2 flex items-center justify-between gap-3">
+      <a href="../lumea-discover-mobile/LumeaDiscoverMobile.html" aria-label="Back to Discover" class="w-9 h-9 rounded-full bg-light-surface text-light-on-surface flex items-center justify-center shadow-sm">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">AI Skin Passport</h1>
+      <button type="button" id="open-scan-btn" class="rounded-full bg-lime-accent text-on-lime-accent px-3 py-1.5 font-label text-label-sm">Re-Scan</button>
+    </header>
+
+    <!-- Main White Rounded Sheet -->
+    <main class="flex-1 rounded-t-xl bg-light-surface px-4 pt-4 pb-6 flex flex-col gap-6">
+
+      <!-- Cosmetic Skin Score Summary -->
+      <section class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC-HqEumJlwVfX8gHrze6oI16GUSf7OzqllAyyoEVDHf5OYD1jDkYlEf4i5f2SNs8CVUFY5l8ZfZJG7AL6dN36PWWJ1AxgEoVTqsvM0hBnk4MLW0FULZs3mPt4YtknF1zpxNtABAEompFCRQ0YdPzJu81-SnEEsm9WGU9AcyOgB8-tdky72gnoecevmE-y6vCmhsYtm-rVwmkOPdwh3EnNQIskd52jJJpj12SD1i5q9kWsHwwdzU6oTyhuTOgDP" alt="Skin analysis selfie" class="w-14 h-14 rounded-full object-cover border-2 border-lime-accent" data-stitch-original-src="01a052944a056859===../../images/ai_skin_scan_preview.jpg">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-light-tertiary">COSMETIC GLOW SCORE</span>
+              <div class="flex items-baseline gap-1.5 tabular-nums">
+                <span class="font-display text-display-lg-mobile text-light-on-surface">84</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">/ 100 · Combination</span>
+              </div>
+            </div>
+          </div>
+          <span class="rounded-full bg-light-tertiary-container text-light-on-tertiary-container px-2.5 py-1 font-label text-label-sm">+6 vs Week 1</span>
+        </div>
+
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          Cosmetic guidance only — not medical diagnosis. Updated Dec 4 with explicit photo consent.
+        </p>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="rounded-md bg-light-surface p-2.5 border border-light-outline-variant flex flex-col gap-1">
+            <div class="flex justify-between font-label text-label-sm"><span>Hydration</span><span class="tabular-nums text-light-tertiary">88%</span></div>
+            <div class="w-full h-1.5 rounded-full bg-light-surface-container-low overflow-hidden"><div class="w-11/12 h-full rounded-full bg-lime-accent"></div></div>
+          </div>
+          <div class="rounded-md bg-light-surface p-2.5 border border-light-outline-variant flex flex-col gap-1">
+            <div class="flex justify-between font-label text-label-sm"><span>Clarity</span><span class="tabular-nums text-light-tertiary">79%</span></div>
+            <div class="w-full h-1.5 rounded-full bg-light-surface-container-low overflow-hidden"><div class="w-4/5 h-full rounded-full bg-lime-accent"></div></div>
+          </div>
+          <div class="rounded-md bg-light-surface p-2.5 border border-light-outline-variant flex flex-col gap-1">
+            <div class="flex justify-between font-label text-label-sm"><span>Even Tone</span><span class="tabular-nums text-light-tertiary">82%</span></div>
+            <div class="w-full h-1.5 rounded-full bg-light-surface-container-low overflow-hidden"><div class="w-4/5 h-full rounded-full bg-lime-accent"></div></div>
+          </div>
+          <div class="rounded-md bg-light-surface p-2.5 border border-light-outline-variant flex flex-col gap-1">
+            <div class="flex justify-between font-label text-label-sm"><span>Barrier Calm</span><span class="tabular-nums text-light-tertiary">86%</span></div>
+            <div class="w-full h-1.5 rounded-full bg-light-surface-container-low overflow-hidden"><div class="w-5/6 h-full rounded-full bg-lime-accent"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ingredient Layering Checker -->
+      <section class="rounded-lg bg-trending-bg p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-trending-title">Ingredient Layering Checker</h2>
+          <span class="material-symbols-outlined text-title-lg text-trending-title" aria-hidden="true">science</span>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          Check if two actives can be layered together in the same routine.
+        </p>
+
+        <div class="grid grid-cols-2 gap-2">
+          <select id="layer-a" aria-label="First active" class="rounded-lg border border-light-outline-variant bg-light-surface px-2.5 py-2 font-body text-body-sm text-light-on-surface">
+            <option value="niacinamide">10% Niacinamide</option>
+            <option value="salicylic">2% Salicylic Wash</option>
+            <option value="saffron">Saffron Cream</option>
+          </select>
+          <select id="layer-b" aria-label="Second active" class="rounded-lg border border-light-outline-variant bg-light-surface px-2.5 py-2 font-body text-body-sm text-light-on-surface">
+            <option value="saffron">Saffron Cream</option>
+            <option value="vitc">10% Vitamin C</option>
+            <option value="retinol">Retinol Night Serum</option>
+          </select>
+        </div>
+
+        <div id="layer-result" class="rounded-md bg-light-surface p-3 border border-light-outline-variant flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-title-lg text-light-tertiary mt-0.5 shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          <div class="flex flex-col gap-0.5">
+            <span id="layer-verdict" class="font-title text-title-md text-light-on-surface">Safe to Layer AM &amp; PM</span>
+            <p id="layer-tip" class="font-body text-body-sm text-light-on-surface-variant">Apply 10% Niacinamide first on damp skin, wait 30s, then seal with Saffron Cream.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Batch Code & Lab Authenticity Verifier -->
+      <section class="rounded-lg bg-light-surface border border-light-outline-variant p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-title-lg text-verified-blue" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Verify Authenticity</h2>
+          </div>
+          <span class="font-label text-label-sm text-light-tertiary">Lab Tested</span>
+        </div>
+        <form id="batch-form" class="flex gap-2">
+          <input id="batch-input" type="text" value="LUM-2409" placeholder="Enter Batch # (e.g. LUM-2409)" class="flex-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-1.5 font-label text-label-md text-light-on-surface">
+          <button type="submit" class="rounded-full bg-light-primary text-light-on-primary px-4 py-1.5 font-label text-label-sm">Verify</button>
+        </form>
+        <div id="batch-result" class="rounded-md bg-light-tertiary-container text-light-on-tertiary-container p-2.5 font-body text-body-sm">
+          Authentic LUMEA Batch LUM-2409 · Cruelty-Free · Exp: 09/2027
+        </div>
+      </section>
+
+      <!-- Personalized Routine -->
+      <section class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex items-center justify-between gap-3">
+        <div class="flex flex-col gap-0.5">
+          <span class="font-label text-label-sm text-light-tertiary">MATCHED FOR YOUR SCORE</span>
+          <h2 class="font-title text-title-md text-light-on-surface">4-Step Barrier &amp; Glow Routine</h2>
+          <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">₹2,246 · Free Oat Mini Cleanser</span>
+        </div>
+        <a href="../lumea-checkout-mobile/LumeaCheckoutMobile.html" class="shrink-0 rounded-full bg-lime-accent text-on-lime-accent px-4 py-2 font-label text-label-sm">Checkout</a>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Primary mobile navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-light-surface border-t border-light-outline-variant px-3 py-2 flex items-center justify-around">
+      <a href="../lumea-social-shop/LumeaSocialShop.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../lumea-discover-mobile/LumeaDiscoverMobile.html" class="flex flex-col items-center gap-0.5 text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+        <span class="font-label text-label-sm">Discover</span>
+      </a>
+      <a href="../lumea-community-mobile/LumeaCommunityMobile.html" aria-label="Community" class="w-11 h-11 rounded-full bg-lime-accent text-on-lime-accent flex items-center justify-center shadow-md hover:opacity-90">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+      </a>
+      <a href="../lumea-shop-mobile/LumeaShopMobile.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+        <span class="font-label text-label-sm">Shop</span>
+      </a>
+      <a href="../lumea-profile-mobile/LumeaProfileMobile.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm">Profile</span>
+      </a>
+    </nav>
+
+    <!-- AI Face Scan Modal -->
+    <dialog id="scan-modal" class="w-full max-w-sm rounded-xl bg-light-surface text-light-on-surface p-5 shadow-xl backdrop:bg-light-scrim/40">
+      <header class="flex items-start justify-between pb-3 border-b border-light-outline-variant">
+        <div>
+          <h2 class="font-title text-title-lg">AI Skin Analysis Consent</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Cosmetic guidance only — not medical diagnosis.</p>
+        </div>
+        <button type="button" data-close-dialog="scan-modal" aria-label="Close" class="w-8 h-8 rounded-full bg-light-surface-container-low flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="py-4 flex flex-col gap-3">
+        <label class="flex items-start gap-2 font-body text-body-sm">
+          <input id="scan-consent" type="checkbox" checked class="mt-0.5 rounded border-light-outline text-light-tertiary">
+          <span>I consent to cosmetic selfie analysis.</span>
+        </label>
+        <div id="scan-result" class="hidden rounded-lg bg-light-tertiary-container text-light-on-tertiary-container p-3 font-body text-body-sm">
+          Scan updated: Hydration 88%, Barrier Calm 86%.
+        </div>
+      </div>
+      <footer class="flex justify-end gap-2">
+        <button type="button" data-close-dialog="scan-modal" class="rounded-full bg-light-surface-container-low px-4 py-2 font-label text-label-sm">Close</button>
+        <button type="button" id="run-scan-btn" class="rounded-full bg-lime-accent text-on-lime-accent px-4 py-2 font-label text-label-sm">Run Scan</button>
+      </footer>
+    </dialog>
+
+  </div>
+
+  <script>
+    (function () {
+      const layerA = document.getElementById('layer-a');
+      const layerB = document.getElementById('layer-b');
+      const verdictEl = document.getElementById('layer-verdict');
+      const tipEl = document.getElementById('layer-tip');
+
+      function checkLayering() {
+        const a = layerA.value;
+        const b = layerB.value;
+        if (a === 'salicylic' && b === 'retinol') {
+          verdictEl.textContent = 'Use on Alternate Nights';
+          tipEl.textContent = 'Avoid combining Salicylic Acid and Retinol in the same routine to prevent dryness.';
+        } else if (a === 'salicylic' && b === 'vitc') {
+          verdictEl.textContent = 'Separate AM & PM';
+          tipEl.textContent = 'Use Vitamin C in the morning with SPF, and Salicylic Acid in your evening cleanse.';
+        } else {
+          verdictEl.textContent = 'Safe to Layer AM & PM';
+          tipEl.textContent = 'Apply lighter serum first on damp skin, wait 30s, then seal with cream and SPF.';
+        }
+      }
+
+      layerA.addEventListener('change', checkLayering);
+      layerB.addEventListener('change', checkLayering);
+
+      document.getElementById('batch-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const code = document.getElementById('batch-input').value.trim().toUpperCase() || 'LUM-2409';
+        document.getElementById('batch-result').textContent = 'Authentic LUMEA Batch ' + code + ' · Cruelty-Free · Exp: 09/2027';
+      });
+
+      document.getElementById('open-scan-btn').addEventListener('click', function () {
+        document.getElementById('scan-modal').showModal();
+      });
+
+      document.getElementById('run-scan-btn').addEventListener('click', function () {
+        if (document.getElementById('scan-consent').checked) {
+          document.getElementById('scan-result').classList.remove('hidden');
+        }
+      });
+
+      document.querySelectorAll('[data-close-dialog]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const dlg = document.getElementById(btn.getAttribute('data-close-dialog'));
+          if (dlg && dlg.open) dlg.close();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
