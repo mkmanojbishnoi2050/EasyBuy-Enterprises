@@ -1,239 +1,10 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
-import { IMAGES, Product } from '../data/lumeaData';
+import { IMAGES, Product, REEL_DATA, ReelEntry } from '../data/lumeaData';
 import { useApp } from '../context/AppContext';
 import { SafeImage } from '../components/SafeImage';
 import { CreatorProfileSheet } from '../components/CreatorProfileSheet';
-
-interface ReelComment {
-  id: string;
-  author: string;
-  isCreator?: boolean;
-  text: string;
-  time: string;
-  likes: number;
-}
-
-interface ReelEntry {
-  id: string;
-  category: 'skincare' | 'haircare';
-  poster: string;
-  avatar: string;
-  creatorName: string;
-  handle: string;
-  verified: boolean;
-  durationSec: number;
-  viewsLabel: string;
-  audioTrack: string;
-  match: string;
-  title: string;
-  caption: string;
-  hashtags: string[];
-  likes: number;
-  shares: number;
-  prodKeywords: string[];
-  fallbackProdId: string;
-  fallbackProdName: string;
-  fallbackProdImg: string;
-  fallbackPrice: number;
-  fallbackMrp: number;
-  initialComments: ReelComment[];
-}
-
-const REEL_DATA: ReelEntry[] = [
-  {
-    id: 'reel-glow',
-    category: 'skincare',
-    poster: IMAGES.heroGlow,
-    avatar: IMAGES.heroGlow,
-    creatorName: 'Ananya Sharma',
-    handle: 'ananya.glow',
-    verified: true,
-    durationSec: 24,
-    viewsLabel: '142K',
-    audioTrack: 'Original Audio · Morning Glass Skin',
-    match: '96% Skin Match',
-    title: '60-Sec Morning Glass Skin Routine',
-    caption:
-      '2 drops of 10% Niacinamide on damp skin followed by Saffron Cream before SPF. Zero stickiness even in peak Mumbai humidity!',
-    hashtags: ['#glassskin', '#niacinamide', '#indianweather'],
-    likes: 1840,
-    shares: 312,
-    prodKeywords: ['niacinamide', 'serum', 'glow'],
-    fallbackProdId: 'niacinamide-serum',
-    fallbackProdName: '10% Niacinamide Glow Serum',
-    fallbackProdImg: IMAGES.niacinamideSerum,
-    fallbackPrice: 599,
-    fallbackMrp: 749,
-    initialComments: [
-      {
-        id: 'rc-1',
-        author: 'riya.m',
-        text: 'Does this pill under matte sunscreen in humid weather?',
-        time: '1h',
-        likes: 18,
-      },
-      {
-        id: 'rc-2',
-        author: 'ananya.glow',
-        isCreator: true,
-        text: 'Not at all! Wait 30 seconds after tapping the serum in.',
-        time: '48m',
-        likes: 27,
-      },
-      {
-        id: 'rc-3',
-        author: 'kavya.skin',
-        text: 'Ordered with GLOW20, super excited to try!',
-        time: '20m',
-        likes: 6,
-      },
-    ],
-  },
-  {
-    id: 'reel-scalp',
-    category: 'haircare',
-    poster: IMAGES.hairElixir,
-    avatar: IMAGES.aiScanPreview,
-    creatorName: 'Meera Nair',
-    handle: 'meera.haircare',
-    verified: true,
-    durationSec: 34,
-    viewsLabel: '98.4K',
-    audioTrack: 'Original Audio · Rosemary Density Ritual',
-    match: '93% Scalp Match',
-    title: '5-Min Rosemary Scalp Massage Before Wash',
-    caption:
-      'Warm 4 drops of Rosemary Elixir between palms, massage roots gently for 5 minutes, and rinse with a mild cleanser.',
-    hashtags: ['#hairgrowth', '#rosemaryoil', '#scalpcare'],
-    likes: 1290,
-    shares: 198,
-    prodKeywords: ['rosemary', 'hair', 'oil'],
-    fallbackProdId: 'rosemary-serum',
-    fallbackProdName: 'Rosemary Hair Density Serum',
-    fallbackProdImg: IMAGES.hairElixir,
-    fallbackPrice: 749,
-    fallbackMrp: 950,
-    initialComments: [
-      {
-        id: 'rc-4',
-        author: 'ananya.glow',
-        text: 'Saw baby hairs near my hairline by week 5!',
-        time: '2h',
-        likes: 14,
-      },
-      {
-        id: 'rc-5',
-        author: 'meera.haircare',
-        isCreator: true,
-        text: 'Consistency twice a week is key ❤️',
-        time: '1h',
-        likes: 19,
-      },
-    ],
-  },
-  {
-    id: 'reel-detan',
-    category: 'skincare',
-    poster: IMAGES.detanPack,
-    avatar: IMAGES.niacinamideSerum,
-    creatorName: 'Kavya Rao',
-    handle: 'kavya.skin',
-    verified: true,
-    durationSec: 29,
-    viewsLabel: '186K',
-    audioTrack: 'Sunday Reset · LUMEA Botanicals',
-    match: '95% Tan Match',
-    title: 'Sunday De-Tan Reset in 10 Minutes',
-    caption:
-      'Thin layer of Ubtan & Kojic De-Tan Pack after weekend sun exposure. Brightens uneven tone gently without stripping.',
-    hashtags: ['#detan', '#sundayreset', '#ubtan'],
-    likes: 2150,
-    shares: 405,
-    prodKeywords: ['tan', 'ubtan', 'pack', 'mask'],
-    fallbackProdId: 'detan-pack',
-    fallbackProdName: 'Botanical De-Tan Pack',
-    fallbackProdImg: IMAGES.detanPack,
-    fallbackPrice: 499,
-    fallbackMrp: 649,
-    initialComments: [
-      {
-        id: 'rc-6',
-        author: 'riya.m',
-        text: 'Used before a wedding function—instant fresh glow!',
-        time: '3h',
-        likes: 22,
-      },
-    ],
-  },
-  {
-    id: 'reel-barrier',
-    category: 'skincare',
-    poster: IMAGES.saffronCream,
-    avatar: IMAGES.saffronCream,
-    creatorName: 'Riya Malhotra',
-    handle: 'riya.m',
-    verified: true,
-    durationSec: 22,
-    viewsLabel: '112K',
-    audioTrack: 'PM Barrier Repair · Calm Skin',
-    match: '94% Hydration Match',
-    title: 'Overnight Saffron Barrier Slugging',
-    caption:
-      'Pea-sized Saffron & Niacinamide Cream over damp mist locks hydration overnight without clogging pores.',
-    hashtags: ['#barrierrepair', '#nightroutine', '#saffroncream'],
-    likes: 1620,
-    shares: 264,
-    prodKeywords: ['saffron', 'cream', 'moisturizer'],
-    fallbackProdId: 'saffron-cream',
-    fallbackProdName: 'Saffron & Niacinamide Cream',
-    fallbackProdImg: IMAGES.saffronCream,
-    fallbackPrice: 699,
-    fallbackMrp: 899,
-    initialComments: [
-      {
-        id: 'rc-7',
-        author: 'kavya.skin',
-        text: 'Texture feels like whipped silk!',
-        time: '50m',
-        likes: 11,
-      },
-    ],
-  },
-  {
-    id: 'reel-serums',
-    category: 'skincare',
-    poster: IMAGES.catFaceSerums,
-    avatar: IMAGES.heroGlow,
-    creatorName: 'Ananya Sharma',
-    handle: 'ananya.glow',
-    verified: true,
-    durationSec: 26,
-    viewsLabel: '84.5K',
-    audioTrack: 'Vitamin C + Niacinamide Layering',
-    match: '97% Glow Match',
-    title: 'How to Layer Serums Without Pilling',
-    caption:
-      'Watery serum first on damp skin, wait 20 seconds, seal with light gel moisturizer. Brightens dark spots fast!',
-    hashtags: ['#serumlayering', '#darkspots', '#lumeaglow'],
-    likes: 1470,
-    shares: 229,
-    prodKeywords: ['vitamin', 'serum', 'bright'],
-    fallbackProdId: 'niacinamide-serum',
-    fallbackProdName: '10% Niacinamide Glow Serum',
-    fallbackProdImg: IMAGES.niacinamideSerum,
-    fallbackPrice: 599,
-    fallbackMrp: 749,
-    initialComments: [
-      {
-        id: 'rc-8',
-        author: 'meera.haircare',
-        text: 'Waiting 20s changed my whole AM routine!',
-        time: '2h',
-        likes: 15,
-      },
-    ],
-  },
-];
+import { copyTextSafe, shareOrCopy } from '../utils/share';
+import { getReelUrlPath } from '../utils/seo';
 
 function formatCompactCount(num: number): string {
   if (num >= 1000) return `${(num / 1000).toFixed(1)}k`;
@@ -269,18 +40,26 @@ export function ShoppableReelsScreen() {
     createPost,
     navigate,
     showToast,
+    activeReelId,
+    setActiveReelId,
+    savedReels,
+    toggleSaveReel,
+    followedCreators,
+    toggleFollowCreatorByHandle,
+    likedReelIds,
+    toggleLikeReel,
+    reelCommentsMap,
+    addReelComment,
   } = useApp();
 
   const [feedTab, setFeedTab] = useState<'for-you' | 'skincare' | 'haircare' | 'following'>('for-you');
-  const [activeIdx, setActiveIdx] = useState(0);
+  const [activeIdx, setActiveIdx] = useState(() => {
+    const idx = REEL_DATA.findIndex((r) => r.id === activeReelId);
+    return idx >= 0 ? idx : 0;
+  });
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [likedReels, setLikedReels] = useState<Record<string, boolean>>({});
-  const [savedReels, setSavedReels] = useState<Record<string, boolean>>({});
-  const [followedCreators, setFollowedCreators] = useState<Record<string, boolean>>({
-    'ananya.glow': true,
-  });
   const [expandedCaption, setExpandedCaption] = useState<Record<string, boolean>>({});
   const [heartBurstReelId, setHeartBurstReelId] = useState<string | null>(null);
   const [commentsOpenReelId, setCommentsOpenReelId] = useState<string | null>(null);
@@ -291,13 +70,6 @@ export function ShoppableReelsScreen() {
   const [extraSharesMap, setExtraSharesMap] = useState<Record<string, number>>({});
   const [copiedReelId, setCopiedReelId] = useState<string | null>(null);
   const [activeProfileHandle, setActiveProfileHandle] = useState<string | null>(null);
-  const [commentsMap, setCommentsMap] = useState<Record<string, ReelComment[]>>(() => {
-    const init: Record<string, ReelComment[]> = {};
-    REEL_DATA.forEach((r) => {
-      init[r.id] = r.initialComments;
-    });
-    return init;
-  });
   const [likedCommentIds, setLikedCommentIds] = useState<Record<string, boolean>>({});
   const [commentText, setCommentText] = useState('');
 
@@ -309,7 +81,7 @@ export function ShoppableReelsScreen() {
 
   const visibleReels = useMemo(() => {
     if (feedTab === 'following') {
-      const list = REEL_DATA.filter((r) => followedCreators[r.handle]);
+      const list = REEL_DATA.filter((r) => followedCreators.includes(r.handle));
       return list.length > 0 ? list : REEL_DATA;
     }
     if (feedTab === 'skincare' || feedTab === 'haircare') {
@@ -321,9 +93,24 @@ export function ShoppableReelsScreen() {
   const safeIdx = Math.min(activeIdx, Math.max(0, visibleReels.length - 1));
   const currentReel = visibleReels[safeIdx] || REEL_DATA[0];
 
+  // Scroll to requested activeReelId on mount or when openReel is triggered externally
+  useEffect(() => {
+    const idx = visibleReels.findIndex((r) => r.id === activeReelId);
+    if (idx >= 0 && idx !== safeIdx) {
+      setActiveIdx(idx);
+      const container = feedContainerRef.current;
+      if (container && container.clientHeight > 0) {
+        container.scrollTo({ top: idx * container.clientHeight, behavior: 'auto' });
+      }
+    }
+  }, [activeReelId, visibleReels, safeIdx]);
+
   useEffect(() => {
     setProgress(0);
-  }, [currentReel?.id]);
+    if (currentReel?.id) {
+      setActiveReelId(currentReel.id);
+    }
+  }, [currentReel?.id, setActiveReelId]);
 
   // Auto playback ticker
   useEffect(() => {
@@ -408,7 +195,9 @@ export function ShoppableReelsScreen() {
   const handleStageTap = (reelId: string) => {
     const now = Date.now();
     if (now - lastTapRef.current < 280) {
-      setLikedReels((prev) => ({ ...prev, [reelId]: true }));
+      if (!likedReelIds.includes(reelId)) {
+        toggleLikeReel(reelId);
+      }
       setHeartBurstReelId(reelId);
       setTimeout(() => setHeartBurstReelId(null), 650);
     } else {
@@ -418,10 +207,7 @@ export function ShoppableReelsScreen() {
   };
 
   const toggleFollowHandle = (handle: string) => {
-    const clean = handle.replace(/^@/, '');
-    const next = !followedCreators[clean];
-    setFollowedCreators((prev) => ({ ...prev, [clean]: next }));
-    showToast(next ? `Following @${clean}` : `Unfollowed @${clean}`);
+    toggleFollowCreatorByHandle(handle);
   };
 
   const resolveTaggedProduct = (reel: ReelEntry): Product | null => {
@@ -433,35 +219,11 @@ export function ShoppableReelsScreen() {
   };
 
   const activeCommentsReel = visibleReels.find((r) => r.id === commentsOpenReelId) || null;
-  const activeComments = commentsOpenReelId ? commentsMap[commentsOpenReelId] || [] : [];
+  const activeComments = commentsOpenReelId ? reelCommentsMap[commentsOpenReelId] || [] : [];
   const activeShareReel = visibleReels.find((r) => r.id === shareOpenReelId) || null;
 
   const incrementReelShares = (reelId: string) => {
     setExtraSharesMap((prev) => ({ ...prev, [reelId]: (prev[reelId] || 0) + 1 }));
-  };
-
-  const copyTextSafe = async (text: string) => {
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(text);
-        return true;
-      }
-    } catch {
-      // Fallback below
-    }
-    try {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      return true;
-    } catch {
-      return false;
-    }
   };
 
   const handleSendReelToFriend = (reel: ReelEntry, recipient: ShareRecipient) => {
@@ -477,7 +239,7 @@ export function ShoppableReelsScreen() {
   };
 
   const handleCopyReelLink = async (reel: ReelEntry) => {
-    const url = `${window.location.origin}/?reel=${reel.id}`;
+    const url = `${window.location.origin}${getReelUrlPath(reel.id)}`;
     await copyTextSafe(url);
     setCopiedReelId(reel.id);
     incrementReelShares(reel.id);
@@ -488,19 +250,18 @@ export function ShoppableReelsScreen() {
   };
 
   const handleNativeShare = async (reel: ReelEntry) => {
-    const url = `${window.location.origin}/?reel=${reel.id}`;
+    const url = `${window.location.origin}${getReelUrlPath(reel.id)}`;
     const text = `Watch @${reel.handle}'s "${reel.title}" on LUMEA`;
-    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-      try {
-        await navigator.share({ title: `LUMEA Reel · @${reel.handle}`, text, url });
-        incrementReelShares(reel.id);
-        showToast('Shared reel!');
-        return;
-      } catch (err) {
-        if ((err as Error)?.name === 'AbortError') return;
-      }
+    const result = await shareOrCopy({
+      title: `LUMEA Reel · @${reel.handle}`,
+      text,
+      url,
+    });
+    if (result === 'shared' || result === 'copied') {
+      incrementReelShares(reel.id);
+      if (result === 'copied') setCopiedReelId(reel.id);
+      showToast(result === 'shared' ? 'Shared reel!' : 'Reel link copied to clipboard!');
     }
-    await handleCopyReelLink(reel);
   };
 
   const handleRepostToFeed = (reel: ReelEntry) => {
@@ -512,6 +273,7 @@ export function ShoppableReelsScreen() {
       caption: `Reposted @${reel.handle}'s reel: ${reel.title} — ${reel.caption}`,
       productName: prodName,
       productPrice: prodPrice,
+      imageUrl: reel.poster,
     });
     incrementReelShares(reel.id);
     setShareOpenReelId(null);
@@ -530,17 +292,7 @@ export function ShoppableReelsScreen() {
   const handlePostComment = (e: React.FormEvent) => {
     e.preventDefault();
     if (!commentsOpenReelId || !commentText.trim()) return;
-    const newComment: ReelComment = {
-      id: `rc-${Date.now()}`,
-      author: 'you',
-      text: commentText.trim(),
-      time: 'Just now',
-      likes: 0,
-    };
-    setCommentsMap((prev) => ({
-      ...prev,
-      [commentsOpenReelId]: [newComment, ...(prev[commentsOpenReelId] || [])],
-    }));
+    addReelComment(commentsOpenReelId, commentText);
     setCommentText('');
   };
 
@@ -691,11 +443,11 @@ export function ShoppableReelsScreen() {
       >
         {visibleReels.map((reel, idx) => {
           const isCurrent = idx === safeIdx;
-          const isLiked = !!likedReels[reel.id];
-          const isSaved = !!savedReels[reel.id];
-          const isFollowing = !!followedCreators[reel.handle];
+          const isLiked = likedReelIds.includes(reel.id);
+          const isSaved = savedReels.includes(reel.id);
+          const isFollowing = followedCreators.includes(reel.handle);
           const isExpanded = !!expandedCaption[reel.id];
-          const commentsList = commentsMap[reel.id] || [];
+          const commentsList = reelCommentsMap[reel.id] || [];
           const taggedProd = resolveTaggedProduct(reel);
 
           const prodId = taggedProd?.id || reel.fallbackProdId;
@@ -837,9 +589,7 @@ export function ShoppableReelsScreen() {
                   <div className="flex flex-col items-center gap-3 shrink-0 pb-1">
                     <button
                       type="button"
-                      onClick={() =>
-                        setLikedReels((prev) => ({ ...prev, [reel.id]: !isLiked }))
-                      }
+                      onClick={() => toggleLikeReel(reel.id)}
                       aria-label="Like reel"
                       className="flex flex-col items-center gap-0.5"
                     >
@@ -897,12 +647,7 @@ export function ShoppableReelsScreen() {
 
                     <button
                       type="button"
-                      onClick={() => {
-                        setSavedReels((prev) => ({ ...prev, [reel.id]: !isSaved }));
-                        showToast(
-                          !isSaved ? 'Saved to Routine Bookmarks' : 'Removed from Bookmarks'
-                        );
-                      }}
+                      onClick={() => toggleSaveReel(reel.id)}
                       aria-label="Save reel"
                       className="flex flex-col items-center gap-0.5"
                     >
@@ -1368,7 +1113,7 @@ export function ShoppableReelsScreen() {
 
                 <a
                   href={`https://wa.me/?text=${encodeURIComponent(
-                    `Check out @${activeShareReel.handle}'s "${activeShareReel.title}" on LUMEA: ${window.location.origin}/?reel=${activeShareReel.id}`
+                    `Check out @${activeShareReel.handle}'s "${activeShareReel.title}" on LUMEA: ${window.location.origin}${getReelUrlPath(activeShareReel.id)}`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -1415,7 +1160,7 @@ export function ShoppableReelsScreen() {
         handle={activeProfileHandle}
         isFollowing={
           activeProfileHandle
-            ? !!followedCreators[activeProfileHandle.replace(/^@/, '')]
+            ? followedCreators.includes(activeProfileHandle.replace(/^@/, ''))
             : false
         }
         onToggleFollow={toggleFollowHandle}

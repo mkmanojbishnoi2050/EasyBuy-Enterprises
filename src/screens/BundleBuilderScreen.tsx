@@ -187,6 +187,7 @@ export function BundleBuilderScreen() {
                     price: 1499,
                     meta: `Save ₹${savings}`,
                     image: selected[2].img,
+                    isBundle: true,
                   })
                 }
                 className="rounded-full bg-light-primary text-light-on-primary px-4 py-2.5 font-label text-label-md whitespace-nowrap shrink-0"

@@ -57,6 +57,22 @@ const CREATOR_DIRECTORY: Record<string, CreatorMeta> = {
       { step: '3. Smooth', productKeyword: 'hair', fallbackName: 'Silky Hair Shine Elixir', price: 599 },
     ],
   },
+  'meera.care': {
+    handle: 'meera.care',
+    name: 'Meera Nair',
+    avatar: IMAGES.aiScanPreview,
+    verified: true,
+    citySkin: 'Bengaluru · Fine Scalp & Hair',
+    followersCount: 31800,
+    followingCount: 245,
+    bio: 'Scalp density & lightweight rosemary oiling rituals without heavy buildup. Verified LUMEA beauty creator.',
+    routineTitle: '3-Step Scalp Density Ritual',
+    routineSteps: [
+      { step: '1. Oil', productKeyword: 'rosemary', fallbackName: 'Rosemary Hair Density Serum', price: 749 },
+      { step: '2. Wash', productKeyword: 'shampoo', fallbackName: 'Mild Botanical Scalp Cleanser', price: 449 },
+      { step: '3. Smooth', productKeyword: 'hair', fallbackName: 'Silky Hair Shine Elixir', price: 599 },
+    ],
+  },
   'kavya.skin': {
     handle: 'kavya.skin',
     name: 'Kavya Rao',

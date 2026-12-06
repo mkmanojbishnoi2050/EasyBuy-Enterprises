@@ -130,3 +130,57 @@ html {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+@keyframes lumeaCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lumeaSheen {
+  0%,
+  72% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.animate-lumea-card {
+  animation: lumeaCardEnter 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-lumea-sheen {
+  animation: lumeaSheen 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes lumeaAmbientDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(-12px, 8px, 0) scale(1.08);
+    opacity: 0.85;
+  }
+}
+
+.animate-lumea-ambient {
+  animation: lumeaAmbientDrift 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-lumea-card,
+  .animate-lumea-sheen,
+  .animate-lumea-ambient {
+    animation: none !important;
+  }
+}
+

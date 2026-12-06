@@ -164,19 +164,48 @@ const POLICY_DOCS: Record<PolicySlug, PolicyDoc> = {
   },
 };
 
+const TICKET_STORAGE_KEY = 'lumea_support_ticket_v1';
+
 export function PolicyScreen() {
   const { activePolicy, setActivePolicy, navigate, showToast } = useApp();
   const [supportMsg, setSupportMsg] = useState('');
-  const [supportSent, setSupportSent] = useState(false);
+  const [supportError, setSupportError] = useState<string | null>(null);
+  const [ticketId, setTicketId] = useState<string | null>(() => {
+    try {
+      return localStorage.getItem(TICKET_STORAGE_KEY);
+    } catch {
+      return null;
+    }
+  });
 
   const doc = POLICY_DOCS[activePolicy] || POLICY_DOCS.shipping;
 
   const handleSupportSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!supportMsg.trim()) return;
-    setSupportSent(true);
+    const cleaned = supportMsg.trim();
+    if (cleaned.length < 5) {
+      setSupportError('Please write at least 5 characters so we can help you quickly.');
+      return;
+    }
+    const newId = `LUM-${Math.floor(1000 + Math.random() * 8999)}`;
+    try {
+      localStorage.setItem(TICKET_STORAGE_KEY, newId);
+    } catch {
+      // ignore storage errors
+    }
+    setSupportError(null);
+    setTicketId(newId);
     setSupportMsg('');
-    showToast('Support ticket #LUM-CARE-204 created! Expect a reply within 15 mins.');
+    showToast(`Support ticket #${newId} created! Expect a reply within 15 mins.`);
+  };
+
+  const handleResetTicket = () => {
+    try {
+      localStorage.removeItem(TICKET_STORAGE_KEY);
+    } catch {
+      // ignore storage errors
+    }
+    setTicketId(null);
   };
 
   return (
@@ -273,7 +302,7 @@ export function PolicyScreen() {
                 Have an Order or Policy Question?
               </h2>
               <p className="font-body text-body-sm text-light-on-surface-variant">
-                Send a note directly to LUMEA Support or jump to live tools.
+                Send a note directly to LUMEA Support or email care@lumea.in.
               </p>
             </div>
             <button
@@ -285,37 +314,50 @@ export function PolicyScreen() {
             </button>
           </div>
 
-          {supportSent ? (
+          {ticketId ? (
             <div className="rounded-lg bg-light-surface p-3 flex items-center justify-between gap-2">
               <span className="font-body text-body-sm text-light-tertiary">
-                Message received! Ticket #LUM-CARE-204 assigned to a specialist.
+                Message received! Ticket #{ticketId} assigned to a specialist.
               </span>
               <button
                 type="button"
-                onClick={() => setSupportSent(false)}
+                onClick={handleResetTicket}
                 className="font-label text-label-sm text-light-primary underline shrink-0"
               >
                 New note
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSupportSubmit} className="flex gap-2">
-              <input
-                type="text"
-                required
-                value={supportMsg}
-                onChange={(e) => setSupportMsg(e.target.value)}
-                placeholder="Order #LUM-8492 or question..."
-                className="flex-1 rounded-full border border-light-outline-variant bg-light-surface px-4 py-2 font-body text-body-sm text-light-on-surface"
-              />
-              <button
-                type="submit"
-                className="shrink-0 rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-sm"
-              >
-                Send
-              </button>
+            <form onSubmit={handleSupportSubmit} className="flex flex-col gap-2">
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={supportMsg}
+                  onChange={(e) => {
+                    setSupportMsg(e.target.value);
+                    if (supportError) setSupportError(null);
+                  }}
+                  placeholder="Order #LUM-8492 or question..."
+                  className="flex-1 rounded-full border border-light-outline-variant bg-light-surface px-4 py-2 font-body text-body-sm text-light-on-surface"
+                />
+                <button
+                  type="submit"
+                  className="shrink-0 rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-sm"
+                >
+                  Send
+                </button>
+              </div>
+              {supportError && (
+                <p className="font-body text-body-sm text-light-error px-2">{supportError}</p>
+              )}
             </form>
           )}
+          <div className="flex items-center justify-between text-body-sm pt-1">
+            <a href="mailto:care@lumea.in" className="font-label text-label-sm text-light-primary underline">
+              care@lumea.in
+            </a>
+            <span className="font-body text-body-sm text-light-on-surface-variant">Mon–Sat · 9 AM – 8 PM IST</span>
+          </div>
         </section>
 
         <StorefrontFooter />

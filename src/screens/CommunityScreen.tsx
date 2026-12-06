@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
-import { IMAGES, STORIES } from '../data/lumeaData';
+import { IMAGES, STORIES, REEL_DATA } from '../data/lumeaData';
 import { useApp } from '../context/AppContext';
 import { SafeImage } from '../components/SafeImage';
+import { InstagramCommentsSheet } from '../components/InstagramCommentsSheet';
+import { CreatorProfileSheet } from '../components/CreatorProfileSheet';
+import { shareOrCopy } from '../utils/share';
 
 export function CommunityScreen() {
   const {
@@ -11,18 +14,24 @@ export function CommunityScreen() {
     setActiveStory,
     setStudioMenuOpen,
     posts,
+    followedCreators,
+    toggleFollowCreatorByHandle,
     toggleLikePost,
     toggleFollowCreator,
     toggleBookmarkPost,
     addCommentToPost,
     addToBag,
-    navigate,
+    openReel,
     showToast,
   } = useApp();
 
   const [filter, setFilter] = useState<'all' | 'video' | 'photo' | 'qa'>('all');
   const [activeHashtag, setActiveHashtag] = useState<string | null>(null);
   const [commentInputs, setCommentInputs] = useState<Record<string, string>>({});
+  const [activeCommentPostId, setActiveCommentPostId] = useState<string | null>(null);
+  const [creatorProfileHandle, setCreatorProfileHandle] = useState<string | null>(null);
+
+  const activeCommentPost = posts.find((p) => p.id === activeCommentPostId) || null;
 
   const visiblePosts = posts.filter((p) => {
     const typeMatch = filter === 'all' || p.type === filter;
@@ -230,17 +239,23 @@ export function CommunityScreen() {
                     className="rounded-lg bg-light-surface border border-light-outline-variant p-3.5 flex flex-col gap-2.5"
                   >
                     <header className="flex items-center justify-between">
-                      <div className="flex items-center gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => setCreatorProfileHandle(post.handle)}
+                        className="flex items-center gap-2.5 text-left group"
+                      >
                         <SafeImage
                           src={post.avatar}
                           alt={post.creatorName}
                           className="w-9 h-9 rounded-full object-cover border border-lime-accent"
                         />
                         <div>
-                          <span className="font-title text-title-md text-light-on-surface">{post.creatorName}</span>
+                          <span className="font-title text-title-md text-light-on-surface group-hover:underline">
+                            {post.creatorName}
+                          </span>
                           <p className="font-body text-body-sm text-light-on-surface-variant">{post.meta}</p>
                         </div>
-                      </div>
+                      </button>
                       <span className="rounded-full bg-trending-bg text-trending-title px-2.5 py-1 font-label text-label-sm">
                         Q&amp;A
                       </span>
@@ -278,7 +293,11 @@ export function CommunityScreen() {
                   className="rounded-lg bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col"
                 >
                   <header className="p-3.5 flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setCreatorProfileHandle(post.handle)}
+                      className="flex items-center gap-2.5 text-left group"
+                    >
                       <SafeImage
                         src={post.avatar}
                         alt={post.creatorName}
@@ -286,7 +305,9 @@ export function CommunityScreen() {
                       />
                       <div>
                         <div className="flex items-center gap-1">
-                          <span className="font-title text-title-md text-light-on-surface">{post.creatorName}</span>
+                          <span className="font-title text-title-md text-light-on-surface group-hover:underline">
+                            {post.creatorName}
+                          </span>
                           {post.verified && (
                             <span
                               className="material-symbols-outlined text-body-md text-verified-blue"
@@ -299,17 +320,17 @@ export function CommunityScreen() {
                         </div>
                         <span className="font-body text-body-sm text-light-on-surface-variant">{post.meta}</span>
                       </div>
-                    </div>
+                    </button>
                     <button
                       type="button"
                       onClick={() => toggleFollowCreator(post.id)}
                       className={`rounded-full px-3 py-1 font-label text-label-sm ${
-                        post.following
+                        post.following || followedCreators.includes(post.handle)
                           ? 'bg-light-primary text-light-on-primary'
                           : 'bg-light-surface-container-low text-light-on-surface'
                       }`}
                     >
-                      {post.following ? 'Following' : 'Follow'}
+                      {post.following || followedCreators.includes(post.handle) ? 'Following' : 'Follow'}
                     </button>
                   </header>
 
@@ -327,7 +348,7 @@ export function CommunityScreen() {
                           </span>
                           <button
                             type="button"
-                            onClick={() => navigate('reels')}
+                            onClick={() => openReel(post.handle.includes('meera') ? 'reel-scalp' : 'reel-glow')}
                             aria-label="Open reel player"
                             className="absolute inset-0 flex items-center justify-center"
                           >
@@ -385,8 +406,9 @@ export function CommunityScreen() {
                         </button>
                         <button
                           type="button"
-                          onClick={() => document.getElementById(`comm-input-${post.id}`)?.focus()}
-                          className="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant tabular-nums"
+                          onClick={() => setActiveCommentPostId(post.id)}
+                          aria-label="Open comments"
+                          className="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface tabular-nums"
                         >
                           <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
                             chat_bubble_outline
@@ -395,7 +417,15 @@ export function CommunityScreen() {
                         </button>
                         <button
                           type="button"
-                          onClick={() => showToast(`Shared @${post.handle}'s post`)}
+                          onClick={async () => {
+                            const res = await shareOrCopy({
+                              title: `LUMEA · ${post.creatorName}`,
+                              text: post.caption || `Check out @${post.handle}'s post on LUMEA`,
+                              url: `${window.location.origin}/community`,
+                            });
+                            if (res === 'shared') showToast(`Shared @${post.handle}'s post!`);
+                            else if (res === 'copied') showToast(`Copied @${post.handle}'s post link!`);
+                          }}
                           aria-label="Share post"
                           className="inline-flex items-center text-light-on-surface-variant"
                         >
@@ -408,7 +438,7 @@ export function CommunityScreen() {
                         type="button"
                         onClick={() => toggleBookmarkPost(post.id)}
                         aria-label="Save post"
-                        className={post.bookmarked ? 'text-light-on-surface' : 'text-light-on-surface-variant'}
+                        className={post.bookmarked ? 'text-light-tertiary' : 'text-light-on-surface-variant'}
                       >
                         <span
                           className="material-symbols-outlined text-title-lg"
@@ -425,15 +455,20 @@ export function CommunityScreen() {
                       {post.hashtags && <span className="text-light-secondary">{post.hashtags.join(' ')}</span>}
                     </p>
 
-                    {post.comments.length > 0 && (
-                      <div className="flex flex-col gap-1 pt-2 border-t border-light-outline-variant font-body text-body-sm">
-                        {post.comments.map((c) => (
-                          <p key={c.id}>
-                            <span className="font-title text-light-on-surface">{c.author}</span> {c.text}
-                          </p>
-                        ))}
-                      </div>
-                    )}
+                    <div className="flex flex-col gap-1 pt-2 border-t border-light-outline-variant font-body text-body-sm">
+                      <button
+                        type="button"
+                        onClick={() => setActiveCommentPostId(post.id)}
+                        className="text-left text-light-on-surface-variant hover:text-light-on-surface"
+                      >
+                        View all {post.commentsCount} comments
+                      </button>
+                      {post.comments.slice(0, 2).map((c) => (
+                        <p key={c.id}>
+                          <span className="font-title text-light-on-surface">{c.author}</span> {c.text}
+                        </p>
+                      ))}
+                    </div>
 
                     <form onSubmit={(e) => handleCommentSubmit(post.id, e)} className="flex items-center gap-2 pt-1">
                       <input
@@ -477,6 +512,35 @@ export function CommunityScreen() {
           </div>
         </section>
       </main>
+
+      <InstagramCommentsSheet
+        post={activeCommentPost}
+        onClose={() => setActiveCommentPostId(null)}
+        onAddComment={addCommentToPost}
+      />
+
+      <CreatorProfileSheet
+        handle={creatorProfileHandle}
+        isFollowing={
+          creatorProfileHandle ? followedCreators.includes(creatorProfileHandle.replace(/^@/, '')) : false
+        }
+        onToggleFollow={(h) => toggleFollowCreatorByHandle(h)}
+        onClose={() => setCreatorProfileHandle(null)}
+        reels={REEL_DATA.filter((r) =>
+          creatorProfileHandle
+            ? r.handle.toLowerCase().includes(creatorProfileHandle.split('.')[0].toLowerCase())
+            : false
+        ).map((r) => ({
+          id: r.id,
+          poster: r.poster,
+          title: r.title,
+          viewsLabel: r.viewsLabel,
+        }))}
+        onSelectReel={(rid) => {
+          setCreatorProfileHandle(null);
+          openReel(rid);
+        }}
+      />
     </div>
   );
 }

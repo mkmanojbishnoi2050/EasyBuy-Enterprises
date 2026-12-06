@@ -5,6 +5,7 @@ import { useApp } from '../context/AppContext';
 import { SafeImage } from '../components/SafeImage';
 import { CategoryShortcuts } from '../components/CategoryShortcuts';
 import { StorefrontFooter } from '../components/StorefrontFooter';
+import { copyTextSafe } from '../utils/share';
 
 function getCollectionImage(col: MedusaCollection, products: Product[]): string {
   const matchedProduct = products.find((p) => p.collectionId === col.id && p.image);
@@ -82,10 +83,14 @@ export function ShopScreen() {
     products,
     selectedShopCollectionId: selectedCollectionId,
     setSelectedShopCollectionId: setSelectedCollectionId,
+    shopSearchQuery,
+    setShopSearchQuery,
     catalogProducts,
     catalogTotalCount,
     catalogLoading,
+    hasMoreCatalog,
     loadCatalogProducts,
+    loadMoreCatalog,
     bagCount,
     bagSubtotal,
     setBagModalOpen,
@@ -95,15 +100,38 @@ export function ShopScreen() {
     setHomeMode,
     addToBag,
     navigate,
+    openPolicy,
     showToast,
   } = useApp();
 
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState(shopSearchQuery);
   const [sortBy, setSortBy] = useState<'featured' | 'low' | 'discount' | 'rated'>('featured');
   const [priceCap, setPriceCap] = useState<'all' | 'under299' | 'under499' | 'bigsave'>('all');
   const [wishlistOnly, setWishlistOnly] = useState(false);
   const [showAllCollectionsGrid, setShowAllCollectionsGrid] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
+  const [countdown, setCountdown] = useState(() => {
+    const windowMs = 6 * 60 * 60 * 1000;
+    const totalSec = Math.max(0, Math.floor((windowMs - (Date.now() % windowMs)) / 1000));
+    return {
+      hrs: String(Math.floor(totalSec / 3600)).padStart(2, '0'),
+      mins: String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0'),
+      secs: String(totalSec % 60).padStart(2, '0'),
+    };
+  });
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      const windowMs = 6 * 60 * 60 * 1000;
+      const totalSec = Math.max(0, Math.floor((windowMs - (Date.now() % windowMs)) / 1000));
+      setCountdown({
+        hrs: String(Math.floor(totalSec / 3600)).padStart(2, '0'),
+        mins: String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0'),
+        secs: String(totalSec % 60).padStart(2, '0'),
+      });
+    }, 1000);
+    return () => window.clearInterval(interval);
+  }, []);
 
   const topSellingRef = useRef<HTMLElement>(null);
   const offersRef = useRef<HTMLElement>(null);
@@ -111,14 +139,22 @@ export function ShopScreen() {
   const catalogRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (shopSearchQuery !== search) {
+      setSearch(shopSearchQuery);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shopSearchQuery]);
+
+  useEffect(() => {
     const timer = setTimeout(() => {
+      setShopSearchQuery(search);
       loadCatalogProducts({
         collectionId: selectedCollectionId,
         q: search.trim() || undefined,
       });
     }, 280);
     return () => clearTimeout(timer);
-  }, [selectedCollectionId, search, loadCatalogProducts]);
+  }, [selectedCollectionId, search, loadCatalogProducts, setShopSearchQuery]);
 
   const topSellingProducts = useMemo(() => {
     const pool = [...products].filter((p) => p.price > 0);
@@ -155,9 +191,9 @@ export function ShopScreen() {
     return list;
   }, [catalogProducts, sortBy, priceCap, wishlistOnly, wishlist]);
 
-  const currencyLabel = (region?.currency_code || 'inr').toUpperCase();
   const regionCountry = region?.name || 'India';
   const freeGiftRemaining = Math.max(0, 999 - bagSubtotal);
+  const hasActiveFilters = Boolean(search.trim() || selectedCollectionId || priceCap !== 'all' || wishlistOnly);
 
   const handleSelectCollection = (colId: string | null, scrollToCatalog = false) => {
     setWishlistOnly(false);
@@ -353,56 +389,165 @@ export function ShopScreen() {
 
       {/* Main White Rounded Sheet */}
       <main className="flex-1 rounded-t-xl bg-light-surface px-4 pt-5 pb-8 flex flex-col gap-6">
-        {/* Highlight Offer Hero + One-Tap Coupon Copy + Free Gift Bar */}
-        <section className="rounded-xl bg-light-primary text-light-on-primary p-4 flex flex-col gap-3">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex flex-col gap-1">
-              <span className="inline-flex items-center gap-1 self-start rounded-full bg-lime-accent text-on-lime-accent px-2.5 py-0.5 font-label text-label-sm">
-                <span className="material-symbols-outlined text-body-sm" aria-hidden="true">
-                  bolt
-                </span>
-                <span>BEST VALUE OFFERS</span>
+        {/* Futuristic Live Limited Offer Hero */}
+        <section
+          aria-label="Live limited offer and coupon vault"
+          className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#101315] via-[#151D18] to-[#0B1710] text-white p-5 sm:p-6 flex flex-col gap-4 border border-white/10 shadow-lg"
+        >
+          {/* Ambient radial glow & architectural micro-grid */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -right-20 w-64 h-64 rounded-full bg-lime-accent/20 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 -left-16 w-56 h-56 rounded-full bg-light-tertiary/30 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-[0.07] bg-[radial-gradient(#9ED368_1px,transparent_1px)] [background-size:18px_18px]"
+          />
+
+          {/* Top Live Limited-Offer Telemetry Line */}
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+            <div className="flex items-center gap-2 font-label text-label-sm tracking-wide text-lime-accent">
+              <span className="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">
+                bolt
               </span>
-              <h1 className="font-headline text-headline-lg-mobile text-white">
-                Extra 20% Off + Free Mini Gift
-              </h1>
-              <p className="font-body text-body-sm text-white/80">
-                Tap code <span className="font-title text-lime-accent">GLOW20</span> at checkout · Free Oat Cleanser above ₹999
-              </p>
+              <span className="whitespace-nowrap">Live Limited Offer</span>
+              <span aria-hidden="true" className="text-white/35">·</span>
+              <span className="text-white/80 whitespace-nowrap">20% Off + Free Gift</span>
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                setCopiedCode(true);
-                showToast('Coupon GLOW20 copied & ready at checkout!');
-              }}
-              className="shrink-0 rounded-full bg-white text-light-on-surface px-3.5 py-2 font-label text-label-sm shadow-sm"
-            >
-              {copiedCode ? 'Copied ✓' : 'Copy GLOW20'}
-            </button>
+            <span className="font-mono text-[11px] tracking-wider text-white/75 tabular-nums whitespace-nowrap">
+              Batch Drop #04 · 84% Claimed
+            </span>
           </div>
 
-          {/* Live Free Gift Progress Indicator */}
-          <div className="rounded-lg bg-white/10 p-2.5 flex flex-col gap-1.5">
-            <div className="flex items-center justify-between font-label text-label-sm text-white">
-              <span>
-                {freeGiftRemaining === 0
-                  ? 'Free Oat Mini Cleanser Unlocked in Bag!'
-                  : `Add ₹${freeGiftRemaining.toLocaleString('en-IN')} more for Free Oat Mini Cleanser`}
+          {/* Main Asymmetric Futuristic Grid */}
+          <div className="relative z-10 grid grid-cols-1 md:grid-cols-[1.35fr_0.95fr] gap-4 items-stretch">
+            {/* Left: Offer Copy + Interactive Vault Actions */}
+            <div className="flex flex-col justify-between gap-4">
+              <div className="flex flex-col gap-1.5">
+                <h1 className="font-display text-[24px] leading-[30px] sm:text-[26px] sm:leading-[32px] font-bold tracking-tight text-white text-balance">
+                  Extra 20% Off + Free Mini Cleanser
+                </h1>
+                <p className="font-body text-body-sm sm:text-body-md text-white/75 text-pretty">
+                  Unlock limited-window skincare savings with code{' '}
+                  <span className="font-mono font-semibold text-lime-accent">GLOW20</span>{' '}
+                  and a complimentary Oat Mini on orders ₹999+.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const ok = await copyTextSafe('GLOW20');
+                    setCopiedCode(true);
+                    showToast(ok ? 'Coupon GLOW20 copied to clipboard!' : 'Coupon GLOW20 ready at checkout!');
+                    setTimeout(() => setCopiedCode(false), 2600);
+                  }}
+                  className="min-h-[44px] rounded-full bg-lime-accent text-on-lime-accent px-5 py-2.5 font-label text-label-md inline-flex items-center gap-2 shadow-sm hover:brightness-105 active:scale-[0.98] transition-all whitespace-nowrap shrink-0"
+                >
+                  <span className="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">
+                    {copiedCode ? 'check_circle' : 'content_copy'}
+                  </span>
+                  <span>{copiedCode ? 'GLOW20 Copied' : 'Copy GLOW20'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPriceCap('bigsave');
+                    catalogRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    showToast('Filtered to Limited Offer deals (35%+ Off)');
+                  }}
+                  className="min-h-[44px] rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white px-4 py-2.5 font-label text-label-md inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+                >
+                  <span>Claim Drop Picks</span>
+                  <span className="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">
+                    arrow_forward
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            {/* Right: Frosted Glass Live Countdown Module */}
+            <div className="rounded-xl bg-white/[0.06] backdrop-blur-md border border-white/15 p-3.5 flex flex-col justify-between gap-3">
+              <div className="flex items-center justify-between gap-2 text-white/75 font-label text-label-sm">
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <span className="material-symbols-outlined text-body-md text-lime-accent" aria-hidden="true">
+                    timer
+                  </span>
+                  <span>Offer Ends In</span>
+                </span>
+                <span className="font-mono text-[11px] text-lime-accent tabular-nums whitespace-nowrap">
+                  Limited Run
+                </span>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2 text-center">
+                {[
+                  { val: countdown.hrs, label: 'HRS' },
+                  { val: countdown.mins, label: 'MIN' },
+                  { val: countdown.secs, label: 'SEC' },
+                ].map((unit) => (
+                  <div
+                    key={unit.label}
+                    className="rounded-lg bg-black/35 border border-white/10 py-2 px-1 flex flex-col items-center justify-center"
+                  >
+                    <span className="font-mono text-[20px] leading-6 font-bold text-white tabular-nums">
+                      {unit.val}
+                    </span>
+                    <span className="font-label text-[10px] tracking-widest text-white/55 mt-0.5">
+                      {unit.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-col gap-1">
+                <div className="flex items-center justify-between font-label text-[11px] text-white/70 tabular-nums">
+                  <span>Drop Stock Reserved</span>
+                  <span className="text-lime-accent">84%</span>
+                </div>
+                <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                  <div className="h-full w-[84%] rounded-full bg-gradient-to-r from-lime-accent/80 to-lime-accent" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Full-Width Live Free Gift Unlock Bar */}
+          <div className="relative z-10 rounded-xl bg-white/[0.05] border border-white/10 px-3.5 py-3 flex flex-col gap-2">
+            <div className="flex items-center justify-between gap-2 font-label text-label-sm text-white">
+              <span className="inline-flex items-center gap-1.5 min-w-0">
+                <span className="material-symbols-outlined text-body-md text-lime-accent shrink-0" aria-hidden="true">
+                  redeem
+                </span>
+                <span className="truncate">
+                  {freeGiftRemaining === 0
+                    ? 'Free Oat Mini Cleanser Unlocked in Bag!'
+                    : `Add ₹${freeGiftRemaining.toLocaleString('en-IN')} more for Free Oat Mini Cleanser`}
+                </span>
               </span>
-              {bagCount > 0 && (
+              {bagCount > 0 ? (
                 <button
                   type="button"
                   onClick={() => navigate('checkout')}
-                  className="text-lime-accent hover:underline shrink-0"
+                  className="text-lime-accent hover:underline shrink-0 whitespace-nowrap"
                 >
                   Checkout ({bagCount}) →
                 </button>
+              ) : (
+                <span className="font-mono text-[11px] text-white/65 tabular-nums shrink-0 whitespace-nowrap">
+                  ₹{bagSubtotal.toLocaleString('en-IN')} / ₹999
+                </span>
               )}
             </div>
-            <div className="w-full h-1.5 rounded-full bg-white/20 overflow-hidden">
+            <div className="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
               <div
-                className="h-full rounded-full bg-lime-accent transition-all duration-300"
+                className="h-full rounded-full bg-gradient-to-r from-lime-accent to-[#C7F294] transition-all duration-300"
                 style={{ width: `${Math.min(100, Math.round((bagSubtotal / 999) * 100))}%` }}
               />
             </div>
@@ -682,7 +827,7 @@ export function ShopScreen() {
           </div>
 
           {/* Easy Budget & Offer Filters */}
-          <div className="flex gap-2 overflow-x-auto no-scrollbar">
+          <div className="flex gap-2 overflow-x-auto no-scrollbar items-center">
             {[
               { id: 'all' as const, label: 'All Prices' },
               { id: 'under299' as const, label: 'Under ₹299' },
@@ -702,6 +847,20 @@ export function ShopScreen() {
                 {chip.label}
               </button>
             ))}
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCollectionId(null);
+                  setSearch('');
+                  setPriceCap('all');
+                  setWishlistOnly(false);
+                }}
+                className="shrink-0 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1 font-label text-label-sm text-light-secondary"
+              >
+                Clear Filters ✕
+              </button>
+            )}
           </div>
 
           {catalogLoading && visibleProducts.length === 0 ? (
@@ -838,6 +997,26 @@ export function ShopScreen() {
               })}
             </div>
           )}
+
+          {!wishlistOnly && hasMoreCatalog && (
+            <div className="flex justify-center pt-1">
+              <button
+                type="button"
+                disabled={catalogLoading}
+                onClick={() =>
+                  loadMoreCatalog({
+                    collectionId: selectedCollectionId,
+                    q: search.trim() || undefined,
+                  })
+                }
+                className="rounded-full border border-light-outline-variant bg-light-surface-container-low px-5 py-2.5 font-label text-label-md text-light-on-surface hover:bg-light-surface-container disabled:opacity-60"
+              >
+                {catalogLoading
+                  ? 'Loading products…'
+                  : `Load More Products (${visibleProducts.length} / ${catalogTotalCount})`}
+              </button>
+            </div>
+          )}
         </section>
 
         {/* Curated Routine Bundles */}
@@ -861,7 +1040,15 @@ export function ShopScreen() {
             </div>
             <button
               type="button"
-              onClick={() => addToBag({ name: '4-Step AM Glow Routine', price: 2246, meta: 'Save Extra 10%' })}
+              onClick={() =>
+                addToBag({
+                  name: '4-Step AM Glow Routine',
+                  price: 2246,
+                  meta: '4-Step Bundle · Save Extra 10%',
+                  image: IMAGES.journalRoutine,
+                  isBundle: true,
+                })
+              }
               className="shrink-0 rounded-full bg-light-primary text-light-on-primary px-3.5 py-2 font-label text-label-sm"
             >
               Add Bundle
@@ -883,12 +1070,16 @@ export function ShopScreen() {
             </span>
             <span className="font-label text-label-sm text-light-on-surface">UPI, Cards &amp; COD</span>
           </div>
-          <div className="rounded-lg bg-light-surface-container-low p-3 flex flex-col items-center gap-1">
+          <button
+            type="button"
+            onClick={() => openPolicy('contact')}
+            className="rounded-lg bg-light-surface-container-low p-3 flex flex-col items-center gap-1 hover:bg-light-surface-container transition-colors"
+          >
             <span className="material-symbols-outlined text-title-lg text-light-tertiary" aria-hidden="true">
               support_agent
             </span>
             <span className="font-label text-label-sm text-light-on-surface">WhatsApp Support</span>
-          </div>
+          </button>
         </section>
 
         {/* Sticky Conversion Bar when Bag has items */}

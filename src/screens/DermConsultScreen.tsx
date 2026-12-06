@@ -38,17 +38,32 @@ const EVENTS = {
 } as const;
 
 export function DermConsultScreen() {
-  const { bagCount, setBagModalOpen, navigate, showToast } = useApp();
+  const { bagCount, setBagModalOpen, navigate, showToast, bookedConsult, setBookedConsult } = useApp();
 
-  const [selectedDoc, setSelectedDoc] = useState('meera');
-  const [mode, setMode] = useState<'video' | 'photo'>('video');
-  const [slot, setSlot] = useState('Today 6:30 PM');
-  const [booked, setBooked] = useState(false);
+  const [selectedDoc, setSelectedDoc] = useState(bookedConsult?.doctorId || 'meera');
+  const [mode, setMode] = useState<'video' | 'photo'>(bookedConsult?.mode || 'video');
+  const [slot, setSlot] = useState(bookedConsult?.slot || 'Today 6:30 PM');
   const [eventKey, setEventKey] = useState<keyof typeof EVENTS>('wedding');
   const [waSync, setWaSync] = useState(true);
 
   const activeEvent = EVENTS[eventKey];
   const activeDocObj = DOCTORS.find((d) => d.id === selectedDoc) || DOCTORS[0];
+  const isCurrentBooked =
+    !!bookedConsult &&
+    bookedConsult.doctorId === selectedDoc &&
+    bookedConsult.mode === mode &&
+    bookedConsult.slot === slot;
+
+  const handleBook = () => {
+    setBookedConsult({
+      doctorId: activeDocObj.id,
+      doctorName: activeDocObj.name,
+      mode,
+      slot,
+      bookedAt: new Date().toISOString(),
+    });
+    showToast(`Reserved ${activeDocObj.name} · ${slot}`);
+  };
 
   return (
     <div className="flex flex-col flex-1">
@@ -98,10 +113,7 @@ export function DermConsultScreen() {
                 <button
                   key={doc.id}
                   type="button"
-                  onClick={() => {
-                    setSelectedDoc(doc.id);
-                    setBooked(false);
-                  }}
+                  onClick={() => setSelectedDoc(doc.id)}
                   className={`shrink-0 w-52 text-left rounded-xl p-3 flex flex-col gap-1.5 ${
                     active
                       ? 'border-2 border-lime-accent bg-light-tertiary-container'
@@ -125,10 +137,7 @@ export function DermConsultScreen() {
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
-                onClick={() => {
-                  setMode('video');
-                  setBooked(false);
-                }}
+                onClick={() => setMode('video')}
                 className={`rounded-lg p-2.5 text-left flex flex-col gap-0.5 ${
                   mode === 'video'
                     ? 'bg-light-primary text-light-on-primary'
@@ -140,10 +149,7 @@ export function DermConsultScreen() {
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  setMode('photo');
-                  setBooked(false);
-                }}
+                onClick={() => setMode('photo')}
                 className={`rounded-lg p-2.5 text-left flex flex-col gap-0.5 ${
                   mode === 'photo'
                     ? 'bg-light-primary text-light-on-primary'
@@ -160,10 +166,7 @@ export function DermConsultScreen() {
                 <button
                   key={s}
                   type="button"
-                  onClick={() => {
-                    setSlot(s);
-                    setBooked(false);
-                  }}
+                  onClick={() => setSlot(s)}
                   className={`rounded-full px-3 py-1 font-label text-label-sm ${
                     slot === s
                       ? 'bg-lime-accent text-on-lime-accent'
@@ -177,26 +180,37 @@ export function DermConsultScreen() {
 
             <button
               type="button"
-              onClick={() => {
-                setBooked(true);
-                showToast(`Reserved ${activeDocObj.name} · ${slot}`);
-              }}
+              onClick={handleBook}
               className="w-full rounded-full bg-light-primary text-light-on-primary py-2.5 px-4 font-label text-label-lg flex items-center justify-center gap-2"
             >
               <span className="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">
                 video_call
               </span>
               <span>
-                {booked
+                {isCurrentBooked
                   ? 'Consult Booked ✓'
-                  : `Book Consult · Redeem ${mode === 'video' ? '₹199' : '₹99'} Later`}
+                  : bookedConsult
+                    ? `Update Booking · ${mode === 'video' ? '₹199' : '₹99'}`
+                    : `Book Consult · Redeem ${mode === 'video' ? '₹199' : '₹99'} Later`}
               </span>
             </button>
 
-            {booked && (
-              <p className="rounded-lg bg-light-tertiary-container text-light-on-tertiary-container p-2.5 font-body text-body-sm text-balance">
-                Slot reserved with {activeDocObj.name} ({slot})! Your cosmetic routine note will auto-save to your LUMEA Profile after the call.
-              </p>
+            {bookedConsult && (
+              <div className="rounded-lg bg-light-tertiary-container text-light-on-tertiary-container p-3 flex flex-col gap-2">
+                <p className="font-body text-body-sm text-balance">
+                  Slot reserved with {bookedConsult.doctorName} ({bookedConsult.mode === 'video' ? 'Video Consult' : 'Photo Review'} · {bookedConsult.slot})! Your cosmetic routine note will auto-save to your LUMEA Profile.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setBookedConsult(null);
+                    showToast('Consultation booking cancelled');
+                  }}
+                  className="self-start rounded-full bg-light-surface text-light-on-surface px-3 py-1 font-label text-label-sm"
+                >
+                  Cancel Reservation
+                </button>
+              </div>
             )}
           </div>
         </section>

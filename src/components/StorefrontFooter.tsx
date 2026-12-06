@@ -1,6 +1,7 @@
 import React from 'react';
 import { PolicySlug, ScreenId } from '../data/lumeaData';
 import { useApp } from '../context/AppContext';
+import { getCollectionUrlPath, getPolicyUrlPath, getScreenPath } from '../utils/seo';
 
 export function StorefrontFooter() {
   const {
@@ -8,8 +9,8 @@ export function StorefrontFooter() {
     collections,
     setSelectedShopCollectionId,
     navigate,
+    openCategory,
     openPolicy,
-    showToast,
   } = useApp();
 
   const currencyLabel = (region?.currency_code || 'inr').toUpperCase();
@@ -52,31 +53,35 @@ export function StorefrontFooter() {
           <span className="font-label text-label-sm uppercase tracking-wider text-light-tertiary">
             Shop by Category
           </span>
-          <button
-            type="button"
-            onClick={() => {
+          <a
+            href="/collections/all"
+            onClick={(e) => {
+              e.preventDefault();
               setSelectedShopCollectionId(null);
-              navigate('shop');
+              navigate('categories');
             }}
             className="font-label text-label-sm text-trending-title hover:underline"
           >
             All {collections.length || 35} Collections →
-          </button>
+          </a>
         </div>
         <div className="flex flex-wrap gap-1.5">
           {categoryLinks.map((col) => (
-            <button
+            <a
               key={col.id}
-              type="button"
-              onClick={() => {
-                setSelectedShopCollectionId(collections.length > 0 ? col.id : null);
-                navigate('shop');
-                showToast(`Browsing ${col.title}`);
+              href={getCollectionUrlPath(col.handle)}
+              onClick={(e) => {
+                e.preventDefault();
+                openCategory({
+                  collectionId: collections.length > 0 ? col.id : null,
+                  handle: col.handle,
+                  title: col.title,
+                });
               }}
               className="rounded-full bg-light-surface border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface hover:border-light-primary transition-colors"
             >
               {col.title}
-            </button>
+            </a>
           ))}
         </div>
       </div>
@@ -88,16 +93,17 @@ export function StorefrontFooter() {
           <ul className="flex flex-col gap-1.5">
             {quickTools.map((item) => (
               <li key={item.label}>
-                <button
-                  type="button"
-                  onClick={() => {
+                <a
+                  href={getScreenPath(item.screen)}
+                  onClick={(e) => {
+                    e.preventDefault();
                     if (item.screen === 'shop') setSelectedShopCollectionId(null);
                     navigate(item.screen);
                   }}
                   className="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface hover:underline text-left"
                 >
                   {item.label}
-                </button>
+                </a>
               </li>
             ))}
           </ul>
@@ -108,13 +114,16 @@ export function StorefrontFooter() {
           <ul className="flex flex-col gap-1.5">
             {policyLinks.map((p) => (
               <li key={p.slug}>
-                <button
-                  type="button"
-                  onClick={() => openPolicy(p.slug)}
+                <a
+                  href={getPolicyUrlPath(p.slug)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openPolicy(p.slug);
+                  }}
                   className="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface hover:underline text-left"
                 >
                   {p.label}
-                </button>
+                </a>
               </li>
             ))}
           </ul>
@@ -128,13 +137,16 @@ export function StorefrontFooter() {
             Mon–Sat · 9 AM to 8 PM IST
           </p>
           <p className="font-label text-label-sm text-light-on-surface">care@lumea.in</p>
-          <button
-            type="button"
-            onClick={() => openPolicy('contact')}
+          <a
+            href={getPolicyUrlPath('contact')}
+            onClick={(e) => {
+              e.preventDefault();
+              openPolicy('contact');
+            }}
             className="mt-1 self-start rounded-full bg-light-primary text-light-on-primary px-3 py-1.5 font-label text-label-sm"
           >
             Support Center →
-          </button>
+          </a>
         </div>
       </div>
 
@@ -149,18 +161,60 @@ export function StorefrontFooter() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span>Cruelty-Free · Dermatologically Tested · UPI, Cards &amp; COD</span>
           <div className="flex flex-wrap gap-3 font-label text-label-sm">
-            <button type="button" onClick={() => openPolicy('shipping')} className="hover:underline">
+            <a
+              href="/policies/shipping"
+              onClick={(e) => {
+                e.preventDefault();
+                openPolicy('shipping');
+              }}
+              className="hover:underline"
+            >
               Shipping
-            </button>
-            <button type="button" onClick={() => openPolicy('returns')} className="hover:underline">
+            </a>
+            <a
+              href="/policies/returns"
+              onClick={(e) => {
+                e.preventDefault();
+                openPolicy('returns');
+              }}
+              className="hover:underline"
+            >
               Returns
-            </button>
-            <button type="button" onClick={() => openPolicy('privacy')} className="hover:underline">
+            </a>
+            <a
+              href="/policies/privacy"
+              onClick={(e) => {
+                e.preventDefault();
+                openPolicy('privacy');
+              }}
+              className="hover:underline"
+            >
               Privacy
-            </button>
-            <button type="button" onClick={() => openPolicy('terms')} className="hover:underline">
+            </a>
+            <a
+              href="/policies/terms"
+              onClick={(e) => {
+                e.preventDefault();
+                openPolicy('terms');
+              }}
+              className="hover:underline"
+            >
               Terms
-            </button>
+            </a>
+            <a href="/sitemap.xml" target="_blank" rel="noopener noreferrer" className="hover:underline">
+              Sitemap
+            </a>
+            <a
+              href="/feeds/google-shopping.xml"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:underline"
+            >
+              Shopping Feed
+            </a>
+            <a href="/llms.txt" target="_blank" rel="noopener noreferrer" className="hover:underline">
+              AI Index
+            </a>
           </div>
         </div>
       </div>

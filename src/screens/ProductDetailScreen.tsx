@@ -1,7 +1,156 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { IMAGES } from '../data/lumeaData';
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { IMAGES, Product, REEL_DATA } from '../data/lumeaData';
 import { useApp } from '../context/AppContext';
 import { SafeImage } from '../components/SafeImage';
+import { CreatorProfileSheet } from '../components/CreatorProfileSheet';
+import { shareOrCopy } from '../utils/share';
+import { getCollectionUrlPath, getProductUrlPath } from '../utils/seo';
+
+interface ProductSpecBundle {
+  targetLabel: string;
+  helpsWith: { icon: string; title: string; sub: string; bg: string; iconTone: string }[];
+  loves: string[];
+  ingredients: { name: string; badge: string; badgeClass: string; desc: string }[];
+  steps: string[];
+  timeline: { week: string; text: string; highlight?: boolean }[];
+  faqs: { q: string; a: string; open?: boolean }[];
+}
+
+export function getProductSpecs(product: Product): ProductSpecBundle {
+  const key = `${product.category} ${product.name} ${product.collectionTitle || ''}`.toLowerCase();
+
+  if (key.includes('hair') || key.includes('rosemary') || key.includes('scalp') || key.includes('shampoo')) {
+    return {
+      targetLabel: 'All Scalp Types',
+      helpsWith: [
+        { icon: 'spa', title: 'Root Density', sub: 'Supports fuller hair', bg: 'bg-light-tertiary-container', iconTone: 'text-light-tertiary' },
+        { icon: 'air', title: 'Scalp Calm', sub: 'Reduces dry flakiness', bg: 'bg-trending-bg', iconTone: 'text-trending-title' },
+        { icon: 'water_drop', title: 'Zero Grease', sub: 'Water-light absorption', bg: 'bg-light-surface-container-low', iconTone: 'text-light-on-surface' },
+        { icon: 'auto_awesome', title: 'Soft Shine', sub: 'Tames frizz & flyaways', bg: 'bg-light-surface-container-low', iconTone: 'text-light-on-surface' },
+      ],
+      loves: ['Non-sticky roots', 'Leave-in or pre-wash', 'Silicone-free formula', 'Fresh rosemary aroma'],
+      ingredients: [
+        { name: '3% Redensyl & Procapil', badge: 'Density', badgeClass: 'bg-light-tertiary-container text-light-on-tertiary-container', desc: 'Targets hair follicles to support visibly thicker, fuller-looking roots.' },
+        { name: 'Rosemary Leaf Extract', badge: 'Scalp Care', badgeClass: 'bg-trending-bg text-trending-title', desc: 'Refreshes scalp micro-environment and soothes everyday buildup.' },
+        { name: 'Biotin & Peptides', badge: 'Strength', badgeClass: 'bg-light-surface-container-low text-light-on-surface', desc: 'Reinforces fragile strands against breakage during combing.' },
+      ],
+      steps: [
+        'Part hair in 4 sections and apply 4–6 drops directly along the scalp.',
+        'Massage gently with fingertips for 3–5 minutes using circular pressure.',
+        'Leave overnight or at least 2 hours before rinsing with a mild cleanser.',
+      ],
+      timeline: [
+        { week: 'WEEK 1', text: 'Calmer scalp & lighter roots' },
+        { week: 'WEEK 3', text: 'Reduced brush shedding' },
+        { week: 'WEEK 6', text: 'Fuller-looking hairline baby hairs', highlight: true },
+      ],
+      faqs: [
+        { q: 'Does this weigh down fine or oily Indian hair?', a: 'No. It uses a fast-absorbing aqueous botanical base so you can apply it pre-wash or overnight without greasy pillows.', open: true },
+        { q: 'How many times a week should I use it?', a: 'Use 2–3 times weekly on a dry or slightly damp scalp for consistent root nourishment.' },
+        { q: 'Is it safe for colour-treated or keratin hair?', a: 'Yes, it is 100% sulfate-free, paraben-free, and gentle on colour-treated strands.' },
+      ],
+    };
+  }
+
+  if (key.includes('tan') || key.includes('ubtan') || key.includes('pack') || key.includes('mask') || key.includes('kojic')) {
+    return {
+      targetLabel: 'Sun-Exposed Skin',
+      helpsWith: [
+        { icon: 'wb_sunny', title: 'De-Tan Care', sub: 'Lifts commute tan', bg: 'bg-light-tertiary-container', iconTone: 'text-light-tertiary' },
+        { icon: 'blur_on', title: 'Even Tone', sub: 'Softens dull patches', bg: 'bg-trending-bg', iconTone: 'text-trending-title' },
+        { icon: 'water_drop', title: 'No Tightness', sub: 'Creamy kaolin base', bg: 'bg-light-surface-container-low', iconTone: 'text-light-on-surface' },
+        { icon: 'flare', title: 'Fresh Glow', sub: 'Pre-event instant pep', bg: 'bg-light-surface-container-low', iconTone: 'text-light-on-surface' },
+      ],
+      loves: ['Does not crack or dry', '10-minute rinse-off', 'No harsh bleach', 'Dermatologist-tested'],
+      ingredients: [
+        { name: '1% Kojic Dipalmitate', badge: 'Brightens', badgeClass: 'bg-light-tertiary-container text-light-on-tertiary-container', desc: 'Gently fades UV-induced dullness and uneven forehead/neck tone.' },
+        { name: 'Wild Turmeric & Licorice', badge: 'De-Tan', badgeClass: 'bg-trending-bg text-trending-title', desc: 'Traditional Indian botanical duo that calms sun redness while reviving clarity.' },
+        { name: 'Kannauj Rosewater & Kaolin', badge: 'Smooths', badgeClass: 'bg-light-surface-container-low text-light-on-surface', desc: 'Draws out pollution grime while leaving skin supple and soft.' },
+      ],
+      steps: [
+        'Apply an even layer on clean, damp face and neck avoiding eyes.',
+        'Relax for 10 minutes as the creamy mask stays comfortable.',
+        'Rinse with cool water using gentle circular motions, then follow with serum & SPF.',
+      ],
+      timeline: [
+        { week: 'USE 1', text: 'Immediate clean, dewy glow' },
+        { week: 'WEEK 2', text: 'Softer tan lines & brighter cheeks' },
+        { week: 'WEEK 4', text: 'Noticeably more even-toned skin', highlight: true },
+      ],
+      faqs: [
+        { q: 'Can I use this if I have dry or sensitive skin?', a: 'Yes. Unlike harsh multani packs, it stays creamy with rosewater and glycerin and never strips your barrier.', open: true },
+        { q: 'Can I use it on neck, elbows, or arms?', a: 'Absolutely—it works great on tanned necklines, forearms, and hands too.' },
+        { q: 'How often should I apply it?', a: 'Use 2–3 times a week in the evening, and always wear SPF 50 during the day.' },
+      ],
+    };
+  }
+
+  if (key.includes('cream') || key.includes('moistur') || key.includes('saffron') || key.includes('wash') || key.includes('cleanser')) {
+    return {
+      targetLabel: 'Dry to Combo Skin',
+      helpsWith: [
+        { icon: 'shield', title: 'Barrier Lock', sub: 'Ceramide & B3 comfort', bg: 'bg-light-tertiary-container', iconTone: 'text-light-tertiary' },
+        { icon: 'wb_sunny', title: 'Saffron Glow', sub: 'Revives tired complexion', bg: 'bg-trending-bg', iconTone: 'text-trending-title' },
+        { icon: 'water_drop', title: '72h Moisture', sub: 'Cloud-soft velvet finish', bg: 'bg-light-surface-container-low', iconTone: 'text-light-on-surface' },
+        { icon: 'nights_stay', title: 'AM & PM Ready', sub: 'No pore-clogging wax', bg: 'bg-light-surface-container-low', iconTone: 'text-light-on-surface' },
+      ],
+      loves: ['Non-comedogenic', 'Layers cleanly under SPF', 'Humidity-balanced', 'Soothing botanicals'],
+      ingredients: [
+        { name: 'Kashmiri Saffron Extract', badge: 'Radiance', badgeClass: 'bg-light-tertiary-container text-light-on-tertiary-container', desc: 'Antioxidant-rich botanicals that brighten dullness and soothe stress.' },
+        { name: 'Ceramide NP + Niacinamide', badge: 'Barrier', badgeClass: 'bg-trending-bg text-trending-title', desc: 'Rebuilds moisture lipids and locks hydration in AC or humid climates.' },
+        { name: 'Squalane & Shea Esters', badge: 'Cushions', badgeClass: 'bg-light-surface-container-low text-light-on-surface', desc: 'Nourishes dry flaky patches without heavy grease.' },
+      ],
+      steps: [
+        'Take a pea-sized amount on clean or serum-prepped damp skin.',
+        'Warm gently between fingertips and press across cheeks and forehead.',
+        'In the morning, wait 60 seconds and seal with SPF 50.',
+      ],
+      timeline: [
+        { week: 'DAY 1', text: 'Overnight bounce & comfort' },
+        { week: 'WEEK 2', text: 'Calmer redness & softer texture' },
+        { week: 'WEEK 4', text: 'Resilient, luminous skin barrier', highlight: true },
+      ],
+      faqs: [
+        { q: 'Will this feel heavy in humid coastal cities like Mumbai or Chennai?', a: 'No. Our emulsion breaks into water droplets on contact so it absorbs cleanly even in 85% humidity.', open: true },
+        { q: 'Can I pair this with active serums like Vitamin C or Retinol?', a: 'Yes! Its ceramide & panthenol base buffers active serums cleanly.' },
+        { q: 'What is the delivery time and return policy in India?', a: 'Free shipping across India with 2–4 day delivery and 7-day easy unopened returns.' },
+      ],
+    };
+  }
+
+  return {
+    targetLabel: 'All Skin Types',
+    helpsWith: [
+      { icon: 'wb_sunny', title: 'Brightening', sub: 'Even, radiant tone', bg: 'bg-light-tertiary-container', iconTone: 'text-light-tertiary' },
+      { icon: 'blur_on', title: 'Pigmentation', sub: 'Fades dark spots', bg: 'bg-trending-bg', iconTone: 'text-trending-title' },
+      { icon: 'water_drop', title: 'Hydration', sub: 'Plump, dewy feel', bg: 'bg-light-surface-container-low', iconTone: 'text-light-on-surface' },
+      { icon: 'flare', title: 'Oil & Pores', sub: 'Balances T-zone', bg: 'bg-light-surface-container-low', iconTone: 'text-light-on-surface' },
+    ],
+    loves: ['Absorbs in 15 sec', 'Zero SPF pilling', 'Humidity-tested', 'Fragrance-free'],
+    ingredients: [
+      { name: '10% Niacinamide (Vitamin B3)', badge: 'Brightens', badgeClass: 'bg-light-tertiary-container text-light-on-tertiary-container', desc: 'Reduces stubborn pigmentation, fades post-acne marks, and strengthens your skin barrier.' },
+      { name: '1% Zinc PCA', badge: 'Oil Control', badgeClass: 'bg-trending-bg text-trending-title', desc: 'Regulates excess sebum in humid weather and keeps pores looking refined without drying skin.' },
+      { name: 'Multi-Molecular Hyaluronic Acid', badge: 'Hydrates', badgeClass: 'bg-light-surface-container-low text-light-on-surface', desc: 'Draws moisture deep into the skin for bounce and zero-sticky, weightless hydration.' },
+      { name: 'Panthenol (Pro-Vitamin B5)', badge: 'Soothes', badgeClass: 'bg-light-surface-container-low text-light-on-surface', desc: 'Calms redness and sensitivity so active niacinamide feels gentle even on reactive skin.' },
+    ],
+    steps: [
+      'Apply 2–3 drops on clean, slightly damp skin AM & PM.',
+      'Gently press into cheeks, forehead, and neck for 15 seconds.',
+      'Seal with daily moisturizer & SPF 50 in the morning.',
+    ],
+    timeline: [
+      { week: 'WEEK 1', text: 'Calmer T-zone & hydration' },
+      { week: 'WEEK 2', text: 'Smoother pore texture' },
+      { week: 'WEEK 4', text: 'Visibly brighter spots', highlight: true },
+    ],
+    faqs: [
+      { q: 'Is 10% Niacinamide safe for sensitive or acne-prone skin?', a: 'Yes. It is fragrance-free and paired with 1% Zinc PCA and Hyaluronic Acid to calm redness and balance oil without stinging.', open: true },
+      { q: 'Can I layer it with Vitamin C or Sunscreen?', a: 'Yes. Apply 2–3 drops on damp skin, wait 30 seconds for absorption, and follow with your moisturizer and SPF 50 without any pilling.' },
+      { q: 'How long does it take to see visible results?', a: 'Oil balance and hydration improve within 7 days, while post-acne marks and uneven tone visibly brighten in 3–4 weeks of daily AM/PM use.' },
+      { q: 'What is the delivery time and return policy in India?', a: 'Free shipping across India with 2–4 day delivery. Unopened products are eligible for a 7-day easy return or exchange.' },
+    ],
+  };
+}
 
 export function ProductDetailScreen() {
   const {
@@ -9,13 +158,18 @@ export function ProductDetailScreen() {
     products,
     getProductById,
     ensureProductLoaded,
+    collections,
+    setSelectedShopCollectionId,
     bagCount,
     setBagModalOpen,
     addToBag,
     navigate,
-    reviews,
-    addReview,
+    openReel,
+    getReviewsForProduct,
+    addProductReview,
     posts,
+    followedCreators,
+    toggleFollowCreatorByHandle,
     toggleLikePost,
     toggleFollowCreator,
     toggleBookmarkPost,
@@ -25,6 +179,12 @@ export function ProductDetailScreen() {
 
   const [loadedProduct, setLoadedProduct] = useState(() => getProductById(selectedProductId) || products[0]);
   const product = getProductById(selectedProductId) || loadedProduct || products[0];
+
+  const activeCollection = useMemo(
+    () =>
+      collections.find((c) => c.id === product?.collectionId || c.title === product?.collectionTitle),
+    [collections, product?.collectionId, product?.collectionTitle]
+  );
 
   const galleryImages = product.gallery.length > 0 ? product.gallery : [product.image];
   const [activeSlide, setActiveSlide] = useState(0);
@@ -37,9 +197,18 @@ export function ProductDetailScreen() {
   const [reviewInput, setReviewInput] = useState('');
   const [commentText, setCommentText] = useState('');
   const [commentsSheetOpen, setCommentsSheetOpen] = useState(false);
+  const [creatorProfileHandle, setCreatorProfileHandle] = useState<string | null>(null);
   const [likedComments, setLikedComments] = useState<Record<string, boolean>>({});
   const commentInputRef = useRef<HTMLInputElement>(null);
   const touchStartX = useRef<number | null>(null);
+
+  const specs = useMemo(() => getProductSpecs(product), [product]);
+  const productReviews = useMemo(() => getReviewsForProduct(product.id), [getReviewsForProduct, product.id]);
+  const relatedReels = useMemo(() => {
+    const key = product.name.toLowerCase();
+    const matched = REEL_DATA.filter((r) => r.prodKeywords.some((kw) => key.includes(kw)));
+    return matched.length > 0 ? matched : REEL_DATA.slice(0, 3);
+  }, [product.name]);
 
   useEffect(() => {
     let active = true;
@@ -107,15 +276,26 @@ export function ProductDetailScreen() {
   const handleReviewSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!reviewInput.trim()) return;
-    addReview(reviewInput);
+    addProductReview(product.id, reviewInput);
     setReviewInput('');
-    showToast('Review / Question posted!');
+  };
+
+  const handleShareProduct = async () => {
+    const url = `${window.location.origin}${getProductUrlPath(product)}`;
+    const outcome = await shareOrCopy({
+      title: `${product.name} · LUMEA`,
+      text: `Check out ${product.name} (₹${activeSize.price}) on LUMEA`,
+      url,
+    });
+    if (outcome === 'shared') showToast('Shared product link!');
+    else if (outcome === 'copied') showToast('Product link copied to clipboard!');
+    else showToast('Could not copy share link');
   };
 
   return (
     <div className="flex flex-col flex-1">
       {/* Contextual Detail Header */}
-      <header className="sticky top-0 z-30 bg-light-background px-4 pt-3 pb-2 flex items-center justify-between gap-3">
+      <header className="sticky top-0 z-30 bg-light-background px-4 pt-3 pb-2 flex items-center justify-between gap-2">
         <button
           type="button"
           onClick={() => navigate('shop')}
@@ -126,24 +306,82 @@ export function ProductDetailScreen() {
             arrow_back
           </span>
         </button>
-        <span className="font-title text-title-md text-light-on-surface truncate">{product.name}</span>
-        <button
-          type="button"
-          onClick={() => setBagModalOpen(true)}
-          aria-label="Shopping Bag"
-          className="relative w-9 h-9 rounded-full bg-light-surface text-light-on-surface flex items-center justify-center shadow-sm shrink-0"
-        >
-          <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
-            shopping_bag
-          </span>
-          <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-lime-accent text-on-lime-accent font-label text-label-sm flex items-center justify-center tabular-nums">
-            {bagCount}
-          </span>
-        </button>
+        <span className="font-title text-title-md text-light-on-surface truncate flex-1 text-center">{product.name}</span>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={handleShareProduct}
+            aria-label="Share product"
+            className="w-9 h-9 rounded-full bg-light-surface text-light-on-surface flex items-center justify-center shadow-sm"
+          >
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+              share
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setBagModalOpen(true)}
+            aria-label="Shopping Bag"
+            className="relative w-9 h-9 rounded-full bg-light-surface text-light-on-surface flex items-center justify-center shadow-sm"
+          >
+            <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+              shopping_bag
+            </span>
+            <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-lime-accent text-on-lime-accent font-label text-label-sm flex items-center justify-center tabular-nums">
+              {bagCount}
+            </span>
+          </button>
+        </div>
       </header>
 
       {/* Main White Rounded Sheet */}
       <main className="flex-1 rounded-t-xl bg-light-surface px-4 pt-4 pb-6 flex flex-col gap-6">
+        {/* Crawl-Friendly Breadcrumb Trail */}
+        <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-1.5 font-label text-label-sm text-light-on-surface-variant">
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('home');
+            }}
+            className="hover:text-light-on-surface hover:underline"
+          >
+            Home
+          </a>
+          <span aria-hidden="true">/</span>
+          <a
+            href="/shop"
+            onClick={(e) => {
+              e.preventDefault();
+              setSelectedShopCollectionId(null);
+              navigate('shop');
+            }}
+            className="hover:text-light-on-surface hover:underline"
+          >
+            Shop
+          </a>
+          {product.collectionTitle && (
+            <>
+              <span aria-hidden="true">/</span>
+              <a
+                href={activeCollection ? getCollectionUrlPath(activeCollection.handle) : '/shop'}
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (activeCollection) setSelectedShopCollectionId(activeCollection.id);
+                  navigate('shop');
+                }}
+                className="hover:text-light-on-surface hover:underline truncate max-w-[140px]"
+              >
+                {product.collectionTitle}
+              </a>
+            </>
+          )}
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" className="text-light-on-surface truncate max-w-[180px]">
+            {product.name}
+          </span>
+        </nav>
+
         {/* Enhanced Product Gallery & Slideshow */}
         <section
           aria-label="Product gallery slideshow"
@@ -417,45 +655,20 @@ export function ProductDetailScreen() {
         <section className="flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <h2 className="font-headline text-headline-lg-mobile text-light-on-surface">Helps With</h2>
-            <span className="font-label text-label-sm text-light-tertiary">All Skin Types</span>
+            <span className="font-label text-label-sm text-light-tertiary">{specs.targetLabel}</span>
           </div>
           <div className="grid grid-cols-2 gap-2.5">
-            <div className="rounded-lg bg-light-tertiary-container border border-light-outline-variant p-3 flex items-center gap-2.5">
-              <span className="material-symbols-outlined text-title-lg text-light-tertiary" aria-hidden="true">
-                wb_sunny
-              </span>
-              <div className="flex flex-col">
-                <span className="font-title text-title-md text-light-on-surface">Brightening</span>
-                <span className="font-body text-body-sm text-light-on-surface-variant">Even, radiant tone</span>
+            {specs.helpsWith.map((item) => (
+              <div key={item.title} className={`rounded-lg ${item.bg} border border-light-outline-variant p-3 flex items-center gap-2.5`}>
+                <span className={`material-symbols-outlined text-title-lg ${item.iconTone}`} aria-hidden="true">
+                  {item.icon}
+                </span>
+                <div className="flex flex-col">
+                  <span className="font-title text-title-md text-light-on-surface">{item.title}</span>
+                  <span className="font-body text-body-sm text-light-on-surface-variant">{item.sub}</span>
+                </div>
               </div>
-            </div>
-            <div className="rounded-lg bg-trending-bg border border-light-outline-variant p-3 flex items-center gap-2.5">
-              <span className="material-symbols-outlined text-title-lg text-trending-title" aria-hidden="true">
-                blur_on
-              </span>
-              <div className="flex flex-col">
-                <span className="font-title text-title-md text-light-on-surface">Pigmentation</span>
-                <span className="font-body text-body-sm text-light-on-surface-variant">Fades dark spots</span>
-              </div>
-            </div>
-            <div className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3 flex items-center gap-2.5">
-              <span className="material-symbols-outlined text-title-lg text-light-on-surface" aria-hidden="true">
-                water_drop
-              </span>
-              <div className="flex flex-col">
-                <span className="font-title text-title-md text-light-on-surface">Hydration</span>
-                <span className="font-body text-body-sm text-light-on-surface-variant">Plump, dewy feel</span>
-              </div>
-            </div>
-            <div className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3 flex items-center gap-2.5">
-              <span className="material-symbols-outlined text-title-lg text-light-on-surface" aria-hidden="true">
-                flare
-              </span>
-              <div className="flex flex-col">
-                <span className="font-title text-title-md text-light-on-surface">Oil &amp; Pores</span>
-                <span className="font-body text-body-sm text-light-on-surface-variant">Balances T-zone</span>
-              </div>
-            </div>
+            ))}
           </div>
         </section>
 
@@ -463,7 +676,7 @@ export function ProductDetailScreen() {
         <section className="rounded-lg bg-light-surface border border-light-outline-variant p-4 flex flex-col gap-2.5">
           <h2 className="font-title text-title-lg text-light-on-surface">Why Your Skin Loves This</h2>
           <div className="grid grid-cols-2 gap-2 font-body text-body-sm text-light-on-surface">
-            {['Absorbs in 15 sec', 'Zero SPF pilling', 'Humidity-tested', 'Fragrance-free'].map((feat) => (
+            {specs.loves.map((feat) => (
               <div key={feat} className="flex items-center gap-1.5">
                 <span className="material-symbols-outlined text-body-md text-light-tertiary" aria-hidden="true">
                   check_circle
@@ -487,32 +700,7 @@ export function ProductDetailScreen() {
             </button>
           </div>
           <div className="flex flex-col gap-2.5">
-            {[
-              {
-                name: '10% Niacinamide (Vitamin B3)',
-                badge: 'Brightens',
-                badgeClass: 'bg-light-tertiary-container text-light-on-tertiary-container',
-                desc: 'Reduces stubborn pigmentation, fades post-acne marks, and strengthens your skin barrier.',
-              },
-              {
-                name: '1% Zinc PCA',
-                badge: 'Oil Control',
-                badgeClass: 'bg-trending-bg text-trending-title',
-                desc: 'Regulates excess sebum in humid weather and keeps pores looking refined without drying skin.',
-              },
-              {
-                name: 'Multi-Molecular Hyaluronic Acid',
-                badge: 'Hydrates',
-                badgeClass: 'bg-light-surface-container-low text-light-on-surface',
-                desc: 'Draws moisture deep into the skin for bounce and zero-sticky, weightless hydration.',
-              },
-              {
-                name: 'Panthenol (Pro-Vitamin B5)',
-                badge: 'Soothes',
-                badgeClass: 'bg-light-surface-container-low text-light-on-surface',
-                desc: 'Calms redness and sensitivity so active niacinamide feels gentle even on reactive skin.',
-              },
-            ].map((ing) => (
+            {specs.ingredients.map((ing) => (
               <div key={ing.name} className="rounded-md bg-light-surface p-3 border border-light-outline-variant flex flex-col gap-1">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-title text-title-md text-light-on-surface">{ing.name}</span>
@@ -530,15 +718,11 @@ export function ProductDetailScreen() {
         <section className="flex flex-col gap-2.5">
           <h2 className="font-title text-title-lg text-light-on-surface">How to Use (AM &amp; PM)</h2>
           <div className="flex flex-col gap-2 font-body text-body-sm text-light-on-surface-variant">
-            <p>
-              <span className="font-title text-light-on-surface">Step 1:</span> Apply on clean, slightly damp skin.
-            </p>
-            <p>
-              <span className="font-title text-light-on-surface">Step 2:</span> Gently press into cheeks, forehead, and neck.
-            </p>
-            <p>
-              <span className="font-title text-light-on-surface">Step 3:</span> Seal with daily moisturizer &amp; SPF in AM.
-            </p>
+            {specs.steps.map((stepText, idx) => (
+              <p key={stepText}>
+                <span className="font-title text-light-on-surface">Step {idx + 1}:</span> {stepText}
+              </p>
+            ))}
           </div>
         </section>
 
@@ -549,18 +733,23 @@ export function ProductDetailScreen() {
             <span className="font-label text-label-sm text-light-tertiary">Cosmetic Guide</span>
           </div>
           <div className="grid grid-cols-3 gap-2">
-            <div className="rounded-md bg-light-surface-container-low p-2.5 flex flex-col gap-0.5">
-              <span className="font-label text-label-sm text-light-tertiary">WEEK 1</span>
-              <p className="font-body text-body-sm text-light-on-surface">Calmer T-zone &amp; hydration</p>
-            </div>
-            <div className="rounded-md bg-light-surface-container-low p-2.5 flex flex-col gap-0.5">
-              <span className="font-label text-label-sm text-light-tertiary">WEEK 2</span>
-              <p className="font-body text-body-sm text-light-on-surface">Smoother pore texture</p>
-            </div>
-            <div className="rounded-md bg-light-tertiary-container p-2.5 flex flex-col gap-0.5">
-              <span className="font-label text-label-sm text-light-tertiary">WEEK 4</span>
-              <p className="font-body text-body-sm text-light-on-tertiary-container">Visibly brighter spots</p>
-            </div>
+            {specs.timeline.map((t) => (
+              <div
+                key={t.week}
+                className={`rounded-md p-2.5 flex flex-col gap-0.5 ${
+                  t.highlight ? 'bg-light-tertiary-container' : 'bg-light-surface-container-low'
+                }`}
+              >
+                <span className="font-label text-label-sm text-light-tertiary">{t.week}</span>
+                <p
+                  className={`font-body text-body-sm ${
+                    t.highlight ? 'text-light-on-tertiary-container' : 'text-light-on-surface'
+                  }`}
+                >
+                  {t.text}
+                </p>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -608,7 +797,7 @@ export function ProductDetailScreen() {
           </div>
 
           <div className="flex flex-col gap-2.5">
-            {reviews.map((rev) => (
+            {productReviews.map((rev) => (
               <article key={rev.id} className="rounded-lg bg-light-surface border border-light-outline-variant p-3.5 flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
@@ -661,20 +850,17 @@ export function ProductDetailScreen() {
             </button>
           </div>
           <div className="flex gap-3 overflow-x-auto no-scrollbar pb-1">
-            {[
-              { duration: '0:28', handle: '@ananya.glow', title: 'AM Layering', img: IMAGES.heroGlow },
-              { duration: '0:19', handle: '@kavya.skin', title: 'SPF Pilling Test', img: IMAGES.catFaceSerums },
-            ].map((r) => (
+            {relatedReels.map((r) => (
               <button
-                key={r.title}
+                key={r.id}
                 type="button"
-                onClick={() => navigate('reels')}
+                onClick={() => openReel(r.id)}
                 className="shrink-0 w-40 rounded-lg bg-light-surface border border-light-outline-variant overflow-hidden text-left"
               >
                 <div className="relative h-48">
-                  <SafeImage src={r.img} alt={r.title} className="w-full h-full object-cover" />
+                  <SafeImage src={r.poster} alt={r.title} className="w-full h-full object-cover" />
                   <span className="absolute top-2.5 left-2.5 rounded-full bg-light-primary/80 text-light-on-primary px-2 py-0.5 font-label text-label-sm tabular-nums">
-                    {r.duration}
+                    0:{String(r.durationSec).padStart(2, '0')}
                   </span>
                   <span className="absolute inset-0 flex items-center justify-center">
                     <span className="w-9 h-9 rounded-full bg-light-surface text-light-on-surface flex items-center justify-center shadow-md">
@@ -689,8 +875,8 @@ export function ProductDetailScreen() {
                   </span>
                 </div>
                 <div className="p-2.5">
-                  <span className="font-label text-label-sm text-light-on-surface-variant">{r.handle}</span>
-                  <p className="font-title text-title-md text-light-on-surface">{r.title}</p>
+                  <span className="font-label text-label-sm text-light-on-surface-variant">@{r.handle}</span>
+                  <p className="font-title text-title-md text-light-on-surface line-clamp-2">{r.title}</p>
                 </div>
               </button>
             ))}
@@ -712,7 +898,11 @@ export function ProductDetailScreen() {
             </div>
             <article className="rounded-lg bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col">
               <header className="p-3.5 flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setCreatorProfileHandle(featuredPost.handle)}
+                  className="flex items-center gap-2.5 text-left group"
+                >
                   <SafeImage
                     src={featuredPost.avatar}
                     alt={featuredPost.creatorName}
@@ -720,7 +910,9 @@ export function ProductDetailScreen() {
                   />
                   <div>
                     <div className="flex items-center gap-1">
-                      <span className="font-title text-title-md text-light-on-surface">{featuredPost.creatorName}</span>
+                      <span className="font-title text-title-md text-light-on-surface group-hover:underline">
+                        {featuredPost.creatorName}
+                      </span>
                       <span
                         className="material-symbols-outlined text-body-md text-verified-blue"
                         style={{ fontVariationSettings: "'FILL' 1" }}
@@ -731,17 +923,17 @@ export function ProductDetailScreen() {
                     </div>
                     <span className="font-body text-body-sm text-light-on-surface-variant">Mumbai · Used for 3 weeks</span>
                   </div>
-                </div>
+                </button>
                 <button
                   type="button"
                   onClick={() => toggleFollowCreator(featuredPost.id)}
                   className={`rounded-full px-3 py-1 font-label text-label-sm ${
-                    featuredPost.following
+                    featuredPost.following || followedCreators.includes(featuredPost.handle)
                       ? 'bg-lime-accent text-on-lime-accent'
                       : 'bg-light-surface-container-low text-light-on-surface'
                   }`}
                 >
-                  {featuredPost.following ? 'Following' : 'Follow'}
+                  {featuredPost.following || followedCreators.includes(featuredPost.handle) ? 'Following' : 'Follow'}
                 </button>
               </header>
               {featuredPost.image && (
@@ -858,28 +1050,10 @@ export function ProductDetailScreen() {
         <section className="flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <h2 className="font-headline text-headline-lg-mobile text-light-on-surface">FAQs</h2>
-            <span className="font-label text-label-sm text-light-on-surface-variant">4 Questions</span>
+            <span className="font-label text-label-sm text-light-on-surface-variant">{specs.faqs.length} Questions</span>
           </div>
           <div className="flex flex-col gap-2">
-            {[
-              {
-                q: 'Is 10% Niacinamide safe for sensitive or acne-prone skin?',
-                a: 'Yes. It is fragrance-free and paired with 1% Zinc PCA and Hyaluronic Acid to calm redness and balance oil without stinging.',
-                open: true,
-              },
-              {
-                q: 'Can I layer it with Vitamin C or Sunscreen?',
-                a: 'Yes. Apply 2–3 drops on damp skin, wait 30 seconds for absorption, and follow with your moisturizer and SPF 50 without any pilling.',
-              },
-              {
-                q: 'How long does it take to see visible results?',
-                a: 'Oil balance and hydration improve within 7 days, while post-acne marks and uneven tone visibly brighten in 3–4 weeks of daily AM/PM use.',
-              },
-              {
-                q: 'What is the delivery time and return policy in India?',
-                a: 'Free shipping across India with 2–4 day delivery. Unopened products are eligible for a 7-day easy return or exchange.',
-              },
-            ].map((item) => (
+            {specs.faqs.map((item) => (
               <details
                 key={item.q}
                 open={item.open}
@@ -1232,6 +1406,30 @@ export function ProductDetailScreen() {
           </div>
         </div>
       )}
+
+      {/* Creator Profile Bottom Sheet */}
+      <CreatorProfileSheet
+        handle={creatorProfileHandle}
+        isFollowing={
+          creatorProfileHandle ? followedCreators.includes(creatorProfileHandle.replace(/^@/, '')) : false
+        }
+        onToggleFollow={(h) => toggleFollowCreatorByHandle(h)}
+        onClose={() => setCreatorProfileHandle(null)}
+        reels={REEL_DATA.filter((r) =>
+          creatorProfileHandle
+            ? r.handle.toLowerCase().includes(creatorProfileHandle.split('.')[0].toLowerCase())
+            : false
+        ).map((r) => ({
+          id: r.id,
+          poster: r.poster,
+          title: r.title,
+          viewsLabel: r.viewsLabel,
+        }))}
+        onSelectReel={(rid) => {
+          setCreatorProfileHandle(null);
+          openReel(rid);
+        }}
+      />
     </div>
   );
 }

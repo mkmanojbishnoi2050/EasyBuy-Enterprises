@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { IMAGES } from '../data/lumeaData';
+import { IMAGES, REEL_DATA } from '../data/lumeaData';
 import { useApp } from '../context/AppContext';
 import { SafeImage } from '../components/SafeImage';
 import { CategoryShortcuts } from '../components/CategoryShortcuts';
@@ -50,7 +50,7 @@ const INGREDIENTS = [
 ];
 
 export function DiscoverScreen() {
-  const { bagCount, setBagModalOpen, setScanModalOpen, setStudioMenuOpen, addToBag, navigate } = useApp();
+  const { bagCount, setBagModalOpen, setScanModalOpen, setStudioMenuOpen, addToBag, navigate, openReel } = useApp();
   const [search, setSearch] = useState('');
   const [selectedConcern, setSelectedConcern] = useState(CONCERNS[0]);
 
@@ -226,19 +226,15 @@ export function DiscoverScreen() {
             </button>
           </div>
           <div className="flex gap-3 overflow-x-auto no-scrollbar pb-1">
-            {[
-              { handle: '@ananya.glow', title: '3-Step Glow', img: IMAGES.heroGlow },
-              { handle: '@meera.care', title: 'Scalp Massage', img: IMAGES.hairElixir },
-              { handle: '@kavya.skin', title: 'De-Tan Sunday', img: IMAGES.detanPack },
-            ].map((reel) => (
+            {REEL_DATA.slice(0, 3).map((reel) => (
               <button
-                key={reel.title}
+                key={reel.id}
                 type="button"
-                onClick={() => navigate('reels')}
+                onClick={() => openReel(reel.id)}
                 className="shrink-0 w-40 rounded-lg bg-light-surface border border-light-outline-variant overflow-hidden text-left"
               >
                 <div className="relative h-48">
-                  <SafeImage src={reel.img} alt={reel.title} className="w-full h-full object-cover" />
+                  <SafeImage src={reel.poster} alt={reel.title} className="w-full h-full object-cover" />
                   <span className="absolute inset-0 flex items-center justify-center">
                     <span className="w-9 h-9 rounded-full bg-light-surface text-light-on-surface flex items-center justify-center shadow-md">
                       <span
@@ -252,8 +248,8 @@ export function DiscoverScreen() {
                   </span>
                 </div>
                 <div className="p-2.5">
-                  <span className="font-label text-label-sm text-light-on-surface-variant">{reel.handle}</span>
-                  <p className="font-title text-title-md text-light-on-surface">{reel.title}</p>
+                  <span className="font-label text-label-sm text-light-on-surface-variant">@{reel.handle}</span>
+                  <p className="font-title text-title-md text-light-on-surface truncate">{reel.title}</p>
                 </div>
               </button>
             ))}
@@ -283,7 +279,13 @@ export function DiscoverScreen() {
             <button
               type="button"
               onClick={() =>
-                addToBag({ name: 'Morning Glass-Skin Routine', price: 2246, meta: 'AM · 4 Steps' })
+                addToBag({
+                  name: 'Morning Glass-Skin Routine',
+                  price: 2246,
+                  meta: 'AM · 4 Steps',
+                  image: IMAGES.journalRoutine,
+                  isBundle: true,
+                })
               }
               className="shrink-0 rounded-full bg-lime-accent text-on-lime-accent px-3.5 py-2 font-label text-label-sm"
             >

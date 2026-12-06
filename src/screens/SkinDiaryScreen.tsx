@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { IMAGES } from '../data/lumeaData';
 import { useApp } from '../context/AppContext';
 import { SafeImage } from '../components/SafeImage';
@@ -12,6 +12,7 @@ const CITIES = {
     advice:
       'High humidity increases T-zone shine. Use 2 drops of 10% Niacinamide Serum + lightweight gel SPF every 3 hours.',
     pick: 'Recommended: 10% Niacinamide Serum',
+    productId: 'niacinamide-serum',
     productName: 'Niacinamide Glow Serum',
     price: 599,
   },
@@ -23,6 +24,7 @@ const CITIES = {
     advice:
       'PM2.5 pollution can dull skin tone. Double cleanse at night and apply Saffron & Peptide Barrier Cream.',
     pick: 'Recommended: Saffron Glow Cream',
+    productId: 'saffron-cream',
     productName: 'Saffron & Niacinamide Cream',
     price: 699,
   },
@@ -33,6 +35,7 @@ const CITIES = {
     metrics: '26°C · Humidity 52% · UV Index 7',
     advice: 'Mild breeze hides strong midday UV. Layer hydrating mist + Ubtan De-Tan Pack twice a week.',
     pick: 'Recommended: Ubtan De-Tan Pack',
+    productId: 'detan-pack',
     productName: 'Botanical De-Tan Pack',
     price: 499,
   },
@@ -43,24 +46,63 @@ const CITIES = {
     metrics: '38°C · Humidity 28% · UV Index 9',
     advice: 'Dry heat depletes moisture barrier fast. Lock hydration with Saffron Cream and re-apply SPF.',
     pick: 'Recommended: Saffron Glow Cream',
+    productId: 'saffron-cream',
     productName: 'Saffron & Niacinamide Cream',
     price: 699,
   },
 } as const;
 
+const DAILY_STEPS = [
+  { key: 'cleanser' as const, label: 'AM Gentle Oat Cleanse' },
+  { key: 'serum' as const, label: '10% Niacinamide Serum' },
+  { key: 'moisturizer' as const, label: 'PM Saffron Barrier Cream' },
+  { key: 'spf' as const, label: 'Broad-Spectrum SPF 50' },
+];
+
 export function SkinDiaryScreen() {
-  const { bagCount, setBagModalOpen, addToBag, navigate, glowCoins, addGlowCoins, showToast } = useApp();
+  const {
+    bagCount,
+    setBagModalOpen,
+    addToBag,
+    navigate,
+    glowCoins,
+    addGlowCoins,
+    showToast,
+    diaryState,
+    setDiaryState,
+  } = useApp();
 
-  const [cityKey, setCityKey] = useState<keyof typeof CITIES>('mumbai');
-  const [streakDays, setStreakDays] = useState(14);
-  const [loggedToday, setLoggedToday] = useState(false);
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const { cityKey, streakDays, lastLoggedDate, stepsCompleted } = diaryState;
+  const loggedToday = lastLoggedDate === todayIso;
+  const city = CITIES[cityKey] || CITIES.mumbai;
 
-  const city = CITIES[cityKey];
+  const toggleStep = (stepKey: keyof typeof stepsCompleted) => {
+    setDiaryState((prev) => ({
+      ...prev,
+      stepsCompleted: {
+        ...prev.stepsCompleted,
+        [stepKey]: !prev.stepsCompleted[stepKey],
+      },
+    }));
+  };
 
   const handleCheckIn = () => {
-    if (loggedToday) return;
-    setLoggedToday(true);
-    setStreakDays((s) => s + 1);
+    if (loggedToday) {
+      showToast("Today's routine is already logged ✓");
+      return;
+    }
+    setDiaryState((prev) => ({
+      ...prev,
+      streakDays: Math.min(28, prev.streakDays + 1),
+      lastLoggedDate: todayIso,
+      stepsCompleted: {
+        cleanser: true,
+        serum: true,
+        moisturizer: true,
+        spf: true,
+      },
+    }));
     addGlowCoins(15);
     showToast('+15 Glow Coins earned for logging AM & PM!');
   };
@@ -102,7 +144,7 @@ export function SkinDiaryScreen() {
           <div className="flex items-center justify-between">
             <h2 className="font-title text-title-lg text-light-on-surface">City Weather &amp; UV Alert</h2>
             <span className="rounded-full bg-light-secondary-container text-light-secondary px-2.5 py-0.5 font-label text-label-sm">
-              Live Sync
+              Climate Sync
             </span>
           </div>
 
@@ -113,7 +155,7 @@ export function SkinDiaryScreen() {
                 <button
                   key={key}
                   type="button"
-                  onClick={() => setCityKey(key)}
+                  onClick={() => setDiaryState((prev) => ({ ...prev, cityKey: key }))}
                   className={`shrink-0 rounded-full px-3 py-1.5 font-label text-label-sm ${
                     active
                       ? 'bg-light-primary text-light-on-primary'
@@ -148,7 +190,14 @@ export function SkinDiaryScreen() {
               <span className="font-label text-label-sm text-light-on-secondary-container truncate">{city.pick}</span>
               <button
                 type="button"
-                onClick={() => addToBag({ name: city.productName, price: city.price, meta: `${city.label} Weather Pick` })}
+                onClick={() =>
+                  addToBag({
+                    productId: city.productId,
+                    name: city.productName,
+                    price: city.price,
+                    meta: `${city.label} Weather Pick`,
+                  })
+                }
                 className="shrink-0 rounded-full bg-lime-accent text-on-lime-accent px-3.5 py-1.5 font-label text-label-sm tabular-nums"
               >
                 Add Pick · ₹{city.price}
@@ -171,7 +220,7 @@ export function SkinDiaryScreen() {
               <div>
                 <p className="font-label text-label-sm text-light-tertiary">AM / PM ROUTINE STREAK</p>
                 <p className="font-headline text-headline-lg-mobile text-light-on-tertiary-container tabular-nums">
-                  {streakDays} Days Active
+                  {streakDays} / 28 Days Active
                 </p>
               </div>
               <span className="w-11 h-11 rounded-full bg-lime-accent text-on-lime-accent flex items-center justify-center shrink-0">
@@ -184,31 +233,44 @@ export function SkinDiaryScreen() {
             <div className="w-full h-2 rounded-full bg-light-surface overflow-hidden">
               <div
                 className="h-full rounded-full bg-lime-accent transition-all duration-300"
-                style={{ width: `${Math.round((streakDays / 28) * 100)}%` }}
+                style={{ width: `${Math.min(100, Math.round((streakDays / 28) * 100))}%` }}
               />
             </div>
 
-            <div className="grid grid-cols-7 gap-1.5 text-center">
-              {['M ✓', 'T ✓', 'W ✓', 'T ✓', 'F ✓', 'S ✓'].map((d, idx) => (
-                <div key={idx} className="rounded-lg bg-lime-accent text-on-lime-accent py-1.5 font-label text-label-sm">
-                  {d}
-                </div>
-              ))}
-              <div
-                className={`rounded-lg py-1.5 font-label text-label-sm ${
-                  loggedToday
-                    ? 'bg-lime-accent text-on-lime-accent'
-                    : 'bg-light-surface text-light-on-surface border border-light-outline-variant'
-                }`}
-              >
-                {loggedToday ? 'S ✓' : 'Sun'}
-              </div>
+            {/* Interactive AM/PM 4-Step Checklist */}
+            <div className="grid grid-cols-2 gap-2">
+              {DAILY_STEPS.map((st) => {
+                const done = stepsCompleted[st.key];
+                return (
+                  <button
+                    key={st.key}
+                    type="button"
+                    onClick={() => toggleStep(st.key)}
+                    className={`rounded-lg px-2.5 py-2 text-left flex items-center gap-2 border transition-colors ${
+                      done
+                        ? 'bg-light-surface border-lime-accent text-light-on-surface'
+                        : 'bg-light-surface/70 border-light-outline-variant text-light-on-surface-variant'
+                    }`}
+                  >
+                    <span
+                      className={`material-symbols-outlined text-title-md shrink-0 ${
+                        done ? 'text-light-tertiary' : 'text-light-on-surface-variant'
+                      }`}
+                      aria-hidden="true"
+                    >
+                      {done ? 'check_circle' : 'radio_button_unchecked'}
+                    </span>
+                    <span className="font-label text-label-sm leading-tight">{st.label}</span>
+                  </button>
+                );
+              })}
             </div>
 
             <button
               type="button"
               onClick={handleCheckIn}
-              className="w-full rounded-full bg-light-primary text-light-on-primary py-2.5 px-4 font-label text-label-lg flex items-center justify-center gap-2"
+              disabled={loggedToday}
+              className="w-full rounded-full bg-light-primary text-light-on-primary py-2.5 px-4 font-label text-label-lg flex items-center justify-center gap-2 disabled:opacity-80"
             >
               <span className="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">
                 task_alt

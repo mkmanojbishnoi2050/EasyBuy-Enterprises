@@ -14,6 +14,7 @@ export const ALL_NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'Social & Shop', icon: 'home', group: 'core' },
   { id: 'discover', label: 'Discover', icon: 'explore', group: 'core' },
   { id: 'shop', label: 'Full Shop', icon: 'storefront', group: 'core' },
+  { id: 'categories', label: 'All Categories', icon: 'grid_view', group: 'core' },
   { id: 'product', label: 'Product Detail', icon: 'spa', group: 'core' },
   { id: 'checkout', label: 'Bag & Checkout', icon: 'shopping_bag', group: 'core' },
   { id: 'face-scan', label: 'AI Face Scan', icon: 'face_retouching_natural', group: 'ai' },
@@ -171,7 +172,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           className={`flex-1 min-w-0 flex flex-col ${
             isDarkTheater
               ? 'w-full h-full bg-black text-white overflow-hidden'
-              : 'mx-auto w-full max-w-md lg:max-w-3xl pb-24 lg:pb-8'
+              : screen === 'categories' || screen === 'category' || screen === 'profile'
+                ? 'mx-auto w-full max-w-md md:max-w-3xl lg:max-w-5xl pb-24 lg:pb-8'
+                : 'mx-auto w-full max-w-md lg:max-w-3xl pb-24 lg:pb-8'
           }`}
         >
           {children}
@@ -289,7 +292,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           type="button"
           onClick={() => navigate('discover')}
           className={`flex flex-col items-center gap-0.5 ${
-            screen === 'discover' || screen === 'shop'
+            screen === 'discover' || screen === 'shop' || screen === 'categories' || screen === 'category'
               ? isDarkTheater
                 ? 'text-lime-accent'
                 : 'text-light-on-surface'
@@ -300,7 +303,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         >
           <span
             className="material-symbols-outlined text-title-lg"
-            style={screen === 'discover' || screen === 'shop' ? { fontVariationSettings: "'FILL' 1" } : undefined}
+            style={
+              screen === 'discover' || screen === 'shop' || screen === 'categories' || screen === 'category'
+                ? { fontVariationSettings: "'FILL' 1" }
+                : undefined
+            }
             aria-hidden="true"
           >
             explore

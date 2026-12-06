@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { IMAGES } from '../data/lumeaData';
 import { useApp } from '../context/AppContext';
 import { SafeImage } from '../components/SafeImage';
+import { copyTextSafe } from '../utils/share';
 
 const HINGLISH_MATCHES = {
   daag: {
@@ -39,6 +40,7 @@ export function LiveDropsScreen() {
   const [squadSent, setSquadSent] = useState(false);
   const [hinglishKey, setHinglishKey] = useState<keyof typeof HINGLISH_MATCHES>('daag');
   const [searchInput, setSearchInput] = useState('chehre ke daag');
+  const [listening, setListening] = useState(false);
   const [waNudges, setWaNudges] = useState(true);
 
   const resolveMatch = (val: string): keyof typeof HINGLISH_MATCHES => {
@@ -50,12 +52,69 @@ export function LiveDropsScreen() {
 
   const activeMatch = HINGLISH_MATCHES[hinglishKey];
 
-  const handleVoiceCycle = () => {
+  const squadInviteText = `Join my LUMEA Live Squad for the Niacinamide + Saffron Duo at ₹899 (save ₹399): ${
+    typeof window !== 'undefined' ? `${window.location.origin}/live-drops` : ''
+  }`;
+
+  const handleShareSquad = async () => {
+    const copied = await copyTextSafe(squadInviteText);
+    setSquadSent(true);
+    showToast(copied ? 'WhatsApp Squad invite link copied!' : 'Squad invite link ready below!');
+  };
+
+  const cycleVoicePreset = () => {
     const order: (keyof typeof HINGLISH_MATCHES)[] = ['daag', 'baal', 'tan'];
     const next = order[(order.indexOf(hinglishKey) + 1) % order.length];
     setHinglishKey(next);
     setSearchInput(HINGLISH_MATCHES[next].query);
     showToast(`Voice captured: "${HINGLISH_MATCHES[next].query}"`);
+  };
+
+  const handleVoiceCycle = () => {
+    const SpeechRec =
+      typeof window !== 'undefined'
+        ? ((window as unknown as Record<string, unknown>).SpeechRecognition ||
+            (window as unknown as Record<string, unknown>).webkitSpeechRecognition)
+        : null;
+
+    if (typeof SpeechRec === 'function') {
+      try {
+        const rec = new (SpeechRec as new () => {
+          lang: string;
+          interimResults: boolean;
+          maxAlternatives: number;
+          onresult: ((ev: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+          onerror: (() => void) | null;
+          onend: (() => void) | null;
+          start: () => void;
+        })();
+        rec.lang = 'en-IN';
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        setListening(true);
+        rec.onresult = (ev) => {
+          const transcript = ev.results?.[0]?.[0]?.transcript?.trim();
+          if (transcript) {
+            setSearchInput(transcript);
+            setHinglishKey(resolveMatch(transcript));
+            showToast(`Heard: "${transcript}"`);
+          } else {
+            cycleVoicePreset();
+          }
+          setListening(false);
+        };
+        rec.onerror = () => {
+          setListening(false);
+          cycleVoicePreset();
+        };
+        rec.onend = () => setListening(false);
+        rec.start();
+        return;
+      } catch {
+        setListening(false);
+      }
+    }
+    cycleVoicePreset();
   };
 
   return (
@@ -139,7 +198,13 @@ export function LiveDropsScreen() {
               <button
                 type="button"
                 onClick={() =>
-                  addToBag({ name: 'Niacinamide + Saffron Squad Duo', price: 899, meta: 'Live Squad Deal' })
+                  addToBag({
+                    name: 'Niacinamide + Saffron Squad Duo',
+                    price: 899,
+                    meta: 'Live Squad Deal',
+                    image: IMAGES.niacinamideSerum,
+                    isBundle: true,
+                  })
                 }
                 className="shrink-0 rounded-full bg-lime-accent text-on-lime-accent px-3 py-1.5 font-label text-label-sm"
               >
@@ -157,26 +222,35 @@ export function LiveDropsScreen() {
                     : 'bg-light-surface text-light-on-surface-variant border border-light-outline-variant'
                 }`}
               >
-                {squadSent ? 'Invite Sent ✓' : 'Friend 1 · Open'}
+                {squadSent ? 'Invite Copied ✓' : 'Friend 1 · Open'}
               </div>
               <div className="rounded-lg bg-light-surface text-light-on-surface-variant border border-light-outline-variant py-1.5 font-label text-label-sm">
                 Friend 2 · Open
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                setSquadSent(true);
-                showToast('WhatsApp Squad invite link copied!');
-              }}
-              className="w-full rounded-full bg-light-primary text-light-on-primary py-2.5 px-4 font-label text-label-lg flex items-center justify-center gap-2"
-            >
-              <span className="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">
-                group_add
-              </span>
-              <span>{squadSent ? 'WhatsApp Squad Link Copied ✓' : 'Start Squad & Share on WhatsApp'}</span>
-            </button>
+            <div className="flex flex-col gap-2">
+              <button
+                type="button"
+                onClick={handleShareSquad}
+                className="w-full rounded-full bg-light-primary text-light-on-primary py-2.5 px-4 font-label text-label-lg flex items-center justify-center gap-2"
+              >
+                <span className="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">
+                  group_add
+                </span>
+                <span>{squadSent ? 'WhatsApp Squad Link Copied ✓' : 'Copy Squad Invite Link'}</span>
+              </button>
+              {squadSent && (
+                <a
+                  href={`https://wa.me/?text=${encodeURIComponent(squadInviteText)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface py-2 font-label text-label-sm text-center"
+                >
+                  Open in WhatsApp →
+                </a>
+              )}
+            </div>
           </div>
         </section>
 
@@ -185,7 +259,7 @@ export function LiveDropsScreen() {
           <div className="flex items-center justify-between gap-2">
             <h2 className="font-title text-title-lg text-light-on-surface truncate">Hinglish Search &amp; Nudges</h2>
             <span className="rounded-full bg-light-secondary-container text-light-secondary px-2.5 py-0.5 font-label text-label-sm shrink-0">
-              Voice Ready
+              {listening ? 'Listening...' : 'Voice Ready'}
             </span>
           </div>
 
@@ -207,7 +281,9 @@ export function LiveDropsScreen() {
               type="button"
               onClick={handleVoiceCycle}
               aria-label="Voice search"
-              className="w-8 h-8 rounded-full bg-lime-accent text-on-lime-accent flex items-center justify-center shrink-0"
+              className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
+                listening ? 'bg-light-error text-light-on-error animate-pulse' : 'bg-lime-accent text-on-lime-accent'
+              }`}
             >
               <span className="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">
                 mic
@@ -259,7 +335,12 @@ export function LiveDropsScreen() {
             <button
               type="button"
               onClick={() =>
-                addToBag({ name: activeMatch.name, price: activeMatch.price, image: activeMatch.img })
+                addToBag({
+                  productId: activeMatch.productId,
+                  name: activeMatch.name,
+                  price: activeMatch.price,
+                  image: activeMatch.img,
+                })
               }
               className="rounded-full bg-lime-accent text-on-lime-accent px-3.5 py-1.5 font-label text-label-sm shrink-0"
             >

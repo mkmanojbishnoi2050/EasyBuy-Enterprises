@@ -6,46 +6,72 @@ import { SafeImage } from '../components/SafeImage';
 const SCANS = {
   salicylic: {
     chip: '2% Salicylic Cleanser',
+    keywords: ['salicylic', 'bha', '89012301', 'cleanser', 'acne'],
     box: 'bg-light-tertiary-container border-light-outline-variant text-light-on-tertiary-container',
     badge: 'Safe with Caution ✓',
     badgeCls: 'bg-lime-accent text-on-lime-accent',
-    scanned: 'Scanned: Salicylic 2%',
+    scanned: 'Scanned: Salicylic 2% (EAN 89012301)',
     title: 'Compatible with 10% Niacinamide Serum',
     desc: 'Use 2% Salicylic Cleanser in PM only, and avoid using Ubtan & Kojic De-Tan Pack on the same night.',
   },
   glycolic: {
     chip: '7% Glycolic Toner',
+    keywords: ['glycolic', 'aha', 'toner', '89012302', 'retinol', 'exfoliant'],
     box: 'bg-light-error-container border-light-outline-variant text-light-on-error-container',
     badge: 'Alternate Nights ⚠',
     badgeCls: 'bg-light-error text-light-on-error',
-    scanned: 'Scanned: Glycolic 7%',
+    scanned: 'Scanned: Glycolic 7% (EAN 89012302)',
     title: 'Do Not Layer with Kojic De-Tan Pack',
     desc: 'Strong AHA + Kojic on the same night can irritate your barrier. Space them 48 hours apart and apply SPF AM.',
   },
   ceramide: {
     chip: 'Ceramide Barrier Lotion',
+    keywords: ['ceramide', 'lotion', 'moisturizer', 'niacinamide', '89012303', 'hyaluronic'],
     box: 'bg-light-tertiary-container border-light-outline-variant text-light-on-tertiary-container',
     badge: '100% Safe Match ✓',
     badgeCls: 'bg-lime-accent text-on-lime-accent',
-    scanned: 'Scanned: Ceramide Lotion',
+    scanned: 'Scanned: Ceramide Lotion (EAN 89012303)',
     title: 'Great Barrier Pairing for Any Routine',
     desc: 'Layers smoothly after 10% Niacinamide Serum or Saffron Cream with zero active conflict.',
   },
 } as const;
 
 export function BarcodeRecycleScreen() {
-  const { bagCount, setBagModalOpen, navigate, addGlowCoins, showToast } = useApp();
+  const { bagCount, setBagModalOpen, navigate, addGlowCoins, showToast, recycleState, setRecycleState } = useApp();
 
   const [scanKey, setScanKey] = useState<keyof typeof SCANS>('salicylic');
-  const [jars, setJars] = useState(2);
-  const [pickupScheduled, setPickupScheduled] = useState(false);
+  const [barcodeInput, setBarcodeInput] = useState('');
+  const [lookupNote, setLookupNote] = useState<string | null>(null);
 
   const scan = SCANS[scanKey];
+  const { jars, pickupScheduled } = recycleState;
+
+  const handleBarcodeLookup = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = barcodeInput.trim().toLowerCase();
+    if (!q) return;
+    const matchedKey = (Object.keys(SCANS) as (keyof typeof SCANS)[]).find((k) =>
+      SCANS[k].keywords.some((kw) => q.includes(kw))
+    );
+    if (matchedKey) {
+      setScanKey(matchedKey);
+      setLookupNote(`Matched "${barcodeInput.trim()}" → ${SCANS[matchedKey].chip}`);
+    } else {
+      setScanKey('ceramide');
+      setLookupNote(`No active clash found for "${barcodeInput.trim()}" — gentle barrier compatibility shown.`);
+    }
+  };
 
   const handleAddEmpty = () => {
+    if (pickupScheduled) return;
     if (jars < 3) {
-      setJars(3);
-      showToast('Jar 3 added! Ready to schedule free pickup.');
+      const nextJars = jars + 1;
+      setRecycleState((prev) => ({ ...prev, jars: nextJars }));
+      showToast(
+        nextJars >= 3
+          ? 'Jar 3 added! Ready to schedule free pickup.'
+          : `Jar ${nextJars} logged! Add ${3 - nextJars} more to unlock ₹200.`
+      );
     }
   };
 
@@ -55,10 +81,19 @@ export function BarcodeRecycleScreen() {
       return;
     }
     if (!pickupScheduled) {
-      setPickupScheduled(true);
+      setRecycleState({
+        jars: 3,
+        pickupScheduled: true,
+        pickupSlot: 'Tomorrow, 10 AM – 1 PM',
+      });
       addGlowCoins(200);
       showToast('Free pickup scheduled! +200 Glow Coins credited.');
     }
+  };
+
+  const handleResetCycle = () => {
+    setRecycleState({ jars: 0, pickupScheduled: false });
+    showToast('Started a fresh 3-jar recycle tracker!');
   };
 
   return (
@@ -102,19 +137,36 @@ export function BarcodeRecycleScreen() {
             </span>
           </div>
 
-          <div className="relative rounded-xl overflow-hidden bg-light-primary text-light-on-primary p-4 border-2 border-lime-accent flex flex-col items-center justify-center gap-3 min-h-[168px]">
+          <div className="relative rounded-xl overflow-hidden bg-light-primary text-light-on-primary p-4 border-2 border-lime-accent flex flex-col items-center justify-center gap-3">
             <span className="w-12 h-12 rounded-full bg-lime-accent text-on-lime-accent flex items-center justify-center">
               <span className="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">
                 barcode_scanner
               </span>
             </span>
             <div className="text-center">
-              <p className="font-title text-title-md text-light-on-primary">Point at Any Skincare Barcode</p>
+              <p className="font-title text-title-md text-light-on-primary">Check Any Skincare Barcode or Active</p>
               <p className="font-body text-body-sm text-light-on-primary/90">
                 Checks active clashes with your LUMEA routine
               </p>
             </div>
-            <div className="w-3/4 h-0.5 bg-lime-accent rounded-full" />
+            <form onSubmit={handleBarcodeLookup} className="w-full flex gap-2">
+              <input
+                type="text"
+                value={barcodeInput}
+                onChange={(e) => setBarcodeInput(e.target.value)}
+                placeholder="Enter EAN (89012301) or active (Glycolic, Salicylic)..."
+                className="flex-1 rounded-full bg-white text-light-on-surface px-3.5 py-2 font-body text-body-sm placeholder:text-light-on-surface-variant"
+              />
+              <button
+                type="submit"
+                className="shrink-0 rounded-full bg-lime-accent text-on-lime-accent px-4 py-2 font-label text-label-sm"
+              >
+                Check
+              </button>
+            </form>
+            {lookupNote && (
+              <p className="font-label text-label-sm text-lime-accent text-center">{lookupNote}</p>
+            )}
           </div>
 
           {/* Quick-Test Sample Barcodes */}
@@ -123,7 +175,10 @@ export function BarcodeRecycleScreen() {
               <button
                 key={key}
                 type="button"
-                onClick={() => setScanKey(key)}
+                onClick={() => {
+                  setScanKey(key);
+                  setLookupNote(null);
+                }}
                 className={`shrink-0 rounded-full px-3 py-1.5 font-label text-label-sm ${
                   scanKey === key
                     ? 'bg-light-primary text-light-on-primary'
@@ -137,7 +192,7 @@ export function BarcodeRecycleScreen() {
 
           {/* Compatibility Verdict */}
           <div className={`rounded-xl border p-4 flex flex-col gap-2 ${scan.box}`}>
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
               <span className={`rounded-full px-2.5 py-0.5 font-label text-label-sm ${scan.badgeCls}`}>
                 {scan.badge}
               </span>
@@ -173,44 +228,55 @@ export function BarcodeRecycleScreen() {
             </div>
 
             <div className="grid grid-cols-3 gap-2">
-              <div className="rounded-lg bg-light-surface border border-lime-accent p-2.5 flex flex-col items-center gap-1 text-center">
-                <SafeImage
-                  src={IMAGES.niacinamideSerum}
-                  alt="Empty Niacinamide bottle"
-                  className="w-10 h-10 rounded-md object-cover"
-                />
-                <span className="font-label text-label-sm text-light-tertiary">Jar 1 ✓</span>
-              </div>
-              <div className="rounded-lg bg-light-surface border border-lime-accent p-2.5 flex flex-col items-center gap-1 text-center">
-                <SafeImage
-                  src={IMAGES.saffronCream}
-                  alt="Empty Saffron jar"
-                  className="w-10 h-10 rounded-md object-cover"
-                />
-                <span className="font-label text-label-sm text-light-tertiary">Jar 2 ✓</span>
-              </div>
-              <button
-                type="button"
-                onClick={handleAddEmpty}
-                className={`rounded-lg p-2.5 flex flex-col items-center justify-center gap-1 text-center ${
-                  jars >= 3
-                    ? 'bg-light-tertiary-container border border-lime-accent'
-                    : 'bg-light-surface border border-dashed border-light-outline'
-                }`}
-              >
-                <span className="material-symbols-outlined text-title-lg text-light-on-surface-variant shrink-0" aria-hidden="true">
-                  {jars >= 3 ? 'check_circle' : 'add_circle'}
-                </span>
-                <span className="font-label text-label-sm text-light-on-surface-variant">
-                  {jars >= 3 ? 'Jar 3 ✓' : 'Add Jar 3'}
-                </span>
-              </button>
+              {[
+                { num: 1, img: IMAGES.niacinamideSerum, alt: 'Empty Niacinamide bottle' },
+                { num: 2, img: IMAGES.saffronCream, alt: 'Empty Saffron jar' },
+                { num: 3, img: IMAGES.detanPack, alt: 'Empty De-Tan jar' },
+              ].map((slot) => {
+                const filled = jars >= slot.num;
+                return (
+                  <button
+                    key={slot.num}
+                    type="button"
+                    onClick={handleAddEmpty}
+                    disabled={filled || pickupScheduled}
+                    className={`rounded-lg p-2.5 flex flex-col items-center justify-center gap-1 text-center ${
+                      filled
+                        ? 'bg-light-surface border border-lime-accent'
+                        : 'bg-light-surface border border-dashed border-light-outline hover:bg-light-tertiary-container/40'
+                    }`}
+                  >
+                    {filled ? (
+                      <SafeImage
+                        src={slot.img}
+                        alt={slot.alt}
+                        className="w-10 h-10 rounded-md object-cover"
+                      />
+                    ) : (
+                      <span
+                        className="material-symbols-outlined text-title-lg text-light-on-surface-variant shrink-0"
+                        aria-hidden="true"
+                      >
+                        add_circle
+                      </span>
+                    )}
+                    <span
+                      className={`font-label text-label-sm ${
+                        filled ? 'text-light-tertiary' : 'text-light-on-surface-variant'
+                      }`}
+                    >
+                      {filled ? `Jar ${slot.num} ✓` : `Add Jar ${slot.num}`}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
 
             <button
               type="button"
               onClick={handlePickup}
-              className={`w-full rounded-full py-2.5 px-4 font-label text-label-lg flex items-center justify-center gap-2 ${
+              disabled={pickupScheduled}
+              className={`w-full rounded-full py-2.5 px-4 font-label text-label-lg flex items-center justify-center gap-2 disabled:opacity-80 ${
                 jars >= 3
                   ? 'bg-lime-accent text-on-lime-accent'
                   : 'bg-light-primary text-light-on-primary'
@@ -224,14 +290,23 @@ export function BarcodeRecycleScreen() {
                   ? 'Pickup Scheduled ✓'
                   : jars >= 3
                     ? 'Schedule Free Pickup · Claim ₹200'
-                    : 'Add 1 More Jar to Unlock ₹200 Coins'}
+                    : `Add ${3 - jars} More Jar${3 - jars > 1 ? 's' : ''} to Unlock ₹200 Coins`}
               </span>
             </button>
 
             {pickupScheduled && (
-              <p className="rounded-lg bg-light-tertiary-container text-light-on-tertiary-container p-2.5 font-body text-body-sm">
-                Free doorstep pickup scheduled for tomorrow! +200 Glow Coins have been added to your wallet.
-              </p>
+              <div className="rounded-lg bg-light-tertiary-container text-light-on-tertiary-container p-2.5 flex items-center justify-between gap-2">
+                <p className="font-body text-body-sm">
+                  Free doorstep pickup scheduled ({recycleState.pickupSlot || 'Tomorrow'})! +200 Glow Coins added.
+                </p>
+                <button
+                  type="button"
+                  onClick={handleResetCycle}
+                  className="shrink-0 rounded-full bg-light-surface text-light-on-surface px-3 py-1 font-label text-label-sm"
+                >
+                  Next Cycle
+                </button>
+              </div>
             )}
           </div>
         </section>

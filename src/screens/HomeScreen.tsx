@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
-import { IMAGES, STORIES } from '../data/lumeaData';
+import { IMAGES, STORIES, REEL_DATA } from '../data/lumeaData';
 import { useApp } from '../context/AppContext';
 import { SafeImage } from '../components/SafeImage';
 import { CategoryShortcuts } from '../components/CategoryShortcuts';
 import { StorefrontFooter } from '../components/StorefrontFooter';
 import { InstagramCommentsSheet } from '../components/InstagramCommentsSheet';
+import { CreatorProfileSheet } from '../components/CreatorProfileSheet';
+import { shareOrCopy } from '../utils/share';
 
 const CONCERN_MATCHES = [
   { concern: 'Dark Spots', productName: 'Saffron & Niacinamide Cream', price: 699, productId: 'saffron-cream' },
@@ -32,6 +34,8 @@ export function HomeScreen() {
     setStudioMenuOpen,
     setInfoModal,
     posts,
+    followedCreators,
+    toggleFollowCreatorByHandle,
     toggleLikePost,
     toggleFollowCreator,
     toggleBookmarkPost,
@@ -40,15 +44,19 @@ export function HomeScreen() {
     wishlist,
     toggleWishlist,
     navigate,
+    openReel,
+    newsletterSubscribed,
+    setNewsletterSubscribed,
     showToast,
   } = useApp();
 
   const [activeHashtag, setActiveHashtag] = useState<string | null>(null);
   const [commentInputs, setCommentInputs] = useState<Record<string, string>>({});
   const [activeCommentPostId, setActiveCommentPostId] = useState<string | null>(null);
+  const [creatorProfileHandle, setCreatorProfileHandle] = useState<string | null>(null);
   const [selectedConcern, setSelectedConcern] = useState(CONCERN_MATCHES[0]);
   const [newsletterInput, setNewsletterInput] = useState('');
-  const [newsletterJoined, setNewsletterJoined] = useState(false);
+  const [newsletterError, setNewsletterError] = useState<string | null>(null);
 
   const activeCommentPost = posts.find((p) => p.id === activeCommentPostId) || null;
 
@@ -70,8 +78,15 @@ export function HomeScreen() {
 
   const handleNewsletter = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newsletterInput.trim()) return;
-    setNewsletterJoined(true);
+    const val = newsletterInput.trim();
+    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    const isPhone = /^\+?91?\s?\d{10}$/.test(val.replace(/[\s-]/g, ''));
+    if (!isEmail && !isPhone) {
+      setNewsletterError('Enter a valid email or 10-digit Indian mobile number.');
+      return;
+    }
+    setNewsletterError(null);
+    setNewsletterSubscribed(true);
     setNewsletterInput('');
     showToast('Welcome to LUMEA! Code GLOW20 unlocked.');
   };
@@ -290,7 +305,11 @@ export function HomeScreen() {
                   className="rounded-lg bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col"
                 >
                   <header className="p-3.5 flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setCreatorProfileHandle(post.handle)}
+                      className="flex items-center gap-2.5 text-left group"
+                    >
                       <SafeImage
                         src={post.avatar}
                         alt={post.creatorName}
@@ -298,7 +317,9 @@ export function HomeScreen() {
                       />
                       <div>
                         <div className="flex items-center gap-1">
-                          <span className="font-title text-title-md text-light-on-surface">{post.creatorName}</span>
+                          <span className="font-title text-title-md text-light-on-surface group-hover:underline">
+                            {post.creatorName}
+                          </span>
                           {post.verified && (
                             <span
                               className="material-symbols-outlined text-body-md text-verified-blue"
@@ -311,17 +332,17 @@ export function HomeScreen() {
                         </div>
                         <span className="font-body text-body-sm text-light-on-surface-variant">{post.meta}</span>
                       </div>
-                    </div>
+                    </button>
                     <button
                       type="button"
                       onClick={() => toggleFollowCreator(post.id)}
                       className={`rounded-full px-3 py-1 font-label text-label-sm transition-colors ${
-                        post.following
+                        post.following || followedCreators.includes(post.handle)
                           ? 'bg-lime-accent text-on-lime-accent'
                           : 'bg-light-surface-container-low text-light-on-surface'
                       }`}
                     >
-                      {post.following ? 'Following' : 'Follow'}
+                      {post.following || followedCreators.includes(post.handle) ? 'Following' : 'Follow'}
                     </button>
                   </header>
 
@@ -339,7 +360,7 @@ export function HomeScreen() {
                           </span>
                           <button
                             type="button"
-                            onClick={() => navigate('reels')}
+                            onClick={() => openReel(post.handle.includes('meera') ? 'reel-scalp' : 'reel-glow')}
                             aria-label="Play shoppable reel"
                             className="absolute inset-0 flex items-center justify-center"
                           >
@@ -411,7 +432,15 @@ export function HomeScreen() {
                         </button>
                         <button
                           type="button"
-                          onClick={() => showToast(`Shared @${post.handle}'s routine link`)}
+                          onClick={async () => {
+                            const res = await shareOrCopy({
+                              title: `LUMEA · ${post.creatorName}`,
+                              text: post.caption || `Check out @${post.handle}'s skincare routine on LUMEA`,
+                              url: `${window.location.origin}/community`,
+                            });
+                            if (res === 'shared') showToast(`Shared @${post.handle}'s routine!`);
+                            else if (res === 'copied') showToast(`Copied @${post.handle}'s routine link!`);
+                          }}
                           aria-label="Share post"
                           className="inline-flex items-center text-light-on-surface-variant"
                         >
@@ -507,26 +536,22 @@ export function HomeScreen() {
                 <h2 className="font-headline text-headline-lg-mobile text-light-on-surface">More Beauty Reels</h2>
                 <button
                   type="button"
-                  onClick={() => navigate('reels')}
+                  onClick={() => openReel()}
                   className="font-label text-label-md text-trending-title"
                 >
                   Watch Theater
                 </button>
               </div>
               <div className="flex gap-3 overflow-x-auto no-scrollbar pb-1">
-                {[
-                  { handle: '@ananya.glow', title: '3-Step Glow', img: IMAGES.heroGlow },
-                  { handle: '@kavya.skin', title: 'De-Tan Sunday', img: IMAGES.detanPack },
-                  { handle: '@meera.care', title: 'Scalp Density', img: IMAGES.hairElixir },
-                ].map((reel) => (
+                {REEL_DATA.slice(0, 4).map((reel) => (
                   <button
-                    key={reel.title}
+                    key={reel.id}
                     type="button"
-                    onClick={() => navigate('reels')}
+                    onClick={() => openReel(reel.id)}
                     className="shrink-0 w-40 rounded-lg bg-light-surface border border-light-outline-variant overflow-hidden text-left"
                   >
                     <div className="relative h-52">
-                      <SafeImage src={reel.img} alt={reel.title} className="w-full h-full object-cover" />
+                      <SafeImage src={reel.poster} alt={reel.title} className="w-full h-full object-cover" />
                       <span className="absolute inset-0 flex items-center justify-center">
                         <span className="w-9 h-9 rounded-full bg-light-surface text-light-on-surface flex items-center justify-center shadow-md">
                           <span
@@ -540,8 +565,8 @@ export function HomeScreen() {
                       </span>
                     </div>
                     <div className="p-2.5">
-                      <span className="font-label text-label-sm text-light-on-surface-variant">{reel.handle}</span>
-                      <p className="font-title text-title-md text-light-on-surface">{reel.title}</p>
+                      <span className="font-label text-label-sm text-light-on-surface-variant">@{reel.handle}</span>
+                      <p className="font-title text-title-md text-light-on-surface line-clamp-1">{reel.title}</p>
                     </div>
                   </button>
                 ))}
@@ -716,7 +741,11 @@ export function HomeScreen() {
                 <button
                   type="button"
                   onClick={() =>
-                    addToBag({ name: selectedConcern.productName, price: selectedConcern.price })
+                    addToBag({
+                      name: selectedConcern.productName,
+                      price: selectedConcern.price,
+                      productId: selectedConcern.productId,
+                    })
                   }
                   className="rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-sm shrink-0"
                 >
@@ -843,7 +872,13 @@ export function HomeScreen() {
               <button
                 type="button"
                 onClick={() =>
-                  addToBag({ name: '4-Step Morning Routine', price: 2246, meta: 'AM Complete Kit' })
+                  addToBag({
+                    name: '4-Step Morning Routine',
+                    price: 2246,
+                    meta: 'AM Complete Kit · 4 Steps',
+                    image: IMAGES.journalRoutine,
+                    isBundle: true,
+                  })
                 }
                 className="w-full rounded-full bg-light-primary text-light-on-primary py-2.5 font-label text-label-md tabular-nums"
               >
@@ -856,26 +891,33 @@ export function HomeScreen() {
               <h2 className="font-title text-title-md text-light-on-surface">
                 Get a Little More Glow in Your Inbox
               </h2>
-              {newsletterJoined ? (
+              {newsletterSubscribed ? (
                 <p className="font-body text-body-sm text-light-tertiary">
-                  Joined! Use code GLOW20 at checkout for extra savings.
+                  Joined! Use code GLOW20 at checkout for 20% off your routine.
                 </p>
               ) : (
-                <form onSubmit={handleNewsletter} className="flex gap-2">
-                  <input
-                    type="text"
-                    required
-                    value={newsletterInput}
-                    onChange={(e) => setNewsletterInput(e.target.value)}
-                    placeholder="Email or +91 mobile"
-                    className="flex-1 rounded-full border border-light-outline-variant bg-light-surface px-3.5 py-2 font-body text-body-sm"
-                  />
-                  <button
-                    type="submit"
-                    className="rounded-full bg-lime-accent text-on-lime-accent px-4 py-2 font-label text-label-sm"
-                  >
-                    Join
-                  </button>
+                <form onSubmit={handleNewsletter} className="flex flex-col gap-1.5">
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      value={newsletterInput}
+                      onChange={(e) => {
+                        setNewsletterInput(e.target.value);
+                        if (newsletterError) setNewsletterError(null);
+                      }}
+                      placeholder="Email or +91 mobile"
+                      className="flex-1 rounded-full border border-light-outline-variant bg-light-surface px-3.5 py-2 font-body text-body-sm"
+                    />
+                    <button
+                      type="submit"
+                      className="rounded-full bg-lime-accent text-on-lime-accent px-4 py-2 font-label text-label-sm"
+                    >
+                      Join
+                    </button>
+                  </div>
+                  {newsletterError && (
+                    <p className="font-body text-body-sm text-light-error px-1">{newsletterError}</p>
+                  )}
                 </form>
               )}
             </section>
@@ -1114,6 +1156,29 @@ export function HomeScreen() {
         post={activeCommentPost}
         onClose={() => setActiveCommentPostId(null)}
         onAddComment={addCommentToPost}
+      />
+
+      <CreatorProfileSheet
+        handle={creatorProfileHandle}
+        isFollowing={
+          creatorProfileHandle ? followedCreators.includes(creatorProfileHandle.replace(/^@/, '')) : false
+        }
+        onToggleFollow={(h) => toggleFollowCreatorByHandle(h)}
+        onClose={() => setCreatorProfileHandle(null)}
+        reels={REEL_DATA.filter((r) =>
+          creatorProfileHandle
+            ? r.handle.toLowerCase().includes(creatorProfileHandle.split('.')[0].toLowerCase())
+            : false
+        ).map((r) => ({
+          id: r.id,
+          poster: r.poster,
+          title: r.title,
+          viewsLabel: r.viewsLabel,
+        }))}
+        onSelectReel={(rid) => {
+          setCreatorProfileHandle(null);
+          openReel(rid);
+        }}
       />
     </div>
   );

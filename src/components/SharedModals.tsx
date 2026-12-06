@@ -1,8 +1,8 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { STORIES } from '../data/lumeaData';
 import { useApp } from '../context/AppContext';
 import { SafeImage } from './SafeImage';
 import { ALL_NAV_ITEMS } from './AppShell';
+import { InstagramStoryViewer } from './InstagramStoryViewer';
 import {
   SkinScanResult,
   analyzeFaceWithAI,
@@ -60,6 +60,8 @@ export function SharedModals() {
   const [postType, setPostType] = useState<'photo' | 'video'>('photo');
   const [postCaption, setPostCaption] = useState('');
   const [postProductIndex, setPostProductIndex] = useState(0);
+  const [postPhotoPreview, setPostPhotoPreview] = useState<string | null>(null);
+  const postPhotoInputRef = useRef<HTMLInputElement | null>(null);
 
   // Quick View modal state
   const quickProduct = quickViewProductId ? getProductById(quickViewProductId) || null : null;
@@ -168,6 +170,19 @@ export function SharedModals() {
     await startCamera();
   };
 
+  const handleComposerPhotoChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const compressed = await fileToCompressedJpeg(file);
+      setPostPhotoPreview(compressed.dataUrl);
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Could not load photo.');
+    } finally {
+      e.target.value = '';
+    }
+  };
+
   const handlePublishPost = (e: React.FormEvent) => {
     e.preventDefault();
     if (!postCaption.trim()) {
@@ -180,8 +195,11 @@ export function SharedModals() {
       caption: postCaption.trim(),
       productName: chosen.name,
       productPrice: chosen.price,
+      productId: chosen.id,
+      imageUrl: postPhotoPreview || undefined,
     });
     setPostCaption('');
+    setPostPhotoPreview(null);
   };
 
   return (
@@ -215,9 +233,21 @@ export function SharedModals() {
 
             <div className="py-4 flex flex-col gap-3 overflow-y-auto">
               {bag.length === 0 ? (
-                <p className="font-body text-body-sm text-light-on-surface-variant text-center py-4">
-                  Your bag is empty. Add your daily essentials to get started.
-                </p>
+                <div className="py-5 flex flex-col items-center gap-3 text-center">
+                  <p className="font-body text-body-sm text-light-on-surface-variant">
+                    Your bag is empty. Add your daily essentials to get started.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setBagModalOpen(false);
+                      navigate('shop');
+                    }}
+                    className="rounded-full bg-lime-accent text-on-lime-accent px-4 py-2 font-label text-label-sm"
+                  >
+                    Browse Shop
+                  </button>
+                </div>
               ) : (
                 bag.map((item) => (
                   <div key={item.id} className="flex items-center gap-3">
@@ -271,11 +301,12 @@ export function SharedModals() {
               </div>
               <button
                 type="button"
+                disabled={bag.length === 0}
                 onClick={() => {
                   setBagModalOpen(false);
                   navigate('checkout');
                 }}
-                className="w-full rounded-full bg-light-primary text-light-on-primary py-2.5 font-label text-label-md"
+                className="w-full rounded-full bg-light-primary text-light-on-primary py-2.5 font-label text-label-md disabled:opacity-45"
               >
                 Checkout
               </button>
@@ -577,7 +608,10 @@ export function SharedModals() {
       {composerModalOpen && (
         <div
           className="fixed inset-0 z-50 bg-light-scrim/45 flex items-center justify-center p-4"
-          onClick={() => setComposerModalOpen(false)}
+          onClick={() => {
+            setComposerModalOpen(false);
+            setPostPhotoPreview(null);
+          }}
         >
           <div
             role="dialog"
@@ -595,7 +629,10 @@ export function SharedModals() {
               </div>
               <button
                 type="button"
-                onClick={() => setComposerModalOpen(false)}
+                onClick={() => {
+                  setComposerModalOpen(false);
+                  setPostPhotoPreview(null);
+                }}
                 aria-label="Close"
                 className="w-8 h-8 rounded-full bg-light-surface-container-low flex items-center justify-center"
               >
@@ -639,6 +676,39 @@ export function SharedModals() {
                 className="w-full rounded-lg border border-light-outline-variant p-2.5 font-body text-body-sm"
               />
 
+              <input
+                ref={postPhotoInputRef}
+                type="file"
+                accept="image/*"
+                onChange={handleComposerPhotoChange}
+                className="hidden"
+              />
+
+              {postPhotoPreview ? (
+                <div className="relative rounded-lg overflow-hidden border border-light-outline-variant">
+                  <img src={postPhotoPreview} alt="Selected upload" className="w-full h-36 object-cover" />
+                  <button
+                    type="button"
+                    onClick={() => setPostPhotoPreview(null)}
+                    aria-label="Remove uploaded photo"
+                    className="absolute top-2 right-2 rounded-full bg-light-surface/90 text-light-on-surface px-2.5 py-0.5 font-label text-label-sm shadow-sm"
+                  >
+                    Remove
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => postPhotoInputRef.current?.click()}
+                  className="w-full rounded-lg border border-dashed border-light-outline-variant bg-light-surface-container-low py-2 px-3 font-label text-label-sm text-light-on-surface flex items-center justify-center gap-1.5"
+                >
+                  <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                    add_photo_alternate
+                  </span>
+                  <span>Attach Routine Photo (Optional)</span>
+                </button>
+              )}
+
               <select
                 value={postProductIndex}
                 onChange={(e) => setPostProductIndex(Number(e.target.value))}
@@ -662,105 +732,9 @@ export function SharedModals() {
         </div>
       )}
 
-      {/* 4. Story Viewer Modal */}
+      {/* 4. Full-Screen Instagram-Style Story Viewer */}
       {activeStory && (
-        <div
-          className="fixed inset-0 z-50 bg-light-scrim/60 flex items-center justify-center p-4"
-          onClick={() => setActiveStory(null)}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={activeStory.creator}
-            className="w-full max-w-sm rounded-xl bg-light-primary text-light-on-primary p-4 shadow-2xl flex flex-col gap-3"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <SafeImage
-                  src={activeStory.avatar}
-                  alt={activeStory.creator}
-                  className="w-8 h-8 rounded-full object-cover"
-                />
-                <div>
-                  <p className="font-title text-title-md text-white">{activeStory.creator}</p>
-                  <p className="font-label text-label-sm text-white/70">{activeStory.handle}</p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveStory(null)}
-                aria-label="Close story"
-                className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-white"
-              >
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                  close
-                </span>
-              </button>
-            </div>
-
-            <div className="flex gap-1.5">
-              {STORIES.map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => setActiveStory(s)}
-                  className={`flex-1 h-1 rounded-full transition-colors ${
-                    s.id === activeStory.id ? 'bg-lime-accent' : 'bg-white/25'
-                  }`}
-                  aria-label={`View ${s.shortName} story`}
-                />
-              ))}
-            </div>
-
-            <SafeImage
-              src={activeStory.media}
-              alt={activeStory.productName}
-              className="w-full h-72 rounded-lg object-cover"
-            />
-
-            <div className="rounded-lg bg-light-surface text-light-on-surface p-3 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 min-w-0">
-                <SafeImage
-                  src={activeStory.thumb}
-                  alt={activeStory.productName}
-                  className="w-11 h-11 rounded-md object-cover shrink-0"
-                />
-                <div className="min-w-0">
-                  <p className="font-title text-title-md truncate">{activeStory.productName}</p>
-                  <p className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
-                    ★ {activeStory.rating} · ₹{activeStory.price}
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  addToBag({
-                    name: activeStory.productName,
-                    price: activeStory.price,
-                    image: activeStory.thumb,
-                  });
-                }}
-                className="shrink-0 rounded-full bg-lime-accent text-on-lime-accent px-3.5 py-1.5 font-label text-label-sm"
-              >
-                Add to Bag
-              </button>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                const pid = activeStory.productId;
-                setActiveStory(null);
-                navigate('product', { productId: pid });
-              }}
-              className="w-full rounded-full bg-white/15 py-2 font-label text-label-sm text-white hover:bg-white/25"
-            >
-              View Product Details
-            </button>
-          </div>
-        </div>
+        <InstagramStoryViewer activeStory={activeStory} onSelectStory={setActiveStory} />
       )}
 
       {/* 5. Product Quick View Modal */}

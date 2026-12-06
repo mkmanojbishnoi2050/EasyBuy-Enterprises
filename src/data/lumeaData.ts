@@ -2,6 +2,8 @@ export type ScreenId =
   | 'home'
   | 'discover'
   | 'shop'
+  | 'categories'
+  | 'category'
   | 'product'
   | 'face-scan'
   | 'skin-passport'
@@ -71,6 +73,7 @@ export interface Product {
 export const PRODUCTS: Product[] = [
   {
     id: 'saffron-cream',
+    handle: 'saffron-niacinamide-cream',
     name: 'Saffron & Niacinamide Cream',
     shortName: 'Saffron Cream',
     category: 'creams',
@@ -94,6 +97,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'niacinamide-serum',
+    handle: 'niacinamide-glow-serum',
     name: 'Niacinamide Glow Serum',
     shortName: 'Niacinamide Serum',
     category: 'serums',
@@ -117,6 +121,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'detan-pack',
+    handle: 'botanical-de-tan-pack',
     name: 'Botanical De-Tan Pack',
     shortName: 'De-Tan Pack',
     category: 'detan',
@@ -140,6 +145,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'rosemary-serum',
+    handle: 'rosemary-hair-density-serum',
     name: 'Rosemary Hair Density Serum',
     shortName: 'Rosemary Elixir',
     category: 'haircare',
@@ -163,6 +169,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'oat-face-wash',
+    handle: 'gentle-oat-rice-face-wash',
     name: 'Gentle Oat & Rice Face Wash',
     shortName: 'Oat Face Wash',
     category: 'creams',
@@ -186,6 +193,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'brightening-duo',
+    handle: 'brightening-glow-duo',
     name: 'Brightening Glow Duo',
     shortName: 'Glow Duo',
     category: 'combos',
@@ -209,11 +217,23 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
+export interface StorySlide {
+  id: string;
+  media: string;
+  caption: string;
+  tagLabel?: string;
+  productId?: string;
+  productName?: string;
+  price?: number;
+  thumb?: string;
+}
+
 export interface StoryItem {
   id: string;
   creator: string;
   shortName: string;
   handle: string;
+  timeAgo?: string;
   avatar: string;
   media: string;
   productId: string;
@@ -222,6 +242,7 @@ export interface StoryItem {
   reviews: string;
   price: number;
   thumb: string;
+  slides?: StorySlide[];
 }
 
 export const STORIES: StoryItem[] = [
@@ -230,6 +251,7 @@ export const STORIES: StoryItem[] = [
     creator: 'Ananya Sharma',
     shortName: 'Ananya',
     handle: '@ananya.glow',
+    timeAgo: '2h',
     avatar: IMAGES.heroGlow,
     media: IMAGES.journalRoutine,
     productId: 'niacinamide-serum',
@@ -238,12 +260,45 @@ export const STORIES: StoryItem[] = [
     reviews: '1,240',
     price: 599,
     thumb: IMAGES.niacinamideSerum,
+    slides: [
+      {
+        id: 'ananya-1',
+        media: IMAGES.journalRoutine,
+        tagLabel: 'AM Glass-Skin Routine',
+        caption: '2 drops of 10% Niacinamide on damp skin — zero stickiness in Mumbai humidity.',
+        productId: 'niacinamide-serum',
+        productName: 'Niacinamide Glow Serum',
+        price: 599,
+        thumb: IMAGES.niacinamideSerum,
+      },
+      {
+        id: 'ananya-2',
+        media: IMAGES.niacinamideSerum,
+        tagLabel: 'After 14 Days',
+        caption: 'Calmer T-zone pores and brighter post-acne marks before sunscreen.',
+        productId: 'niacinamide-serum',
+        productName: 'Niacinamide Glow Serum',
+        price: 599,
+        thumb: IMAGES.niacinamideSerum,
+      },
+      {
+        id: 'ananya-3',
+        media: IMAGES.saffronCream,
+        tagLabel: 'Seal With Saffron',
+        caption: 'Locking moisture overnight with a pea-sized Saffron & Niacinamide Cream.',
+        productId: 'saffron-cream',
+        productName: 'Saffron & Niacinamide Cream',
+        price: 699,
+        thumb: IMAGES.saffronCream,
+      },
+    ],
   },
   {
     id: 'meera',
     creator: 'Meera Nair',
     shortName: 'Meera',
     handle: '@meera.care',
+    timeAgo: '4h',
     avatar: IMAGES.aiScanPreview,
     media: IMAGES.hairElixir,
     productId: 'rosemary-serum',
@@ -252,12 +307,35 @@ export const STORIES: StoryItem[] = [
     reviews: '860',
     price: 749,
     thumb: IMAGES.hairElixir,
+    slides: [
+      {
+        id: 'meera-1',
+        media: IMAGES.hairElixir,
+        tagLabel: '3-Min Scalp Ritual',
+        caption: 'Water-light Rosemary + Redensyl drops along hairline parting — zero heavy oil.',
+        productId: 'rosemary-serum',
+        productName: 'Rosemary Hair Density Serum',
+        price: 749,
+        thumb: IMAGES.hairElixir,
+      },
+      {
+        id: 'meera-2',
+        media: IMAGES.catHairCare,
+        tagLabel: 'Week 6 Density Check',
+        caption: 'Gentle fingertip massage before sleep keeps scalp fresh and fuller.',
+        productId: 'rosemary-serum',
+        productName: 'Rosemary Hair Density Serum',
+        price: 749,
+        thumb: IMAGES.hairElixir,
+      },
+    ],
   },
   {
     id: 'kavya',
     creator: 'Kavya Rao',
     shortName: 'Kavya',
     handle: '@kavya.skin',
+    timeAgo: '5h',
     avatar: IMAGES.niacinamideSerum,
     media: IMAGES.detanPack,
     productId: 'detan-pack',
@@ -266,12 +344,35 @@ export const STORIES: StoryItem[] = [
     reviews: '640',
     price: 499,
     thumb: IMAGES.detanPack,
+    slides: [
+      {
+        id: 'kavya-1',
+        media: IMAGES.detanPack,
+        tagLabel: 'Sunday De-Tan Reset',
+        caption: '10 minutes of Ubtan, Rosewater & 1% Kojic to lift commute tan gently.',
+        productId: 'detan-pack',
+        productName: 'Botanical De-Tan Pack',
+        price: 499,
+        thumb: IMAGES.detanPack,
+      },
+      {
+        id: 'kavya-2',
+        media: IMAGES.catDetanCare,
+        tagLabel: 'Instant Fresh Glow',
+        caption: 'Rinse with cool water and follow with light barrier hydration.',
+        productId: 'detan-pack',
+        productName: 'Botanical De-Tan Pack',
+        price: 499,
+        thumb: IMAGES.detanPack,
+      },
+    ],
   },
   {
     id: 'riya',
     creator: 'Riya Malhotra',
     shortName: 'Riya',
     handle: '@riya.m',
+    timeAgo: '7h',
     avatar: IMAGES.saffronCream,
     media: IMAGES.saffronCream,
     productId: 'saffron-cream',
@@ -280,6 +381,28 @@ export const STORIES: StoryItem[] = [
     reviews: '1,510',
     price: 699,
     thumb: IMAGES.saffronCream,
+    slides: [
+      {
+        id: 'riya-1',
+        media: IMAGES.saffronCream,
+        tagLabel: 'PM Barrier Repair',
+        caption: 'Whipped Kashmiri Saffron cream melts right in after an oat cleanse.',
+        productId: 'saffron-cream',
+        productName: 'Saffron & Niacinamide Cream',
+        price: 699,
+        thumb: IMAGES.saffronCream,
+      },
+      {
+        id: 'riya-2',
+        media: IMAGES.catFaceCreams,
+        tagLabel: 'Gentle Oat Prep',
+        caption: 'Pairing pH 5.5 Oat & Rice Face Wash before Saffron Cream stops tightness.',
+        productId: 'oat-face-wash',
+        productName: 'Gentle Oat & Rice Face Wash',
+        price: 399,
+        thumb: IMAGES.catFaceCreams,
+      },
+    ],
   },
 ];
 
@@ -383,6 +506,16 @@ export const INITIAL_POSTS: SocialPost[] = [
   },
 ];
 
+export interface OrderLineSummary {
+  productId?: string;
+  variantId?: string;
+  name: string;
+  price: number;
+  qty: number;
+  meta?: string;
+  image?: string;
+}
+
 export interface OrderRecord {
   id: string;
   dateLabel: string;
@@ -391,6 +524,7 @@ export interface OrderRecord {
   total: number;
   itemsSummary: string;
   isActive?: boolean;
+  items?: OrderLineSummary[];
 }
 
 export const INITIAL_ORDERS: OrderRecord[] = [
@@ -402,6 +536,24 @@ export const INITIAL_ORDERS: OrderRecord[] = [
     total: 1038,
     itemsSummary: 'Niacinamide Glow Serum + Saffron Cream',
     isActive: true,
+    items: [
+      {
+        productId: 'niacinamide-serum',
+        name: 'Niacinamide Glow Serum',
+        price: 599,
+        qty: 1,
+        meta: '30 ml · 20% OFF',
+        image: IMAGES.niacinamideSerum,
+      },
+      {
+        productId: 'saffron-cream',
+        name: 'Saffron & Niacinamide Cream',
+        price: 699,
+        qty: 1,
+        meta: '50 g · 22% OFF',
+        image: IMAGES.saffronCream,
+      },
+    ],
   },
   {
     id: 'LUM-7910',
@@ -411,5 +563,364 @@ export const INITIAL_ORDERS: OrderRecord[] = [
     total: 1298,
     itemsSummary: 'Saffron & Niacinamide Cream + Niacinamide Glow Serum',
     isActive: false,
+    items: [
+      {
+        productId: 'saffron-cream',
+        name: 'Saffron & Niacinamide Cream',
+        price: 699,
+        qty: 1,
+        meta: '50 g · 22% OFF',
+        image: IMAGES.saffronCream,
+      },
+      {
+        productId: 'niacinamide-serum',
+        name: 'Niacinamide Glow Serum',
+        price: 599,
+        qty: 1,
+        meta: '30 ml · 20% OFF',
+        image: IMAGES.niacinamideSerum,
+      },
+    ],
   },
 ];
+
+export interface ReelComment {
+  id: string;
+  author: string;
+  isCreator?: boolean;
+  text: string;
+  time: string;
+  likes: number;
+}
+
+export interface ReelEntry {
+  id: string;
+  category: 'skincare' | 'haircare';
+  poster: string;
+  avatar: string;
+  creatorName: string;
+  handle: string;
+  verified: boolean;
+  durationSec: number;
+  viewsLabel: string;
+  audioTrack: string;
+  match: string;
+  title: string;
+  caption: string;
+  hashtags: string[];
+  likes: number;
+  shares: number;
+  prodKeywords: string[];
+  fallbackProdId: string;
+  fallbackProdName: string;
+  fallbackProdImg: string;
+  fallbackPrice: number;
+  fallbackMrp: number;
+  initialComments: ReelComment[];
+}
+
+export const REEL_DATA: ReelEntry[] = [
+  {
+    id: 'reel-glow',
+    category: 'skincare',
+    poster: IMAGES.heroGlow,
+    avatar: IMAGES.heroGlow,
+    creatorName: 'Ananya Sharma',
+    handle: 'ananya.glow',
+    verified: true,
+    durationSec: 24,
+    viewsLabel: '142K',
+    audioTrack: 'Original Audio · Morning Glass Skin',
+    match: '96% Skin Match',
+    title: '60-Sec Morning Glass Skin Routine',
+    caption:
+      '2 drops of 10% Niacinamide on damp skin followed by Saffron Cream before SPF. Zero stickiness even in peak Mumbai humidity!',
+    hashtags: ['#glassskin', '#niacinamide', '#indianweather'],
+    likes: 1840,
+    shares: 312,
+    prodKeywords: ['niacinamide', 'serum', 'glow'],
+    fallbackProdId: 'niacinamide-serum',
+    fallbackProdName: '10% Niacinamide Glow Serum',
+    fallbackProdImg: IMAGES.niacinamideSerum,
+    fallbackPrice: 599,
+    fallbackMrp: 749,
+    initialComments: [
+      {
+        id: 'rc-1',
+        author: 'riya.m',
+        text: 'Does this pill under matte sunscreen in humid weather?',
+        time: '1h',
+        likes: 18,
+      },
+      {
+        id: 'rc-2',
+        author: 'ananya.glow',
+        isCreator: true,
+        text: 'Not at all! Wait 30 seconds after tapping the serum in.',
+        time: '48m',
+        likes: 27,
+      },
+      {
+        id: 'rc-3',
+        author: 'kavya.skin',
+        text: 'Ordered with GLOW20, super excited to try!',
+        time: '20m',
+        likes: 6,
+      },
+    ],
+  },
+  {
+    id: 'reel-scalp',
+    category: 'haircare',
+    poster: IMAGES.hairElixir,
+    avatar: IMAGES.aiScanPreview,
+    creatorName: 'Meera Nair',
+    handle: 'meera.haircare',
+    verified: true,
+    durationSec: 34,
+    viewsLabel: '98.4K',
+    audioTrack: 'Original Audio · Rosemary Density Ritual',
+    match: '93% Scalp Match',
+    title: '5-Min Rosemary Scalp Massage Before Wash',
+    caption:
+      'Warm 4 drops of Rosemary Elixir between palms, massage roots gently for 5 minutes, and rinse with a mild cleanser.',
+    hashtags: ['#hairgrowth', '#rosemaryoil', '#scalpcare'],
+    likes: 1290,
+    shares: 198,
+    prodKeywords: ['rosemary', 'hair', 'oil'],
+    fallbackProdId: 'rosemary-serum',
+    fallbackProdName: 'Rosemary Hair Density Serum',
+    fallbackProdImg: IMAGES.hairElixir,
+    fallbackPrice: 749,
+    fallbackMrp: 950,
+    initialComments: [
+      {
+        id: 'rc-4',
+        author: 'ananya.glow',
+        text: 'Saw baby hairs near my hairline by week 5!',
+        time: '2h',
+        likes: 14,
+      },
+      {
+        id: 'rc-5',
+        author: 'meera.haircare',
+        isCreator: true,
+        text: 'Consistency twice a week is key ❤️',
+        time: '1h',
+        likes: 19,
+      },
+    ],
+  },
+  {
+    id: 'reel-detan',
+    category: 'skincare',
+    poster: IMAGES.detanPack,
+    avatar: IMAGES.niacinamideSerum,
+    creatorName: 'Kavya Rao',
+    handle: 'kavya.skin',
+    verified: true,
+    durationSec: 29,
+    viewsLabel: '186K',
+    audioTrack: 'Sunday Reset · LUMEA Botanicals',
+    match: '95% Tan Match',
+    title: 'Sunday De-Tan Reset in 10 Minutes',
+    caption:
+      'Thin layer of Ubtan & Kojic De-Tan Pack after weekend sun exposure. Brightens uneven tone gently without stripping.',
+    hashtags: ['#detan', '#sundayreset', '#ubtan'],
+    likes: 2150,
+    shares: 405,
+    prodKeywords: ['tan', 'ubtan', 'pack', 'mask'],
+    fallbackProdId: 'detan-pack',
+    fallbackProdName: 'Botanical De-Tan Pack',
+    fallbackProdImg: IMAGES.detanPack,
+    fallbackPrice: 499,
+    fallbackMrp: 649,
+    initialComments: [
+      {
+        id: 'rc-6',
+        author: 'riya.m',
+        text: 'Used before a wedding function—instant fresh glow!',
+        time: '3h',
+        likes: 22,
+      },
+    ],
+  },
+  {
+    id: 'reel-barrier',
+    category: 'skincare',
+    poster: IMAGES.saffronCream,
+    avatar: IMAGES.saffronCream,
+    creatorName: 'Riya Malhotra',
+    handle: 'riya.m',
+    verified: true,
+    durationSec: 22,
+    viewsLabel: '112K',
+    audioTrack: 'PM Barrier Repair · Calm Skin',
+    match: '94% Hydration Match',
+    title: 'Overnight Saffron Barrier Slugging',
+    caption:
+      'Pea-sized Saffron & Niacinamide Cream over damp mist locks hydration overnight without clogging pores.',
+    hashtags: ['#barrierrepair', '#nightroutine', '#saffroncream'],
+    likes: 1620,
+    shares: 264,
+    prodKeywords: ['saffron', 'cream', 'moisturizer'],
+    fallbackProdId: 'saffron-cream',
+    fallbackProdName: 'Saffron & Niacinamide Cream',
+    fallbackProdImg: IMAGES.saffronCream,
+    fallbackPrice: 699,
+    fallbackMrp: 899,
+    initialComments: [
+      {
+        id: 'rc-7',
+        author: 'kavya.skin',
+        text: 'Texture feels like whipped silk!',
+        time: '50m',
+        likes: 11,
+      },
+    ],
+  },
+  {
+    id: 'reel-serums',
+    category: 'skincare',
+    poster: IMAGES.catFaceSerums,
+    avatar: IMAGES.heroGlow,
+    creatorName: 'Ananya Sharma',
+    handle: 'ananya.glow',
+    verified: true,
+    durationSec: 26,
+    viewsLabel: '84.5K',
+    audioTrack: 'Vitamin C + Niacinamide Layering',
+    match: '97% Glow Match',
+    title: 'How to Layer Serums Without Pilling',
+    caption:
+      'Watery serum first on damp skin, wait 20 seconds, seal with light gel moisturizer. Brightens dark spots fast!',
+    hashtags: ['#serumlayering', '#darkspots', '#lumeaglow'],
+    likes: 1470,
+    shares: 229,
+    prodKeywords: ['vitamin', 'serum', 'bright'],
+    fallbackProdId: 'niacinamide-serum',
+    fallbackProdName: '10% Niacinamide Glow Serum',
+    fallbackProdImg: IMAGES.niacinamideSerum,
+    fallbackPrice: 599,
+    fallbackMrp: 749,
+    initialComments: [
+      {
+        id: 'rc-8',
+        author: 'meera.haircare',
+        text: 'Waiting 20s changed my whole AM routine!',
+        time: '2h',
+        likes: 15,
+      },
+    ],
+  },
+];
+
+export interface ShippingAddress {
+  fullName: string;
+  email: string;
+  phone: string;
+  address1: string;
+  city: string;
+  postalCode: string;
+}
+
+export interface SavedAddressBookEntry extends ShippingAddress {
+  id: string;
+  label: 'Home' | 'Work' | 'Other';
+  isDefault?: boolean;
+}
+
+export interface AffiliatePayoutRecord {
+  id: string;
+  amount: number;
+  upiId: string;
+  dateLabel: string;
+  status: 'Settled' | 'Processing';
+}
+
+export interface DiaryState {
+  cityKey: 'mumbai' | 'delhi' | 'bengaluru' | 'jaipur';
+  streakDays: number;
+  lastLoggedDate: string | null;
+  stepsCompleted: {
+    cleanser: boolean;
+    serum: boolean;
+    moisturizer: boolean;
+    spf: boolean;
+  };
+}
+
+export interface RecycleState {
+  jars: number;
+  pickupScheduled: boolean;
+  pickupSlot?: string;
+}
+
+export interface ConsultBooking {
+  doctorId: string;
+  doctorName: string;
+  mode: 'video' | 'photo';
+  slot: string;
+  bookedAt: string;
+}
+
+export interface CreatorEarnings {
+  totalEarned: number;
+  availableBalance: number;
+  lastPayoutUpi?: string;
+  lastPayoutAmount?: number;
+  referralClicks?: number;
+  convertedOrders?: number;
+  payoutHistory?: AffiliatePayoutRecord[];
+}
+
+export interface PromoValidation {
+  valid: boolean;
+  code: string;
+  discount: number;
+  description: string;
+  error?: string;
+}
+
+export function validatePromoCode(rawCode: string, subtotal: number): PromoValidation {
+  const code = rawCode.trim().toUpperCase();
+  if (!code) {
+    return { valid: true, code: '', discount: 0, description: 'No coupon applied' };
+  }
+  if (subtotal <= 0) {
+    return {
+      valid: false,
+      code: '',
+      discount: 0,
+      description: 'Add items to apply coupon',
+      error: 'Add items to your bag before applying a coupon.',
+    };
+  }
+  if (code === 'GLOW20') {
+    const discount = Math.min(subtotal, Math.round(subtotal * 0.2));
+    return { valid: true, code, discount, description: '20% off with GLOW20' };
+  }
+  if (code === 'LUMEA10') {
+    const discount = Math.min(subtotal, Math.round(subtotal * 0.1));
+    return { valid: true, code, discount, description: '10% off with LUMEA10' };
+  }
+  if (code === 'WELCOME200' || code === 'GLOW200') {
+    if (subtotal < 799) {
+      return {
+        valid: false,
+        code: '',
+        discount: 0,
+        description: `Minimum ₹799 required for ${code}`,
+        error: `Add ₹${799 - subtotal} more to unlock ₹200 off with ${code}.`,
+      };
+    }
+    return { valid: true, code, discount: Math.min(subtotal, 200), description: `₹200 flat off with ${code}` };
+  }
+  return {
+    valid: false,
+    code: '',
+    discount: 0,
+    description: 'Invalid coupon code',
+    error: `Code "${code}" is not valid. Try GLOW20 (20% off), LUMEA10 (10% off), or WELCOME200 (₹200 off ₹799+).`,
+  };
+}

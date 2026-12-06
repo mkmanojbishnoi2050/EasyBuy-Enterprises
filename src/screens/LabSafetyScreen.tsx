@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { IMAGES } from '../data/lumeaData';
 import { useApp } from '../context/AppContext';
 import { SafeImage } from '../components/SafeImage';
+import { copyTextSafe } from '../utils/share';
 
 const BATCHES = {
   niacinamide: {
@@ -51,8 +52,8 @@ const SAFETY_PRODUCTS = [
   },
   {
     productId: 'rosemary-serum',
-    name: 'Rosemary Hair Growth Elixir',
-    price: 649,
+    name: 'Rosemary Hair Density Serum',
+    price: 749,
     rating: '★ 4.8',
     img: IMAGES.hairElixir,
     tags: ['pregnancy'],
@@ -61,14 +62,40 @@ const SAFETY_PRODUCTS = [
 ];
 
 export function LabSafetyScreen() {
-  const { bagCount, setBagModalOpen, addToBag, navigate } = useApp();
+  const { bagCount, setBagModalOpen, addToBag, navigate, showToast } = useApp();
 
   const [batchKey, setBatchKey] = useState<keyof typeof BATCHES>('niacinamide');
+  const [batchLookup, setBatchLookup] = useState('');
+  const [lookupStatus, setLookupStatus] = useState<string | null>(null);
   const [safetyFilter, setSafetyFilter] = useState<'all' | 'pregnancy' | 'fragrance' | 'fungal'>('all');
 
   const batch = BATCHES[batchKey];
   const visibleProducts =
     safetyFilter === 'all' ? SAFETY_PRODUCTS : SAFETY_PRODUCTS.filter((p) => p.tags.includes(safetyFilter));
+
+  const handleVerifyBatch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = batchLookup.trim().toLowerCase();
+    if (!q) return;
+    if (q.includes('2611b') || q.includes('saffron') || q.includes('cream')) {
+      setBatchKey('saffron');
+      setLookupStatus('Verified batch #LUM-2611B (Saffron Cream)');
+    } else if (q.includes('2610c') || q.includes('ubtan') || q.includes('detan') || q.includes('tan')) {
+      setBatchKey('ubtan');
+      setLookupStatus('Verified batch #LUM-2610C (Ubtan De-Tan Pack)');
+    } else if (q.includes('2611a') || q.includes('niacinamide') || q.includes('serum')) {
+      setBatchKey('niacinamide');
+      setLookupStatus('Verified batch #LUM-2611A (10% Niacinamide Serum)');
+    } else {
+      setLookupStatus(`No COA matched "${batchLookup.trim()}". Try LUM-2611A, LUM-2611B, or LUM-2610C.`);
+    }
+  };
+
+  const handleCopyCoa = async () => {
+    const summary = `LUMEA Lab COA — ${batch.name} (${batch.id}) | Active Assay: ${batch.assay} | Formula pH: ${batch.ph} | Heavy Metals: Not Detected | Microbial: Pass (USP <61>)`;
+    const ok = await copyTextSafe(summary);
+    showToast(ok ? 'COA summary copied to clipboard!' : 'COA report ready above.');
+  };
 
   return (
     <div className="flex flex-col flex-1">
@@ -111,12 +138,34 @@ export function LabSafetyScreen() {
             </span>
           </div>
 
+          <form onSubmit={handleVerifyBatch} className="flex gap-2">
+            <input
+              type="text"
+              value={batchLookup}
+              onChange={(e) => setBatchLookup(e.target.value)}
+              placeholder="Verify batch ID (e.g. LUM-2611A)..."
+              className="flex-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-2 font-body text-body-sm text-light-on-surface"
+            />
+            <button
+              type="submit"
+              className="shrink-0 rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-sm"
+            >
+              Verify
+            </button>
+          </form>
+          {lookupStatus && (
+            <p className="font-label text-label-sm text-light-tertiary px-1">{lookupStatus}</p>
+          )}
+
           <div className="flex gap-2 overflow-x-auto no-scrollbar">
             {(['niacinamide', 'saffron', 'ubtan'] as const).map((k) => (
               <button
                 key={k}
                 type="button"
-                onClick={() => setBatchKey(k)}
+                onClick={() => {
+                  setBatchKey(k);
+                  setLookupStatus(null);
+                }}
                 className={`shrink-0 rounded-full px-3 py-1.5 font-label text-label-sm ${
                   batchKey === k
                     ? 'bg-light-primary text-light-on-primary'
@@ -164,11 +213,22 @@ export function LabSafetyScreen() {
               <span className="material-symbols-outlined text-title-md text-light-tertiary shrink-0 mt-0.5" aria-hidden="true">
                 public
               </span>
-              <div>
+              <div className="flex-1">
                 <p className="font-label text-label-sm text-light-tertiary">INGREDIENT ORIGIN</p>
                 <p className="font-body text-body-sm text-light-on-surface text-balance">{batch.origin}</p>
               </div>
             </div>
+
+            <button
+              type="button"
+              onClick={handleCopyCoa}
+              className="w-full rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant py-2 font-label text-label-sm flex items-center justify-center gap-1.5"
+            >
+              <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                content_copy
+              </span>
+              <span>Copy Batch COA Summary</span>
+            </button>
           </div>
         </section>
 
@@ -231,7 +291,15 @@ export function LabSafetyScreen() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => addToBag({ name: p.name, price: p.price, meta: p.badge, image: p.img })}
+                  onClick={() =>
+                    addToBag({
+                      productId: p.productId,
+                      name: p.name,
+                      price: p.price,
+                      meta: p.badge,
+                      image: p.img,
+                    })
+                  }
                   className="rounded-full bg-lime-accent text-on-lime-accent px-3.5 py-1.5 font-label text-label-sm shrink-0"
                 >
                   Add
